@@ -226,6 +226,7 @@ export const REPLAYS = {
 // the Luma calendar, so update these as events pass.
 export const MARQUEE_NEWS = [
   'Next events: 3rd Dec - Sustainable Networking Workshop',
+  '10th Dec - Find Your Messaging Anchors: Turn Your Positioning Into What You Post on LinkedIn',
   '14th Jan - How to Self Organize and Manage Daily Tasks',
 ]
 
