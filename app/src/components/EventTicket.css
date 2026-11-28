@@ -1,51 +1,86 @@
-/* EventTicket.css — a date stub, a perforation with two notches, then the details */
+/* EventTicket.css — the Home ticket: gold date stub, perforation and notches, navy body, event photo */
+
+/* Tickets size to their column, which the sidebar makes narrower than the window */
+.tk-wrap { container-type: inline-size; }
 
 .tk {
-  display: flex; align-items: stretch; background: var(--surface); position: relative;
-  border: 1px solid var(--hairline); border-radius: var(--r-sm); box-shadow: var(--glass-shadow);
-  overflow: hidden;
+  position: relative; display: flex; align-items: stretch; overflow: hidden;
+  background: var(--mk-navy); color: #fff; border-radius: var(--r-lg);
+  box-shadow: var(--shadow-gradient);
 }
-
 .tk-stub {
-  flex: 0 0 104px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
-  gap: 4px; padding: 18px 10px; font-family: var(--font-display); text-align: center;
-  background: var(--mk-yellow); color: var(--mk-navy); border-right: 2px dashed rgba(10,19,64,0.35);
+  flex: 0 0 132px; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; padding: 28px 12px; background: var(--mk-yellow); color: var(--mk-navy);
+  font-family: var(--font-display); text-align: center; position: relative;
+  /* perforation between stub and body */
+  border-right: 2px dashed rgba(10,19,64,0.35);
 }
-.tk-stub b { font-size: 36px; font-weight: 800; line-height: 0.9; letter-spacing: -1px; }
-.tk-stub span { font-size: 12px; font-weight: 700; letter-spacing: 2px; }
-.tk-stub i { font-style: normal; font-size: 11px; font-weight: 600; opacity: 0.75; }
+.tk-stub b { font-size: 56px; font-weight: 800; line-height: 0.9; letter-spacing: -2px; }
+.tk-stub span { font-size: 13px; font-weight: 700; letter-spacing: 2.4px; }
+.tk-stub i { font-style: normal; font-size: 12px; font-weight: 600; opacity: 0.75; }
+/* ticket notches */
 .tk-stub::before, .tk-stub::after {
-  content: ''; position: absolute; right: -10px; width: 18px; height: 18px; border-radius: 50%;
-  background: var(--surface); border: 1px solid var(--hairline);
+  content: ''; position: absolute; right: -11px; width: 20px; height: 20px; border-radius: 50%;
+  background: var(--surface);
 }
 .tk-stub::before { top: -10px; }
 .tk-stub::after { bottom: -10px; }
 
-.tk--new .tk-stub { background: var(--mk-navy); color: #fff; border-right-color: rgba(255,255,255,0.45); }
-.tk--past .tk-stub { background: #eef0f5; color: var(--ink-2); }
-
-.tk-body { flex: 1; min-width: 0; display: flex; align-items: center; gap: 20px; padding: 16px 20px 16px 26px; }
-.tk-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.tk-tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.tk h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--ink-1); text-wrap: balance; }
-.tk-meta { font-size: 13px; color: var(--ink-2); }
-.tk-going { font-size: 12px; color: var(--ink-3); }
-
-.tk-badge {
-  font-family: var(--font-display); font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: var(--r-pill);
-  background: rgba(10,19,64,0.07); color: var(--ink-2); white-space: nowrap;
+.tk-main { flex: 1; min-width: 0; padding: 28px 32px; display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+.tk-top { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.tk-eyebrow {
+  font-family: var(--font-display); font-size: var(--fs-eyebrow); font-weight: 700;
+  letter-spacing: 1.8px; text-transform: uppercase; color: var(--mk-yellow-soft);
 }
-.tk-badge--new { background: var(--mk-yellow); color: var(--mk-navy); }
-.tk-badge--ok { background: rgba(52,210,123,0.2); color: #1e7a3f; }
-.tk-badge--wait { background: rgba(197,160,89,0.22); color: var(--mk-yellow-deep); }
+.tk-count {
+  font-family: var(--font-display); font-size: 12px; font-weight: 700;
+  padding: 3px 10px; border-radius: var(--r-pill); background: rgba(255,255,255,0.14); color: #fff;
+}
+.tk-badge {
+  font-family: var(--font-display); font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: var(--r-pill);
+  background: var(--mk-yellow); color: var(--mk-navy); white-space: nowrap;
+}
+.tk-badge--ok { background: #34d27b; color: #05361b; }
+.tk h3 {
+  font-family: var(--font-display); font-weight: 700; font-size: 30px; line-height: 1.12;
+  letter-spacing: -0.8px; color: #fff; text-wrap: balance;
+}
+.tk-meta { font-size: 14px; color: rgba(255,255,255,0.78); }
 
-.tk-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; }
-.tk-room { font-family: var(--font-display); font-size: 12px; font-weight: 600; color: var(--mk-violet); }
-.tk-room:hover { text-decoration: underline; }
+.tk-going { display: flex; align-items: center; gap: 12px; font-size: 13px; color: rgba(255,255,255,0.82); margin-top: 2px; }
+.tk-stack { display: flex; }
+.tk-av {
+  width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0; color: var(--mk-navy);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 10px; font-weight: 700;
+  margin-left: -8px; border: 2px solid var(--mk-navy);
+}
+.tk-av:first-child { margin-left: 0; }
 
-@media (max-width: 560px) {
-  .tk-stub { flex-basis: 68px; padding: 14px 6px; }
-  .tk-stub b { font-size: 26px; }
-  .tk-body { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 14px 14px 20px; }
-  .tk-actions { flex-direction: row; gap: 14px; }
+.tk-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
+.tk-room-link { background: rgba(255,255,255,0.12); color: #fff; border-color: rgba(255,255,255,0.3); }
+.tk-room-link:hover { background: rgba(255,255,255,0.2); }
+/* beats the page-wide focus colour, which doesn't show on navy */
+.tk-wrap .tk a:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+
+/* absolutely positioned inside its slot, so a tall photo never stretches the ticket */
+.tk-photo { flex: 0 0 280px; position: relative; }
+.tk-photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+
+@container (max-width: 700px) {
+  .tk-photo { flex-basis: 200px; }
+  .tk-stub { flex-basis: 108px; }
+  .tk-stub b { font-size: 44px; }
+  .tk-main { padding: 22px 24px; }
+  .tk h3 { font-size: 24px; }
+}
+
+/* Phone width: stack, with the photo as a banner under the date */
+@container (max-width: 520px) {
+  .tk { flex-direction: column; }
+  .tk-stub { flex: none; flex-direction: row; gap: 10px; padding: 14px; border-right: none; border-bottom: 2px dashed rgba(10,19,64,0.35); }
+  .tk-stub b { font-size: 32px; }
+  .tk-stub::before, .tk-stub::after { display: none; }
+  .tk-photo { flex: none; height: 160px; order: 1; }
+  .tk-main { order: 2; padding: 20px; }
 }

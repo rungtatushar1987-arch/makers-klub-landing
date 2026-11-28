@@ -1,4 +1,5 @@
 import { Link } from 'react-router-dom'
+import { useUser } from '@clerk/clerk-react'
 import { useKlub } from '../KlubContext'
 import type { Event } from '../supabase'
 import EventTicket, { type TicketKind } from '../components/EventTicket'
@@ -12,6 +13,7 @@ const UPCOMING_LIMIT = 5
 const PAST_LIMIT = 5
 
 export default function Dashboard() {
+  const { user } = useUser()
   const { events, myRsvps, allRsvps, loading, isOnboarding } = useKlub()
 
   if (loading) return <div className="mkw-loading">Loading…</div>
@@ -30,15 +32,23 @@ export default function Dashboard() {
   const upcoming = future.filter(e => !isNew(e))
   const attended = events.filter(e => ended(e) && myRsvps[e.id] === 'going').sort((a, b) => b.date.localeCompare(a.date))
 
+  const eyebrowFor = (e: Event, kind: TicketKind, i: number) => {
+    if (kind === 'new') return 'Newly announced'
+    if (kind === 'past') return 'Past event'
+    const mine = myRsvps[e.id] === 'going' || myRsvps[e.id] === 'waitlist'
+    if (i === 0) return mine ? 'Your next event' : 'Next event'
+    return mine ? 'Your event' : 'Upcoming event'
+  }
+
   const section = (id: string, title: string, list: Event[], kind: TicketKind, limit: number, link: string, empty: string) => (
     <section className="hm-section" aria-labelledby={id}>
       <div className="hm-head">
         <h2 id={id}>{title} {list.length > 0 && <span className="hm-n">{list.length}</span>}</h2>
         {list.length > limit && <Link to="/events">{link}</Link>}
       </div>
-      {list.length === 0 ? <p className="hm-blank">{empty}</p> : list.slice(0, limit).map(e => (
-        <EventTicket key={e.id} event={e} kind={kind} status={myRsvps[e.id]}
-          going={allRsvps.filter(r => r.event_id === e.id && r.status === 'going').length} />
+      {list.length === 0 ? <p className="hm-blank">{empty}</p> : list.slice(0, limit).map((e, i) => (
+        <EventTicket key={e.id} event={e} kind={kind} eyebrow={eyebrowFor(e, kind, i)} status={myRsvps[e.id]} userId={user?.id}
+          going={allRsvps.filter(r => r.event_id === e.id && r.status === 'going')} />
       ))}
     </section>
   )

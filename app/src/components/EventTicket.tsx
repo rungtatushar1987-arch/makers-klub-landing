@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom'
-import type { Event } from '../supabase'
-import type { RsvpStatus } from '../KlubContext'
+import { getInitials, type Event } from '../supabase'
+import type { Rsvp, RsvpStatus } from '../KlubContext'
 import './EventTicket.css'
 
 export type TicketKind = 'upcoming' | 'new' | 'past'
@@ -25,46 +25,72 @@ export function countdown(date: string) {
   return `In ${Math.round(days / 7)} weeks`
 }
 
-export default function EventTicket({ event, kind, status, going }: { event: Event; kind: TicketKind; status?: RsvpStatus; going: number }) {
+type Props = { event: Event; kind: TicketKind; eyebrow: string; status?: RsvpStatus; going: Rsvp[]; userId?: string }
+
+export default function EventTicket({ event, kind, eyebrow, status, going, userId }: Props) {
   const d = new Date(event.date)
   const isPast = kind === 'past'
   const registered = status === 'going' || status === 'waitlist'
   const time = d.toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hour12: false })
   const duration = eventDuration(event.date, event.end_date)
-  const meta = [time, isPast ? '' : duration, event.location].filter(Boolean).join(' · ')
+  const others = going.filter(r => r.clerk_user_id !== userId)
+
+  const goingText = isPast
+    ? (others.length === 0 ? 'You went' : `You and ${others.length} ${others.length === 1 ? 'other' : 'others'} went`)
+    : others.length === 0
+      ? 'Just you so far'
+      : status === 'going'
+        ? `You and ${others.length} ${others.length === 1 ? 'other' : 'others'} are going`
+        : `${going.length} going`
 
   return (
-    <article className={`tk tk--${kind}`}>
-      <div className="tk-stub" aria-hidden="true">
-        <b>{d.getDate()}</b>
-        <span>{d.toLocaleString('en', { month: 'short' }).toUpperCase()}</span>
-        <i>{isPast ? d.getFullYear() : d.toLocaleString('en', { weekday: 'short' })}</i>
-      </div>
+    <div className="tk-wrap">
+      <article className="tk">
+        <div className="tk-stub" aria-hidden="true">
+          <b>{d.getDate()}</b>
+          <span>{d.toLocaleString('en', { month: 'short' }).toUpperCase()}</span>
+          <i>{isPast ? d.getFullYear() : d.toLocaleString('en', { weekday: 'short' })}</i>
+        </div>
 
-      <div className="tk-body">
-        <div className="tk-info">
-          <div className="tk-tags">
-            {kind === 'new' && <span className="tk-badge tk-badge--new">New</span>}
-            {!isPast && <span className="tk-badge">{countdown(event.date)}</span>}
+        <div className="tk-main">
+          <div className="tk-top">
+            <span className="tk-eyebrow">{eyebrow}</span>
+            {!isPast && <span className="tk-count">{countdown(event.date)}</span>}
             {!isPast && status === 'going' && <span className="tk-badge tk-badge--ok">You're going</span>}
-            {!isPast && status === 'waitlist' && <span className="tk-badge tk-badge--wait">On the waitlist</span>}
-            {isPast && <span className="tk-badge">Attended</span>}
+            {!isPast && status === 'waitlist' && <span className="tk-badge">On the waitlist</span>}
+            {isPast && <span className="tk-count">Attended</span>}
           </div>
           <h3>{event.title}</h3>
           <p className="tk-meta">
             <span className="sr-only">{d.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, </span>
-            {meta}
+            {[time, duration, event.location].filter(Boolean).join(' · ')}
           </p>
-          {going > 0 && <p className="tk-going">{going} {isPast ? `${going === 1 ? 'member' : 'members'} went` : 'going'}</p>}
+
+          {going.length > 0 && (
+            <div className="tk-going">
+              {others.length > 0 && (
+                <div className="tk-stack" aria-hidden="true">
+                  {others.slice(0, 5).map(r => (
+                    <span key={r.clerk_user_id} className="tk-av" style={{ background: r.profile?.avatar_color || 'var(--mk-yellow)' }}>
+                      {getInitials(r.profile?.full_name || '')}
+                    </span>
+                  ))}
+                </div>
+              )}
+              <span>{goingText}</span>
+            </div>
+          )}
+
+          <div className="tk-actions">
+            <Link to={`/events?event=${event.id}`} className="mk-btn mk-btn-primary">
+              {isPast || registered ? 'View event' : 'See details and register'}
+            </Link>
+            {(registered || isPast) && <Link to={`/events/${event.id}/room`} className="mk-btn tk-room-link">Open event room</Link>}
+          </div>
         </div>
 
-        <div className="tk-actions">
-          <Link to={`/events?event=${event.id}`} className={`mk-btn mk-btn-sm ${!isPast && !registered ? 'mk-btn-primary' : 'mk-btn-ghost'}`}>
-            {isPast || registered ? 'View event' : 'Register'}
-          </Link>
-          {(registered || isPast) && <Link to={`/events/${event.id}/room`} className="tk-room">Event room</Link>}
-        </div>
-      </div>
-    </article>
+        {event.image_url && <div className="tk-photo"><img src={event.image_url} alt="" loading="lazy" /></div>}
+      </article>
+    </div>
   )
 }
