@@ -1,6 +1,5 @@
 import { NavLink, Link, useNavigate, useLocation } from 'react-router-dom'
 import { useUser, useClerk } from '@clerk/clerk-react'
-import { useKlub } from '../KlubContext'
 import { getInitials, MK_ADMIN_USER_IDS } from '../supabase'
 import { useEffect, useRef, useState } from 'react'
 import './TopBar.css'
@@ -32,7 +31,6 @@ export default function TopBar() {
   const { signOut } = useClerk()
   const navigate = useNavigate()
   const location = useLocation()
-  const { isOnboarding } = useKlub()
   const [open, setOpen] = useState(false)
   const menuRef = useRef<HTMLDivElement>(null)
   const triggerRef = useRef<HTMLButtonElement>(null)
@@ -78,19 +76,15 @@ export default function TopBar() {
         <NavLink to="/home" className={navClass}>
           <span className="tab-ic">{ICONS.home}</span> Home
         </NavLink>
-        {!isOnboarding && (
-          <>
-            <NavLink to="/events" className={navClass}>
-              <span className="tab-ic">{ICONS.events}</span> Events
-            </NavLink>
-            <NavLink to="/network" className={navClass}>
-              <span className="tab-ic">{ICONS.network}</span> Network
-            </NavLink>
-            <NavLink to="/resources" className={navClass}>
-              <span className="tab-ic">{ICONS.resources}</span> Resources
-            </NavLink>
-          </>
-        )}
+        <NavLink to="/events" className={navClass}>
+          <span className="tab-ic">{ICONS.events}</span> Events
+        </NavLink>
+        <NavLink to="/network" className={navClass}>
+          <span className="tab-ic">{ICONS.network}</span> Network
+        </NavLink>
+        <NavLink to="/resources" className={navClass}>
+          <span className="tab-ic">{ICONS.resources}</span> Resources
+        </NavLink>
       </nav>
 
       <div className="mkw-user" ref={menuRef}>

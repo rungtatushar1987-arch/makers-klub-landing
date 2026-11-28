@@ -1,8 +1,9 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
-import { Link, useParams } from 'react-router-dom'
+import { Link, useLocation, useParams } from 'react-router-dom'
 import { useUser, useSession } from '@clerk/clerk-react'
 import { useKlub } from '../KlubContext'
 import { getSupabaseClient, getInitials, MK_ADMIN_USER_IDS, type Profile } from '../supabase'
+import RoomPeople from '../components/RoomPeople'
 import './EventRoom.css'
 
 type Kind = 'question' | 'intro' | 'link' | 'reply'
@@ -46,6 +47,8 @@ function ago(iso: string) {
 
 export default function EventRoom() {
   const { eventId } = useParams()
+  // Set by the Register button, so people who have just joined get a welcome
+  const joined = (useLocation().state as { joined?: 'going' | 'waitlist' } | null)?.joined
   const { user } = useUser()
   const { session } = useSession()
   const { events, myRsvps, allRsvps, allProfiles, profile, loading } = useKlub()
@@ -194,6 +197,14 @@ export default function EventRoom() {
         ) : (
           <div className="room-layout">
           <div className="room-main">
+            {joined && (
+              <div className="room-welcome" role="status">
+                <b>{joined === 'going' ? 'You’re registered. Welcome to the event room.' : 'You’re on the waitlist. Welcome to the event room.'}</b>
+                <p>{joined === 'going' ? 'Introduce yourself, see who’s going and send connection requests.' : 'The event is full, so you’ll move up if a spot opens. You can use the room while you wait.'}</p>
+                <button type="button" className="mk-btn mk-btn-primary mk-btn-sm" onClick={() => { pickKind('intro'); document.getElementById('room-body')?.focus() }}>Introduce yourself</button>
+              </div>
+            )}
+
             {/* ── Composer ── */}
             <section className="room-compose" aria-label="Write a post">
               <div className="room-kinds" role="group" aria-label="Post type">
@@ -300,7 +311,8 @@ export default function EventRoom() {
             </ul>
           </div>
 
-          <aside className="room-rail" aria-label="About this room">
+          <aside className="room-rail" aria-label="People and details">
+            <RoomPeople key={event.id} event={event} ended={phase === 'after'} />
             <section className="room-card">
               <h2>The event</h2>
               <b>{event.title}</b>

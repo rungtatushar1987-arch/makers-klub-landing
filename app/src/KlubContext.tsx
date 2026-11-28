@@ -1,25 +1,25 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import { useUser, useSession } from '@clerk/clerk-react'
-import { getSupabaseClient, acceptConnection, declineConnection, calcProfileProgress, type Event, type Profile, type Connection, AVATAR_COLORS } from './supabase'
+import { getSupabaseClient, acceptConnection, declineConnection, type Event, type Profile, type Connection, AVATAR_COLORS, MK_ADMIN_USER_IDS } from './supabase'
 
 type KlubContextType = {
   connections: Connection[]           // accepted only (both directions)
   incomingRequests: Connection[]      // pending incoming — shown as Accept/Deny
+  outgoingRequests: Connection[]      // sent by this user, not yet answered
   events: Event[]
   rsvpd: Set<string>                  // events the user is going to (confirmed spot)
   myRsvps: Record<string, RsvpStatus> // event_id -> going | waitlist | interested
   allRsvps: Rsvp[]
-  allProfiles: Profile[]
-  totalMembers: number
+  allProfiles: Profile[]              // everyone with a registration, plus organisers and this user
   profile: Profile | null
   loading: boolean
-  isOnboarding: boolean
   registerForEvent: (event: Event) => Promise<RsvpStatus | null>
   cancelRegistration: (event: Event) => Promise<boolean>
   updateConnection: (id: string, patch: Partial<Connection>) => void
   saveConnection: (conn: Connection) => Promise<void>
   clearTag: (conn: Connection, tag: string) => Promise<void>
   addConnection: (conn: Connection) => void
+  sendRequest: (toUserId: string, event: Event) => Promise<boolean>
   acceptRequest: (conn: Connection) => Promise<void>
   declineRequest: (conn: Connection) => Promise<void>
   refresh: () => Promise<void>
@@ -28,6 +28,20 @@ type KlubContextType = {
 export type RsvpStatus = 'going' | 'waitlist' | 'interested'
 export type Rsvp = { clerk_user_id: string; event_id: string; status: RsvpStatus; created_at: string; profile?: Profile }
 
+// Names and faces for attendee lists and room posts. Public-facing columns only.
+const PUBLIC_PROFILE_COLUMNS = 'id, clerk_user_id, full_name, bio, role_category, avatar_color, slug, linkedin_url, instagram_url, website_url, industries'
+const ID_BATCH = 100
+
+async function fetchProfiles(db: ReturnType<typeof getSupabaseClient>, ids: string[]): Promise<Profile[]> {
+  const unique = [...new Set(ids)]
+  const batches = []
+  for (let i = 0; i < unique.length; i += ID_BATCH) {
+    batches.push(db.from('profiles').select(PUBLIC_PROFILE_COLUMNS).in('clerk_user_id', unique.slice(i, i + ID_BATCH)))
+  }
+  const results = await Promise.all(batches)
+  return results.flatMap(r => (r.data || []) as unknown as Profile[])
+}
+
 const KlubContext = createContext<KlubContextType | null>(null)
 
 export function KlubProvider({ children }: { children: React.ReactNode }) {
@@ -35,10 +49,10 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
   const { session } = useSession()
   const [connections, setConnections] = useState<Connection[]>([])
   const [incomingRequests, setIncomingRequests] = useState<Connection[]>([])
+  const [outgoingRequests, setOutgoingRequests] = useState<Connection[]>([])
   const [events, setEvents] = useState<Event[]>([])
   const [allRsvps, setAllRsvps] = useState<Rsvp[]>([])
   const [allProfiles, setAllProfiles] = useState<Profile[]>([])
-  const [totalMembers, setTotalMembers] = useState(0)
   const [profile, setProfile] = useState<Profile | null>(null)
   const [loading, setLoading] = useState(true)
 
@@ -92,8 +106,6 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
       { data: incomingData },
       { data: eventsData },
       { data: allRsvpData },
-      { data: profilesAllData },
-      { count: profilesCount },
     ] = await Promise.all([
       // Outgoing: rows where this user is the scanner, not declined
       db.from('connections').select('*').eq('clerk_user_id', user.id).neq('status', 'declined').order('created_at', { ascending: false }),
@@ -101,17 +113,14 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
       db.from('connections').select('*').eq('connected_clerk_user_id', user.id).neq('status', 'declined').order('created_at', { ascending: false }),
       db.from('events').select('*').order('date'),
       db.from('event_rsvps').select('clerk_user_id, event_id, status, created_at').order('created_at', { ascending: true }),
-      db.from('profiles').select('*').neq('clerk_user_id', user.id).order('created_at', { ascending: false }).limit(20),
-      // Exact total row count, uncapped — the real "how many members" number
-      db.from('profiles').select('*', { count: 'exact', head: true }),
     ])
 
     if (eventsData) setEvents(eventsData)
-    setTotalMembers(profilesCount ?? 0)
-    if (profilesAllData) setAllProfiles(profilesAllData as Profile[])
-    if (allRsvpData && profilesAllData) {
-      const profileMap = new Map((profilesAllData as Profile[]).map(p => [p.clerk_user_id, p]))
-      setAllRsvps(allRsvpData.map((r: any) => ({ ...r, profile: profileMap.get(r.clerk_user_id) })))
+    if (allRsvpData) {
+      const people = await fetchProfiles(db, [...allRsvpData.map((r: any) => r.clerk_user_id), ...MK_ADMIN_USER_IDS, user.id])
+      const byId = new Map(people.map(p => [p.clerk_user_id, p]))
+      setAllProfiles(people)
+      setAllRsvps(allRsvpData.map((r: any) => ({ ...r, profile: byId.get(r.clerk_user_id) })))
     }
 
     // Build a combined profile map for both directions
@@ -154,6 +163,7 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
 
     setConnections(accepted)
     setIncomingRequests(pendingIncoming)
+    setOutgoingRequests(outgoingRows.filter(c => c.status === 'pending'))
     setLoading(false)
   }, [user, session])
 
@@ -190,6 +200,7 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
       ...incomingRows.filter(c => c.status === 'accepted'),
     ])
     setIncomingRequests(incomingRows.filter(c => c.status === 'pending'))
+    setOutgoingRequests(outgoingRows.filter(c => c.status === 'pending'))
   }, [user, session])
 
   useEffect(() => {
@@ -246,7 +257,12 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
     const token = await session.getToken()
     const db = getSupabaseClient(token)
     const { data } = await db.from('event_rsvps').select('clerk_user_id, event_id, status, created_at').order('created_at', { ascending: true })
-    if (data) setAllRsvps(data as Rsvp[])
+    if (data) {
+      setAllRsvps(prev => {
+        const known = new Map(prev.map(r => [r.clerk_user_id, r.profile]))
+        return (data as Rsvp[]).map(r => ({ ...r, profile: known.get(r.clerk_user_id) }))
+      })
+    }
   }, [user, session])
 
   function updateConnection(id: string, patch: Partial<Connection>) {
@@ -271,8 +287,24 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
     await db.from('connections').update({ action_tags: tags }).eq('id', conn.id)
   }
 
+  // A request that hasn't been answered is not a connection yet.
   function addConnection(conn: Connection) {
-    setConnections(prev => [conn, ...prev])
+    const add = conn.status === 'pending' ? setOutgoingRequests : setConnections
+    add(prev => [conn, ...prev])
+  }
+
+  // The database allows one row per sender and recipient, so a request that was declined can't be sent again.
+  async function sendRequest(toUserId: string, event: Event): Promise<boolean> {
+    if (!user) return false
+    const token = await session?.getToken()
+    const db = getSupabaseClient(token)
+    const { data, error } = await db.from('connections').insert({
+      clerk_user_id: user.id, connected_clerk_user_id: toUserId, event_name: event.title, event_date: event.date,
+      action_tags: [], notes: '', remind_followup: false, status: 'pending',
+    }).select().single()
+    if (error || !data) { console.error('sendRequest error:', error); return false }
+    addConnection({ ...(data as Connection), direction: 'outgoing', profile: allProfiles.find(p => p.clerk_user_id === toUserId) })
+    return true
   }
 
   async function acceptRequest(conn: Connection) {
@@ -301,9 +333,8 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
 
   return (
     <KlubContext.Provider value={{
-      connections, incomingRequests, events, rsvpd, myRsvps, allRsvps, allProfiles, totalMembers, profile, loading,
-      isOnboarding: !calcProfileProgress(profile).isComplete,
-      registerForEvent, cancelRegistration, updateConnection, saveConnection, clearTag, addConnection,
+      connections, incomingRequests, outgoingRequests, events, rsvpd, myRsvps, allRsvps, allProfiles, profile, loading,
+      registerForEvent, cancelRegistration, updateConnection, saveConnection, clearTag, addConnection, sendRequest,
       acceptRequest, declineRequest,
       refresh: load,
     }}>

@@ -2,8 +2,8 @@
    The tickets themselves are styled in components/EventTicket.css. */
 
 .hm { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; align-content: start; }
-.hm-feed { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
-.hm-section { display: flex; flex-direction: column; gap: 12px; }
+.hm-feed { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.hm-section { display: flex; flex-direction: column; gap: 8px; }
 .hm-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
 
 .hm-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }

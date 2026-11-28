@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useUser, useSession } from '@clerk/clerk-react'
 import { useKlub } from '../KlubContext'
-import { getSupabaseClient, getInitials, type Profile } from '../supabase'
+import { getSupabaseClient, getInitials, calcProfileProgress, type Profile } from '../supabase'
 import { countdown } from './EventTicket'
 
 type Message = { id: string; sender_clerk_user_id: string; content: string; created_at: string; read_at: string | null }
@@ -28,7 +28,7 @@ function ago(iso: string) {
 export default function HomeSidebar() {
   const { user } = useUser()
   const { session } = useSession()
-  const { events, myRsvps, connections, incomingRequests } = useKlub()
+  const { events, myRsvps, connections, incomingRequests, profile } = useKlub()
 
   const [messages, setMessages] = useState<Message[] | null>(null)
   const [messageError, setMessageError] = useState(false)
@@ -72,6 +72,10 @@ export default function HomeSidebar() {
 
   // ── Alerts: things waiting on you ──
   const alerts: Item[] = []
+  const progress = calcProfileProgress(profile)
+  if (!progress.isComplete) {
+    alerts.push({ id: 'profile', to: '/profile', title: 'Finish your profile', detail: `${progress.fieldsLeft} ${progress.fieldsLeft === 1 ? 'section' : 'sections'} left. It's how members find you.` })
+  }
   if (incomingRequests.length > 0) {
     const names = incomingRequests.slice(0, 2).map(r => r.profile?.full_name || 'A member').join(' and ')
     const more = incomingRequests.length > 2 ? ` and ${incomingRequests.length - 2} more` : ''

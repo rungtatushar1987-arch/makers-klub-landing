@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react'
-import { Link, useSearchParams } from 'react-router-dom'
+import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useUser, useSession } from '@clerk/clerk-react'
 import { useKlub, type RsvpStatus } from '../KlubContext'
 import { getSupabaseClient, type Event, type Profile, ACTION_TAGS, MK_ADMIN_USER_IDS, getInitials } from '../supabase'
@@ -155,6 +155,7 @@ export default function Events() {
 function EventDetail({ event, open, onClose }: { event: Event; open: boolean; onClose: () => void }) {
   const { user } = useUser()
   const { myRsvps, allRsvps, allProfiles, registerForEvent, cancelRegistration } = useKlub()
+  const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
   const [notice, setNotice] = useState<string | null>(null)
 
@@ -177,9 +178,9 @@ function EventDetail({ event, open, onClose }: { event: Event; open: boolean; on
   async function handleRegister() {
     setBusy(true); setNotice(null)
     const result = await registerForEvent(event)
-    setNotice(result === 'going' ? "You're in. See you there!"
-      : result === 'waitlist' ? "This event is full. You're on the waitlist and will move up if a spot opens."
-      : 'Something went wrong. Please try again.')
+    // Registering takes you straight into the event room.
+    if (result === 'going' || result === 'waitlist') { navigate(`/events/${event.id}/room`, { state: { joined: result } }); return }
+    setNotice('Something went wrong. Please try again.')
     setBusy(false)
   }
   async function handleCancel() {
@@ -266,7 +267,7 @@ function EventDetail({ event, open, onClose }: { event: Event; open: boolean; on
 function PastAttendees({ event }: { event: Event }) {
   const { user } = useUser()
   const { session } = useSession()
-  const { connections, addConnection } = useKlub()
+  const { connections, outgoingRequests, addConnection } = useKlub()
   const [attendees, setAttendees] = useState<Attendee[] | null>(null)
   const [luma, setLuma] = useState<LumaAttendance | null>(null)
   const [editing, setEditing] = useState<string | null>(null)
@@ -283,7 +284,7 @@ function PastAttendees({ event }: { event: Event }) {
       const { data: profiles } = ids.length ? await db.from('profiles').select('*').in('clerk_user_id', ids) : { data: [] }
       if (cancelled) return
       const byId = new Map((profiles || []).map((p: Profile) => [p.clerk_user_id, p]))
-      const mineIds = new Set(connections.map(c => c.connected_clerk_user_id))
+      const mineIds = new Set(connections.map(c => c.direction === 'incoming' ? c.clerk_user_id : c.connected_clerk_user_id))
       if (lumaData) setLuma(lumaData as LumaAttendance)
       setAttendees(ids.map(id => ({ clerk_user_id: id, profile: byId.get(id), connected: mineIds.has(id) })))
     })()
@@ -300,7 +301,6 @@ function PastAttendees({ event }: { event: Event }) {
     }).select().single()
     if (data) {
       addConnection({ ...data, profile: a.profile })
-      setAttendees(prev => (prev || []).map(x => x.clerk_user_id === a.clerk_user_id ? { ...x, connected: true } : x))
     }
     setConnecting(null); setEditing(null)
     setPending({ action_tags: [], notes: '', remind_followup: false })
@@ -331,6 +331,7 @@ function PastAttendees({ event }: { event: Event }) {
                   <span className="ev-av" style={{ background: c.bg, color: c.fg }}>{getInitials(a.profile?.full_name)}</span>
                   <span className="ev-person"><b>{a.profile?.full_name || 'Member'}</b><span>{cap(a.profile?.role_category)}</span></span>
                   {a.connected ? <span className="mkw-chip-tag green">Connected</span>
+                    : outgoingRequests.some(c => c.connected_clerk_user_id === a.clerk_user_id) ? <span className="mkw-chip-tag">Request sent</span>
                     : <button type="button" className={`mkw-row-action${isEditing ? '' : ' primary'}`} aria-expanded={isEditing} onClick={() => setEditing(isEditing ? null : a.clerk_user_id)}>{isEditing ? 'Cancel' : 'Say hi'}</button>}
                 </div>
                 {isEditing && (

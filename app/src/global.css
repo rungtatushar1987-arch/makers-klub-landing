@@ -53,7 +53,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
   padding: 28px 36px 64px 40px;
 }
 
-.mkw-main-body--onboarding { overflow: visible; }
 
 /* ── Page head bar ── */
 .mkw-pagehead {
