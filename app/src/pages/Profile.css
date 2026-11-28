@@ -29,12 +29,11 @@
 
 /* ── LEFT ── */
 .prof-left {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+  display: flex;
+  flex-direction: column;
   gap: 14px;
-  align-items: start;
+  min-width: 0;
 }
-.prof-left > .prof-progress-card, .prof-left > .prof-save-btn { grid-column: 1 / -1; }
 
 /* Progress card — gradient header */
 .prof-progress-card {
@@ -228,7 +227,6 @@
 
 .prof-save-btn {
   align-self: flex-start;
-  justify-self: start;
 }
 
 .prof-save-btn:disabled {
