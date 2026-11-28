@@ -1,0 +1,90 @@
+/* TopBar.css — brand, main nav and the account menu in one bar */
+
+.mkw-top {
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+  height: var(--topbar-h); padding: 0 36px 0 40px; flex-shrink: 0;
+  background: var(--glass-bg-strong);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 24px rgba(38,40,90,0.06);
+  /* above sticky page headers, so the open menu is never covered */
+  z-index: 60;
+}
+.mkw > .mkw-top { z-index: 60; }
+
+.mkw-top-brand { display: flex; align-items: center; gap: 12px; justify-self: start; }
+.mkw-top-brand img { width: 36px; height: 36px; object-fit: contain; }
+.mkw-top-brand span {
+  font-family: var(--font-display); font-weight: 700; font-size: 15px;
+  letter-spacing: -0.3px; color: var(--ink-1); white-space: nowrap;
+}
+
+.mkw-tabs { display: flex; gap: 4px; }
+.mkw-tab {
+  display: flex; align-items: center; gap: 8px; padding: 9px 16px; border-radius: var(--r-pill);
+  font-family: var(--font-display); font-size: 14px; font-weight: 500; color: var(--ink-2);
+  white-space: nowrap; transition: background 0.15s, color 0.15s;
+}
+.mkw-tab:hover { background: rgba(59,109,217,0.08); color: var(--ink-1); }
+.mkw-tab.active { background: var(--mk-navy); color: #fff; }
+.mkw-tab .tab-ic { display: flex; color: var(--ink-3); }
+.mkw-tab.active .tab-ic { color: var(--mk-yellow); }
+
+/* ── Account menu ── */
+.mkw-user { position: relative; justify-self: end; grid-column: 3; }
+.mkw-user-btn {
+  display: flex; align-items: center; gap: 6px; padding: 4px 8px 4px 4px;
+  border-radius: var(--r-pill); border: 1px solid var(--hairline-strong); background: transparent;
+  color: var(--ink-3); transition: background 0.15s, border-color 0.15s;
+}
+.mkw-user-btn:hover, .mkw-user-btn[aria-expanded="true"] { background: rgba(59,109,217,0.08); }
+.mkw-user-btn.active { border-color: var(--mk-navy); box-shadow: 0 0 0 1px var(--mk-navy); }
+.mkw-user-av {
+  width: 32px; height: 32px; border-radius: 50%; background: var(--mk-yellow); color: var(--mk-navy);
+  display: flex; align-items: center; justify-content: center; font-size: 11px; font-weight: 700;
+}
+.mkw-user-btn[aria-expanded="true"] .mkw-user-chev { transform: rotate(180deg); }
+
+.mkw-menu {
+  position: absolute; top: calc(100% + 10px); right: 0; width: 248px;
+  max-height: calc(100vh - var(--topbar-h) - 16px); overflow-y: auto;
+  background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-sm);
+  box-shadow: 0 16px 40px rgba(10,19,64,0.18); padding: 6px;
+}
+.mkw-menu-who { padding: 10px 12px; display: flex; flex-direction: column; min-width: 0; }
+.mkw-menu-who b { font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--ink-1); }
+.mkw-menu-who span { font-size: 11px; color: var(--ink-3); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mkw-menu-group { border-top: 1px solid var(--hairline); padding: 6px 0; }
+.mkw-menu-group:last-child { padding-bottom: 0; }
+.mkw-menu-label {
+  font-family: var(--font-display); font-size: 10px; font-weight: 700; letter-spacing: 1.8px;
+  text-transform: uppercase; color: var(--ink-3); padding: 6px 12px 4px;
+}
+.mkw-menu-item {
+  display: flex; align-items: center; gap: 10px; width: 100%; padding: 9px 12px;
+  border: none; background: none; border-radius: var(--r-xs); text-align: left;
+  font-family: var(--font-display); font-size: 14px; font-weight: 500; color: var(--ink-2);
+}
+.mkw-menu-item svg { color: var(--ink-3); flex-shrink: 0; }
+.mkw-menu-item:hover { background: rgba(59,109,217,0.08); color: var(--ink-1); }
+.mkw-menu-item.active { background: var(--mk-navy); color: #fff; }
+.mkw-menu-item.active svg { color: var(--mk-yellow); }
+.mkw-menu-item--danger:hover { background: rgba(224,82,79,0.08); color: var(--danger); }
+.mkw-menu-item--danger:hover svg { color: var(--danger); }
+
+/* Mid widths: drop the icons so the nav keeps its room */
+@media (max-width: 1100px) {
+  .mkw-tab .tab-ic { display: none; }
+}
+
+/* Narrow: brand + avatar on the first row, nav on a second row */
+@media (max-width: 700px) {
+  .mkw-top {
+    grid-template-columns: 1fr auto; height: auto; padding: 10px 16px 0; row-gap: 8px; column-gap: 12px;
+  }
+  .mkw-user { grid-column: 2; grid-row: 1; }
+  .mkw-tabs {
+    grid-column: 1 / -1; grid-row: 2; gap: 2px; justify-content: space-between;
+    overflow-x: auto; padding: 0 0 10px; scrollbar-width: none;
+  }
+  .mkw-tab { padding: 8px 12px; font-size: 13px; }
+}

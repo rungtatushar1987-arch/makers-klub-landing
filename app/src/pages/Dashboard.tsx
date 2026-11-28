@@ -32,14 +32,10 @@ export default function Dashboard() {
   const { user } = useUser()
   const { connections, incomingRequests, events, myRsvps, allRsvps, profile, loading, isOnboarding } = useKlub()
 
-  const firstName = user?.firstName || 'there'
-  const hour = new Date().getHours()
-  const greeting = hour < 12 ? 'morning' : hour < 17 ? 'afternoon' : 'evening'
-
   if (loading) return <div className="mkw-loading">Loading…</div>
 
   if (isOnboarding) return (
-    <div className="mkw-main-body mkw-main-body--onboarding" style={{ padding: '0 36px 64px 40px' }}>
+    <div className="mkw-main-body mkw-main-body--onboarding" style={{ padding: '28px 36px 64px 40px' }}>
       <Onboarding />
     </div>
   )
@@ -63,17 +59,8 @@ export default function Dashboard() {
 
   return (
     <>
-      <div className="mkw-pagehead">
-        <div>
-          <div className="eyebrow">{now.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}</div>
-          <h1>Good {greeting}, <em>{firstName}.</em></h1>
-        </div>
-        <div className="actions">
-          <Link to="/events" className="mk-btn mk-btn-primary mk-btn-sm">Browse events</Link>
-        </div>
-      </div>
-
       <div className="mkw-main-body hm">
+        <h1 className="sr-only">Home</h1>
         {/* ── Next up: the one thing to do ── */}
         {next && nextDate ? (
           <section className="hm-next" aria-labelledby="hm-next-h">

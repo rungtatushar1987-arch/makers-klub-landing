@@ -1,7 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
 import { useAuth } from '@clerk/clerk-react'
 import { KlubProvider } from './KlubContext'
-import Sidebar from './components/Sidebar'
+import TopBar from './components/TopBar'
 import Dashboard from './pages/Dashboard'
 import Events from './pages/Events'
 import Members from './pages/Members'
@@ -16,7 +16,7 @@ import OnboardingWizard from './pages/OnboardingWizard'
 function AppShell() {
   return (
     <div className="mkw">
-      <Sidebar />
+      <TopBar />
       <main className="mkw-main">
         <Outlet />
       </main>

@@ -75,9 +75,8 @@
   --fs-eyebrow:  10px;   /* Poppins 700 CAPS, ls 1.8px */
   --fs-stat:     26px;   /* Poppins 800 */
 
-  /* ── Sidebar ── */
-  --sidebar-w: 248px;
-  --sidebar-width: 248px;
+  /* ── Top bar ── */
+  --topbar-h: 64px;
 
   /* ── Legacy tokens (keep for backward compat) ── */
   --mk-cream:     #f5f1ea;

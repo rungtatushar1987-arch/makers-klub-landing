@@ -47,7 +47,7 @@
 /* detail panel */
 .ev-detail {
   position: relative; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-sm); box-shadow: var(--glass-shadow);
-  padding: 28px; max-height: calc(100vh - 120px); overflow-y: auto; display: flex; flex-direction: column; gap: 18px;
+  padding: 28px; max-height: calc(100vh - var(--topbar-h) - 120px); overflow-y: auto; display: flex; flex-direction: column; gap: 18px;
 }
 .ev-detail-empty { padding: 48px 24px; text-align: center; color: var(--ink-2); font-size: 14px; border: 1px dashed var(--hairline-strong); border-radius: var(--r-sm); }
 .ev-detail-close { display: none; }

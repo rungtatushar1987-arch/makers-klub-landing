@@ -27,116 +27,21 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 
 /* ── App shell ── */
 .mkw {
-  display: grid;
-  grid-template-columns: var(--sidebar-w) 1fr;
-  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  height: 100dvh;
   position: relative;
 }
 
 .mkw > * { position: relative; z-index: 1; }
 
-/* ── Sidebar ── */
-.mkw-side {
-  width: var(--sidebar-w);
-  background: var(--glass-bg-strong);
-  border-right: 1px solid var(--glass-border);
-  box-shadow: 2px 0 24px rgba(38,40,90,0.06);
-  padding: 28px 0;
-  display: flex;
-  flex-direction: column;
-  position: sticky;
-  top: 0;
-  height: 100vh;
-  overflow-y: auto;
-  z-index: 50;
-}
-
-.mkw-brand {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  padding: 0 20px 28px;
-}
-
-.mkw-brand-logo { width: 36px; height: 36px; flex-shrink: 0; }
-.mkw-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
-
-.mkw-brand-name {
-  font-family: var(--font-display); font-weight: 700;
-  font-size: 15px; letter-spacing: -0.3px; color: var(--ink-1);
-}
-
-.mkw-nav { display: flex; flex-direction: column; gap: 2px; flex: 1; padding: 0 12px; }
-
-.mkw-nav-label {
-  font-size: 10px; letter-spacing: 1.8px; text-transform: uppercase;
-  color: var(--ink-3); font-weight: 700; padding: 12px 12px 6px;
-  font-family: var(--font-display);
-}
-
-.mkw-nav-item {
-  display: flex; align-items: center; gap: 10px;
-  padding: 10px 14px; border-radius: var(--r-sm);
-  color: var(--ink-2); text-decoration: none;
-  font-family: var(--font-display); font-size: 14px; font-weight: 500;
-  cursor: pointer; transition: background 0.15s, color 0.15s;
-  border: none; background: none; width: 100%; text-align: left;
-}
-
-.mkw-nav-item:hover {
-  background: rgba(59,109,217,0.08);
-  color: var(--ink-1);
-}
-
-.mkw-nav-item.active {
-  background: var(--mk-navy);
-  color: #fff;
-}
-
-.mkw-nav-item.active .nav-ic { color: var(--mk-yellow); }
-
-.mkw-nav-item .nav-ic {
-  width: 20px; text-align: center; color: var(--ink-3);
-  font-size: 15px; flex-shrink: 0;
-  display: flex; align-items: center; justify-content: center;
-}
-
-/* Active nav-ic as gold pill */
-.mkw-nav-item.active .nav-ic {
-  background: var(--mk-yellow);
-  color: var(--mk-navy);
-  width: 28px; height: 22px; border-radius: var(--r-pill);
-  box-shadow: 0 3px 8px rgba(197,160,89,0.38);
-  font-size: 13px;
-}
-
-.mkw-side-foot {
-  padding: 14px 20px 0;
-  border-top: 1px solid var(--hairline);
-  margin-top: 12px;
-  display: flex; align-items: center; gap: 10px;
-}
-
-.mkw-side-foot .av {
-  width: 32px; height: 32px; border-radius: 50%;
-  background: var(--mk-yellow); color: var(--mk-navy);
-  display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-display); font-size: 11px; font-weight: 700; flex-shrink: 0;
-  box-shadow: 0 3px 8px rgba(197,160,89,0.30);
-}
-
-.mkw-side-foot .who {
-  font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--ink-1);
-  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
-}
-
-.mkw-side-foot .sub { font-size: 10px; color: var(--ink-3); margin-top: 1px; }
-
 /* ── Main content area ── */
 .mkw-main {
   display: flex;
   flex-direction: column;
-  height: 100vh;
+  flex: 1;
+  min-height: 0;
   overflow-y: auto;
   overflow-x: hidden;
   position: relative; z-index: 1;
@@ -149,7 +54,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 }
 
 .mkw-main-body--onboarding { overflow: visible; }
-.mkw-main:has(.mkw-main-body--onboarding) { height: auto; min-height: 100vh; overflow: visible; }
 
 /* ── Page head bar ── */
 .mkw-pagehead {
@@ -486,6 +390,9 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
   text-shadow: 0 2px 16px rgba(0,0,0,0.28);
 }
 
+.mkw-brand-logo { width: 36px; height: 36px; flex-shrink: 0; }
+.mkw-brand-logo img { width: 100%; height: 100%; object-fit: contain; }
+
 /* ── Pulse animation (match cards) ── */
 .mka-pulse {
   width: 10px; height: 10px; border-radius: 50%;
@@ -503,8 +410,6 @@ input:focus-visible, textarea:focus-visible, select:focus-visible { outline: non
 
 /* ── Responsive ── */
 @media (max-width: 860px) {
-  .mkw { grid-template-columns: 1fr; }
-  .mkw-side { display: none; }
   .mkw-main-body { padding: 20px 20px 64px; }
   .mkw-pagehead { padding: 14px 20px; }
   .mkw-stats { grid-template-columns: repeat(3, 1fr); }

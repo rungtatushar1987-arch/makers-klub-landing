@@ -115,7 +115,7 @@
 .hm-bar span { display: block; height: 100%; background: var(--mk-yellow); border-radius: inherit; }
 
 /* Keyboard focus for everything on this page */
-.hm a:focus-visible, .mkw-pagehead a:focus-visible {
+.hm a:focus-visible {
   outline: 2px solid var(--mk-violet); outline-offset: 2px;
 }
 
