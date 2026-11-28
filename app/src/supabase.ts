@@ -89,6 +89,7 @@ export type Event = {
   capacity: number | null
   registration_mode: 'in_app' | 'external'
   image_url?: string | null
+  created_at?: string
 }
 
 export type ConnectionStatus = 'pending' | 'accepted' | 'declined'

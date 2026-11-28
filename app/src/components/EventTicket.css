@@ -1,0 +1,51 @@
+/* EventTicket.css — a date stub, a perforation with two notches, then the details */
+
+.tk {
+  display: flex; align-items: stretch; background: var(--surface); position: relative;
+  border: 1px solid var(--hairline); border-radius: var(--r-sm); box-shadow: var(--glass-shadow);
+  overflow: hidden;
+}
+
+.tk-stub {
+  flex: 0 0 104px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 4px; padding: 18px 10px; font-family: var(--font-display); text-align: center;
+  background: var(--mk-yellow); color: var(--mk-navy); border-right: 2px dashed rgba(10,19,64,0.35);
+}
+.tk-stub b { font-size: 36px; font-weight: 800; line-height: 0.9; letter-spacing: -1px; }
+.tk-stub span { font-size: 12px; font-weight: 700; letter-spacing: 2px; }
+.tk-stub i { font-style: normal; font-size: 11px; font-weight: 600; opacity: 0.75; }
+.tk-stub::before, .tk-stub::after {
+  content: ''; position: absolute; right: -10px; width: 18px; height: 18px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--hairline);
+}
+.tk-stub::before { top: -10px; }
+.tk-stub::after { bottom: -10px; }
+
+.tk--new .tk-stub { background: var(--mk-navy); color: #fff; border-right-color: rgba(255,255,255,0.45); }
+.tk--past .tk-stub { background: #eef0f5; color: var(--ink-2); }
+
+.tk-body { flex: 1; min-width: 0; display: flex; align-items: center; gap: 20px; padding: 16px 20px 16px 26px; }
+.tk-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
+.tk-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.tk h3 { font-family: var(--font-display); font-size: 17px; font-weight: 700; line-height: 1.25; color: var(--ink-1); text-wrap: balance; }
+.tk-meta { font-size: 13px; color: var(--ink-2); }
+.tk-going { font-size: 12px; color: var(--ink-3); }
+
+.tk-badge {
+  font-family: var(--font-display); font-size: 11px; font-weight: 700; padding: 2px 10px; border-radius: var(--r-pill);
+  background: rgba(10,19,64,0.07); color: var(--ink-2); white-space: nowrap;
+}
+.tk-badge--new { background: var(--mk-yellow); color: var(--mk-navy); }
+.tk-badge--ok { background: rgba(52,210,123,0.2); color: #1e7a3f; }
+.tk-badge--wait { background: rgba(197,160,89,0.22); color: var(--mk-yellow-deep); }
+
+.tk-actions { display: flex; flex-direction: column; align-items: center; gap: 8px; flex-shrink: 0; }
+.tk-room { font-family: var(--font-display); font-size: 12px; font-weight: 600; color: var(--mk-violet); }
+.tk-room:hover { text-decoration: underline; }
+
+@media (max-width: 560px) {
+  .tk-stub { flex-basis: 68px; padding: 14px 6px; }
+  .tk-stub b { font-size: 26px; }
+  .tk-body { flex-direction: column; align-items: flex-start; gap: 12px; padding: 14px 14px 14px 20px; }
+  .tk-actions { flex-direction: row; gap: 14px; }
+}
