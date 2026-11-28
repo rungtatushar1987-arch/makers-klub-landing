@@ -11,6 +11,9 @@
     { "src": "/events(.*)", "dest": "/app/index.html" },
     { "src": "/network(.*)", "dest": "/app/index.html" },
     { "src": "/profile(.*)", "dest": "/app/index.html" },
+    { "src": "/resources(.*)", "dest": "/app/index.html" },
+    { "src": "/admin(.*)", "dest": "/app/index.html" },
+    { "src": "/onboarding(.*)", "dest": "/app/index.html" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
