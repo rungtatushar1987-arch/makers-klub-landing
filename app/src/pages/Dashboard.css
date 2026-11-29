@@ -1,13 +1,15 @@
-/* Dashboard.css — Home: an events feed with a sidebar for alerts, messages and notifications.
-   The tickets themselves are styled in components/EventTicket.css. */
+/* Dashboard.css — Home: your next event and who to meet there, then events and people,
+   with a sidebar for what's waiting, messages and notifications.
+   Past-event tickets are styled in components/EventTicket.css. */
 
-.hm { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; align-content: start; }
-.hm-feed { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
-.hm-section { display: flex; flex-direction: column; gap: 8px; }
+.hm { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; align-content: start; }
+.hm-feed { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
+.hm-section { display: flex; flex-direction: column; gap: 10px; }
 .hm-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
+.hm-strip { display: none; }
 
-.hm-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
-.hm-head h2 { font-family: var(--font-display); font-size: 15px; font-weight: 700; color: var(--ink-1); display: flex; align-items: center; gap: 8px; }
+.hm-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
+.hm-head h2, .hm-head h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--ink-1); display: flex; align-items: center; gap: 8px; }
 .hm-head a { font-family: var(--font-display); font-size: 12px; font-weight: 600; color: var(--mk-violet); }
 .hm-head a:hover { text-decoration: underline; }
 .hm-n {
@@ -16,13 +18,126 @@
   background: rgba(197,160,89,0.22); color: var(--mk-yellow-deep);
 }
 .hm-blank { font-size: 13px; color: var(--ink-2); padding: 20px; border: 1px dashed var(--hairline-strong); border-radius: var(--r-sm); }
+.hm-note { font-size: 13px; color: var(--ink-2); line-height: 1.55; margin-top: 2px; }
+.hm-more { display: inline-flex; align-items: center; min-height: 40px; font-family: var(--font-display); font-size: 13px; font-weight: 600; color: var(--mk-violet); }
+.hm-more:hover { text-decoration: underline; }
+.hm-why { font-size: 13px; font-weight: 600; color: #6b5420; line-height: 1.45; }
+.hm-error { display: block; font-size: 12px; color: #a32f2d; }
 
-.hm-card {
-  background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-sm);
-  box-shadow: var(--glass-shadow); padding: 16px 18px;
+/* ── Buttons and states ── */
+.hm-btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 0 20px;
+  border-radius: var(--r-pill); border: 1.5px solid transparent; cursor: pointer; white-space: nowrap;
+  font-family: var(--font-display); font-size: 13px; font-weight: 600; line-height: 1;
 }
+.hm-btn:disabled { opacity: 0.55; cursor: default; }
+.hm-btn--gold { background: var(--mk-yellow); color: var(--mk-navy); font-weight: 700; }
+.hm-btn--gold:hover:not(:disabled) { background: var(--mk-yellow-soft); }
+.hm-btn--navy { background: var(--mk-navy); color: #fff; }
+.hm-btn--line { background: var(--surface); color: var(--mk-navy); border-color: var(--mk-navy); }
+.hm-btn--line:hover:not(:disabled) { background: rgba(10,19,64,0.06); }
+.hm-btn--quiet { background: var(--surface); color: var(--ink-1); border-color: var(--hairline-strong); }
+.hm-btn--white { background: #fff; color: var(--mk-navy); font-weight: 700; }
+.hm-state {
+  display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: var(--r-pill);
+  background: #eef0f6; color: var(--ink-2); font-family: var(--font-display); font-size: 12px; font-weight: 600; white-space: nowrap;
+}
+.hm-state--ok { background: #dcf6e7; color: #05512a; }
+.hm-connect { display: flex; flex-direction: column; align-items: flex-end; gap: 4px; max-width: 220px; }
+.hm-pair { display: flex; gap: 8px; }
+
+/* ── Next event: a ticket, with the people to meet on its tear-off ── */
+.hm-next { container-type: inline-size; }
+.hm-hero { display: flex; align-items: stretch; overflow: hidden; background: var(--mk-navy); color: #fff; border-radius: var(--r-sm) var(--r-sm) 0 0; }
+.hm-hero-stub {
+  flex: 0 0 96px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+  background: var(--mk-yellow); color: var(--mk-navy); font-family: var(--font-display); padding: 16px 6px;
+}
+.hm-hero-stub b { font-size: 36px; font-weight: 800; line-height: 1; }
+.hm-hero-stub strong { font-size: 14px; }
+.hm-hero-stub span { font-size: 11px; }
+.hm-hero-main { flex: 1; min-width: 0; padding: 20px 22px; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
+.hm-kicker { font-size: 13px; font-weight: 600; color: #e3c486; }
+.hm-hero h2 { font-family: var(--font-display); font-size: 21px; font-weight: 700; line-height: 1.3; }
+.hm-hero h2 a { color: #fff; }
+.hm-hero h2 a:hover { text-decoration: underline; }
+.hm-hero-meta { font-size: 14px; color: #cbd1ea; }
+.hm-hero-act { margin-top: 10px; }
+.hm-hero-error { font-size: 13px; color: #ffc9c7; }
+.hm-hero-photo { flex: 0 0 200px; width: 200px; object-fit: cover; align-self: stretch; max-height: 220px; }
+
+.hm-tear {
+  background: var(--surface); border: 1px solid var(--hairline); border-top: 2px dashed rgba(10,19,64,0.28);
+  border-radius: 0 0 var(--r-sm) var(--r-sm); padding: 14px 20px; box-shadow: var(--glass-shadow);
+}
+.hm-tear > h3 { font-family: var(--font-display); font-size: 15px; font-weight: 700; margin-top: 4px; }
+.hm-tear > h3 ~ h3 { margin-top: 18px; }
+.hm-basis { border-top: 1px solid var(--hairline); padding-top: 10px; font-size: 12px; color: var(--ink-2); }
+.hm-basis a { color: var(--mk-violet); font-weight: 600; }
+
+.hm-people, .hm-keep, .hm-cards { list-style: none; }
+.hm-person { display: flex; align-items: center; gap: 12px; padding: 12px 0; }
+.hm-person + .hm-person { border-top: 1px solid var(--hairline); }
+.hm-person-who { flex: 1; min-width: 0; font-size: 13px; color: var(--ink-2); line-height: 1.5; overflow-wrap: anywhere; }
+.hm-person-who b { font-family: var(--font-display); font-size: 14px; color: var(--ink-1); margin-right: 4px; }
+.hm-face {
+  width: 44px; height: 44px; border-radius: 50%; flex-shrink: 0; color: var(--mk-navy);
+  display: inline-flex; align-items: center; justify-content: center;
+  font-family: var(--font-display); font-size: 13px; font-weight: 700;
+}
+
+/* ── Event rows ── */
+.hm-more-events { container-type: inline-size; }
+.hm-event { display: flex; align-items: stretch; overflow: hidden; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-sm); box-shadow: var(--glass-shadow); }
+.hm-event-stub { flex: 0 0 72px; display: flex; flex-direction: column; align-items: center; justify-content: center; background: var(--mk-navy); color: #fff; font-family: var(--font-display); }
+.hm-event-stub b { font-size: 24px; font-weight: 800; line-height: 1; }
+.hm-event-stub span { font-size: 12px; font-weight: 600; }
+.hm-event-main { flex: 1; min-width: 0; padding: 12px 16px; display: flex; flex-direction: column; justify-content: center; gap: 2px; }
+.hm-event h3 { font-family: var(--font-display); font-size: 15px; font-weight: 700; line-height: 1.35; }
+.hm-event h3 a { color: var(--ink-1); }
+.hm-event h3 a:hover { text-decoration: underline; }
+.hm-new { display: inline-block; margin-left: 8px; padding: 1px 8px; border-radius: var(--r-pill); background: rgba(197,160,89,0.22); color: #6b5420; font-size: 11px; vertical-align: middle; }
+.hm-event-meta { font-size: 13px; color: var(--ink-2); }
+.hm-event-photo { align-self: center; width: 72px; height: 72px; flex-shrink: 0; object-fit: cover; border-radius: var(--r-xs); }
+.hm-event-act { display: flex; align-items: center; gap: 10px; padding: 12px 16px; }
+
+/* ── More people ── */
+.hm-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(210px, 100%), 1fr)); gap: 12px; }
+.hm-pcard { display: flex; flex-direction: column; gap: 10px; padding: 16px; background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-sm); box-shadow: var(--glass-shadow); }
+.hm-pcard-top { display: flex; align-items: center; gap: 10px; }
+.hm-pcard h3 { font-family: var(--font-display); font-size: 14px; font-weight: 700; }
+.hm-pcard-top p { font-size: 12px; color: var(--ink-2); }
+.hm-pcard > .hm-connect, .hm-pcard > .hm-state { margin-top: auto; align-self: stretch; justify-content: center; align-items: stretch; max-width: none; }
+
+.hm-keep { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-sm); box-shadow: var(--glass-shadow); padding: 0 18px; }
+
+/* ── Following up ── */
+.hm-follow-top { background: var(--mk-navy); color: #fff; border-radius: var(--r-sm) var(--r-sm) 0 0; padding: 18px 20px; display: flex; flex-direction: column; gap: 4px; }
+.hm-follow-top h2 { font-family: var(--font-display); font-size: 20px; line-height: 1.3; }
+.hm-follow-top p:last-child { font-size: 14px; color: #cbd1ea; }
+.hm-follow .hm-pair { flex-wrap: wrap; justify-content: flex-end; }
+
+/* ── Interest picker ── */
+.hm-picker { background: var(--mk-navy); color: #fff; border-radius: var(--r-sm); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.hm-picker h2 { font-family: var(--font-display); font-size: 20px; }
+.hm-picker p { font-size: 14px; color: #cbd1ea; }
+.hm-chips, .hm-picker-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.hm-chip { min-height: 44px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid #7a83b3; background: transparent; color: #fff; font: 500 14px var(--font-body); cursor: pointer; }
+.hm-chip[aria-pressed="true"] { background: var(--mk-yellow); border-color: var(--mk-yellow); color: var(--mk-navy); font-weight: 600; }
+.hm-chip--plain { border-color: transparent; color: #e3c486; font-weight: 600; }
+.hm-picker .hm-hero-error { color: #ffc9c7; }
+
+/* ── Sidebar cards ── */
+.hm-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-sm); box-shadow: var(--glass-shadow); padding: 16px 18px; }
 .hm-card .hm-head { margin-bottom: 8px; }
+.hm-card .hm-head h2 { font-size: 15px; }
 .hm-empty { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+.hm-waiting { scroll-margin-top: 16px; }
+.hm-request { display: flex; flex-direction: column; gap: 10px; padding: 4px 0 14px; }
+.hm-request + .hm-request { border-top: 1px solid var(--hairline); padding-top: 14px; }
+.hm-request p { display: flex; flex-direction: column; font-size: 12px; color: var(--ink-2); }
+.hm-request b { font-family: var(--font-display); font-size: 13px; color: var(--ink-1); }
+.hm-request .hm-btn { flex: 1; }
 
 .hm-list { list-style: none; display: flex; flex-direction: column; }
 .hm-list li + li { border-top: 1px solid var(--hairline); }
@@ -40,11 +155,53 @@
   font-family: var(--font-display); font-size: 11px; font-weight: 700;
 }
 
-/* Keyboard focus for everything on this page */
-.hm a:focus-visible { outline: 2px solid var(--mk-violet); outline-offset: 2px; }
+/* Keyboard focus for everything on this page; white on the navy panels */
+.hm a:focus-visible, .hm button:focus-visible { outline: 2px solid var(--mk-violet); outline-offset: 2px; }
+.hm .hm-hero a:focus-visible, .hm .hm-picker button:focus-visible { outline-color: #fff; }
 
-/* Narrow: one column, with the sidebar first so alerts aren't buried under the feed */
+/* Event rows tighten when the column is narrow */
+@container (max-width: 520px) {
+  .hm-hero-stub { flex-basis: 66px; }
+  .hm-hero-stub b { font-size: 28px; }
+  .hm-hero-main { padding: 12px 14px 14px; }
+  .hm-hero h2 { font-size: 18px; }
+  .hm-hero-photo { flex-basis: 76px; width: 76px; }
+  .hm-event { flex-wrap: wrap; }
+  .hm-event-stub { flex-basis: 56px; }
+  .hm-event-main { padding: 12px; }
+  .hm-event-photo { display: none; }
+  .hm-event-act { flex-basis: 100%; justify-content: flex-end; border-top: 1px solid var(--hairline); padding: 8px 12px; }
+}
+
+/* Narrow: one column. What's waiting moves below the events, with a strip at the top pointing to it. */
 @media (max-width: 960px) {
-  .hm { grid-template-columns: minmax(0, 1fr); }
-  .hm-side { order: -1; }
+  .hm { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding: 14px 16px 48px; }
+  .hm > *, .hm-feed > * { flex-shrink: 0; }
+  .hm-feed, .hm-side { display: contents; }
+  .hm-strip {
+    display: flex; order: 0; justify-content: space-between; align-items: center; gap: 10px; flex-shrink: 0;
+    min-height: 48px; padding: 8px 14px; margin-bottom: -12px; border-radius: var(--r-xs);
+    background: #fbf5e8; border: 1px solid #e6d3a6; font-size: 13px; color: var(--ink-1);
+  }
+  .hm-strip-go { color: var(--mk-violet); font-weight: 600; }
+  .hm-picker, .hm-follow { order: 1; }
+  .hm-next, .hm-blank { order: 2; }
+  .hm-more-events { order: 3; }
+  .hm-waiting { order: 4; }
+  .hm-messages { order: 5; }
+  .hm-people-more { order: 6; }
+  .hm-keep-section { order: 7; }
+  .hm-past-section { order: 8; }
+  .hm-rooms { order: 9; }
+}
+
+@media (max-width: 480px) {
+  .hm-tear { padding: 12px 14px; }
+  .hm-face { display: none; }
+  .hm-pcard .hm-face { display: inline-flex; }
+  .hm-follow .hm-person { flex-wrap: wrap; }
+  /* names get the full width, with their two buttons underneath */
+  .hm-follow .hm-pair { flex-basis: 100%; }
+  .hm-follow .hm-pair .hm-btn { flex: 1; }
+  .hm-connect { max-width: 130px; }
 }
