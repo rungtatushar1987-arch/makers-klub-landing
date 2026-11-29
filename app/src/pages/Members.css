@@ -1,5 +1,6 @@
 /* Network — requests, search/filters, connection cards */
 .net { display: flex; flex-direction: column; gap: 20px; }
+.net > * { flex-shrink: 0; } /* stops sections being squashed (and requests hidden) when the page is taller than the screen */
 
 .net-av {
   width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
@@ -28,6 +29,7 @@
 }
 .net-search:focus { border-color: var(--mk-violet); box-shadow: 0 0 0 3px rgba(59,109,217,0.12); }
 .net-filters { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.net-filters select { max-width: 100%; text-overflow: ellipsis; } /* long event names must not widen the page */
 .net-chip {
   padding: 7px 14px; border-radius: var(--r-pill); cursor: pointer; border: 1px solid var(--hairline-strong);
   background: var(--surface); color: var(--ink-2); font-family: var(--font-display); font-size: 12px; font-weight: 600;
@@ -42,7 +44,7 @@
 .net-count { font-size: 12px; color: var(--ink-2); }
 
 /* cards */
-.net-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(520px, 1fr)); gap: 12px; align-items: start; }
+.net-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(520px, 100%), 1fr)); gap: 12px; align-items: start; }
 .net-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-sm); box-shadow: var(--glass-shadow); overflow: hidden; transition: border-color 0.15s, box-shadow 0.15s; }
 .net-card.editing { border-color: var(--mk-violet); box-shadow: 0 0 0 3px rgba(59,109,217,0.12); }
 .net-card-row { display: flex; align-items: flex-start; gap: 16px; padding: 18px 20px; }

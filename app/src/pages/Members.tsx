@@ -140,7 +140,7 @@ export default function Members() {
         {filtered.length === 0 && (
           <div className="net-empty">
             <b>{conns.length === 0 ? 'No connections yet' : 'No one matches these filters'}</b>
-            <p>{conns.length === 0 ? 'Scan someone’s QR code at an event, or connect with people from a past event’s attendee list.' : 'Try removing a filter.'}</p>
+            <p>{conns.length === 0 ? 'Connect with people from a past event’s attendee list.' : 'Try removing a filter.'}</p>
             {conns.length === 0
               ? <a href="/events" className="mk-btn mk-btn-primary mk-btn-sm">See events</a>
               : <button type="button" className="mk-btn mk-btn-ghost mk-btn-sm" onClick={clearFilters}>Clear filters</button>}

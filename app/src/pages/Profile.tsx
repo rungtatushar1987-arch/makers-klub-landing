@@ -220,25 +220,6 @@ export default function Profile() {
               )}
             </div>
 
-            <div className="prof-qr-card">
-              <div className="prof-qr-pwa-icon">
-                <svg width="44" height="44" viewBox="0 0 44 44" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <rect x="10" y="2" width="24" height="40" rx="4" fill="var(--mk-navy)" />
-                  <rect x="13" y="6" width="18" height="28" rx="2" fill="white" opacity="0.08" />
-                  <rect x="18" y="36" width="8" height="2" rx="1" fill="white" opacity="0.4" />
-                  <rect x="15" y="10" width="6" height="6" rx="1" fill="var(--mk-yellow)" />
-                  <rect x="23" y="10" width="6" height="6" rx="1" fill="var(--mk-yellow)" opacity="0.6" />
-                  <rect x="15" y="18" width="6" height="6" rx="1" fill="var(--mk-yellow)" opacity="0.6" />
-                  <rect x="23" y="18" width="6" height="6" rx="1" fill="var(--mk-yellow)" />
-                  <rect x="15" y="26" width="6" height="2" rx="1" fill="var(--mk-yellow)" opacity="0.4" />
-                  <rect x="23" y="26" width="6" height="2" rx="1" fill="var(--mk-yellow)" opacity="0.4" />
-                </svg>
-              </div>
-              <div className="prof-qr-title">Use the app to access your QR</div>
-              <div className="prof-qr-sub">Your personal QR code lives in the Solopreneurs Club app. Open it on your phone to show your QR at events — or scan someone else's to connect instantly.</div>
-              <a href="https://app.makersklub.com" target="_blank" rel="noopener noreferrer" className="prof-qr-app-link">Open app →</a>
-            </div>
-
             {isComplete ? (
               <div className="prof-complete-banner">
                 <div className="prof-complete-banner-pct">{pct}%</div>

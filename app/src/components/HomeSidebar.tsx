@@ -11,7 +11,7 @@ type Item = { id: string; to: string; title: string; detail: string; at?: string
 
 const POST_VERB: Record<RoomPost['kind'], string> = { question: 'asked a question', intro: 'introduced themselves', link: 'shared a link', reply: 'replied' }
 const DAY = 86400000
-const APP_URL = 'https://app.makersklub.com'
+const APP_URL = 'https://app.thesoloprenuers.club'
 const LIMIT = 4
 
 function ago(iso: string) {
