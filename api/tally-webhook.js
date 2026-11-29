@@ -2,7 +2,7 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const LOGO_URL = "https://ld1getdcu5h4jiyg.public.blob.vercel-storage.com/images/Main%20Logo%20%283%29.png";
+const LOGO_URL = "https://www.thesoloprenuers.club/logo.png";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -31,16 +31,16 @@ export default async function handler(req, res) {
     console.log(`Sending confirmation to ${email} (${role})`);
 
     const data = await resend.emails.send({
-      from: "Makers Klub <hello@makersklub.com>",
+      from: "The Solopreneurs Club <hello@makersklub.com>",
       to: email,
-      subject: "Welcome to Makers Klub",
+      subject: "Welcome to The Solopreneurs Club",
       headers: {
         "List-Unsubscribe": "<mailto:hello@makersklub.com?subject=unsubscribe>",
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
       },
-      text: `Welcome to Makers Klub.
+      text: `Welcome to The Solopreneurs Club.
 
-You're on the waitlist — and we're glad you found us. Makers Klub is still early, and that's exactly why this is a good time to be here.
+You're on the waitlist — and we're glad you found us. The Solopreneurs Club is still early, and that's exactly why this is a good time to be here.
 
 We're building a community for freelancers, founders, and solopreneurs in creative industries in Berlin — through events, working sessions, and the kind of introductions you can't engineer on LinkedIn. Follow along as we grow.
 
@@ -51,7 +51,7 @@ Follow us on Instagram: https://www.instagram.com/themakersklub/
 
 See you in the room.
 — Tushar
-Founder, Makers Klub · Berlin
+Founder, The Solopreneurs Club · Berlin
 makersklub.com`,
       html: `
 <!DOCTYPE html>
@@ -59,7 +59,7 @@ makersklub.com`,
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Welcome to Makers Klub</title>
+  <title>Welcome to The Solopreneurs Club</title>
 </head>
 <body style="margin:0;padding:0;background:#f5f1ea;font-family:Arial,sans-serif;">
   <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="padding:48px 20px;">
@@ -75,17 +75,17 @@ makersklub.com`,
               <table width="100%" cellpadding="0" cellspacing="0" role="presentation" style="margin-bottom:28px;">
                 <tr>
                   <td align="center">
-                    <img src="${LOGO_URL}" alt="Makers Klub" width="96" height="96" style="display:block;border:0;" />
+                    <img src="${LOGO_URL}" alt="The Solopreneurs Club" width="96" height="96" style="display:block;border:0;" />
                   </td>
                 </tr>
               </table>
 
               <p style="margin:0 0 20px;font-size:21px;font-weight:600;color:#0f1e3d;line-height:1.3;">
-                Welcome to Makers Klub.
+                Welcome to The Solopreneurs Club.
               </p>
 
               <p style="margin:0 0 14px;font-size:14px;color:#4a5878;line-height:1.75;">
-                You're on the waitlist — and we're glad you found us. Makers Klub is still early, and that's exactly why this is a good time to be here.
+                You're on the waitlist — and we're glad you found us. The Solopreneurs Club is still early, and that's exactly why this is a good time to be here.
               </p>
 
               <p style="margin:0 0 28px;font-size:14px;color:#4a5878;line-height:1.75;">
@@ -136,7 +136,7 @@ makersklub.com`,
               <!-- Signature -->
               <div style="margin-top:36px;padding-top:20px;border-top:1px solid #e0d8c8;">
                 <p style="margin:0;font-size:13px;color:#0f1e3d;font-weight:500;">Tushar Rungta</p>
-                <p style="margin:2px 0 0;font-size:13px;color:#8a93a8;">Founder, Makers Klub</p>
+                <p style="margin:2px 0 0;font-size:13px;color:#8a93a8;">Founder, The Solopreneurs Club</p>
               </div>
 
             </td>
@@ -146,9 +146,9 @@ makersklub.com`,
           <tr>
             <td style="padding:24px 0 0;">
               <p style="margin:0;font-size:12px;color:#8a93a8;line-height:1.6;">
-                Makers Klub · Berlin ·
+                The Solopreneurs Club · Berlin ·
                 <a href="https://www.makersklub.com" style="color:#8a93a8;">makersklub.com</a><br/>
-                You're receiving this because you signed up to Makers Klub.
+                You're receiving this because you signed up to The Solopreneurs Club.
               </p>
             </td>
           </tr>

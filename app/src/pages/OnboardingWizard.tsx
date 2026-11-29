@@ -80,7 +80,7 @@ export default function OnboardingWizard({ onClose }: OnboardingWizardProps = {}
         <button type="button" className="ow-exit-link" onClick={handleExit}>← Back to profile</button>
 
         <div className="ow-header">
-          <div className="ow-logo">makers klub</div>
+          <div className="ow-logo">the solopreneurs club</div>
         </div>
 
         <div className="ow-card">

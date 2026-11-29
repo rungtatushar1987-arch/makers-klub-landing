@@ -19,16 +19,16 @@ export default async function handler(req, res) {
     const data = await resend.emails.send({
       from: "hello@makersklub.com",
       to: email,
-      subject: "You're on the Makers Klub waitlist! 🎉",
+      subject: "You're on the Solopreneurs Club waitlist! 🎉",
       html: `
         <!DOCTYPE html>
         <html>
         <body style="font-family: sans-serif; padding: 40px; background: #faf9fc;">
           <div style="max-width: 600px; margin: 0 auto; background: white; padding: 40px; border-radius: 16px;">
             <h1 style="color: #013dc4;">🎉 You're on the list, ${name}!</h1>
-            <p>Welcome to Makers Klub — the premium networking platform for creative professionals in Berlin.</p>
+            <p>Welcome to The Solopreneurs Club — the premium networking platform for creative professionals in Berlin.</p>
             <p>We'll be in touch personally when we launch.</p>
-            <p style="margin-top: 40px; color: #6b6b80; font-size: 14px;">Makers Klub · Berlin, Germany</p>
+            <p style="margin-top: 40px; color: #6b6b80; font-size: 14px;">The Solopreneurs Club · Berlin, Germany</p>
           </div>
         </body>
         </html>

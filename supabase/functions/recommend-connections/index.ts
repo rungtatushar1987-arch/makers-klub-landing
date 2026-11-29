@@ -113,7 +113,7 @@ Deno.serve(async (req: Request) => {
   Goals: ${goals.length > 0 ? goals.join('; ') : 'None specified'}`;
   }).join('\n');
 
-  const prompt = `You are matching members for Makers Klub, a Berlin-based creative community, based on shared or complementary goals.
+  const prompt = `You are matching members for The Solopreneurs Club, a Berlin-based creative community, based on shared or complementary goals.
 
 THE VIEWER (find the best matches for this person):
 - Name: ${viewer.full_name || 'Unknown'}

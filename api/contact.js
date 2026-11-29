@@ -21,10 +21,10 @@ export default async function handler(req, res) {
         "Authorization": `Bearer ${process.env.RESEND_API_KEY}`,
       },
       body: JSON.stringify({
-        from: "Makers Klub Website <hello@makersklub.com>",
+        from: "The Solopreneurs Club Website <hello@makersklub.com>",
         to: "contact@tusharrungta.com",
         reply_to: email,
-        subject: "New Enquiry — Makers Klub",
+        subject: "New Enquiry — The Solopreneurs Club",
         html: `
           <h2>New Enquiry from ${name}</h2>
           <p><strong>Name:</strong> ${name}</p>

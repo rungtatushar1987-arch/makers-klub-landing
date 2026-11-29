@@ -77,9 +77,9 @@ export default function Login() {
       {/* Brand */}
       <div className="mkw-login-brand">
         <div className="mkw-brand-logo">
-          <img src="logo.svg" alt="Makers Klub" />
+          <img src="logo.png" alt="The Solopreneurs Club" />
         </div>
-        <span className="mkw-login-name">Makers Klub</span>
+        <span className="mkw-login-name">The Solopreneurs Club</span>
       </div>
       <p className="mkw-login-tagline">Build connections that matter</p>
 

@@ -68,8 +68,8 @@ export default function TopBar() {
   return (
     <header className="mkw-top">
       <Link to="/home" className="mkw-top-brand">
-        <img src="/logo.svg" alt="" />
-        <span>Makers Klub</span>
+        <img src="/logo.png" alt="" />
+        <span>The Solopreneurs Club</span>
       </Link>
 
       <nav className="mkw-tabs" aria-label="Main">

@@ -235,7 +235,7 @@ export default function Profile() {
                 </svg>
               </div>
               <div className="prof-qr-title">Use the app to access your QR</div>
-              <div className="prof-qr-sub">Your personal QR code lives in the Makers Klub app. Open it on your phone to show your QR at events — or scan someone else's to connect instantly.</div>
+              <div className="prof-qr-sub">Your personal QR code lives in the Solopreneurs Club app. Open it on your phone to show your QR at events — or scan someone else's to connect instantly.</div>
               <a href="https://app.makersklub.com" target="_blank" rel="noopener noreferrer" className="prof-qr-app-link">Open app →</a>
             </div>
 

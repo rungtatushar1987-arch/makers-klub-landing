@@ -46,7 +46,7 @@ export default function Resources() {
     <>
       <div className="mkw-pagehead">
         <div>
-          <div className="eyebrow">Berlin · Makers Klub</div>
+          <div className="eyebrow">Berlin · The Solopreneurs Club</div>
           <h1>Resources</h1>
           <p className="sub">Templates, guides and tools curated for freelancers.</p>
         </div>

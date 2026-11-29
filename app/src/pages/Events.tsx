@@ -80,7 +80,7 @@ export default function Events() {
     <>
       <div className="mkw-pagehead">
         <div>
-          <div className="eyebrow">Berlin · Makers Klub</div>
+          <div className="eyebrow">Berlin · The Solopreneurs Club</div>
           <h1>Events</h1>
           <p className="sub">Show up, meet people, grow your network.</p>
         </div>
@@ -315,11 +315,11 @@ function PastAttendees({ event }: { event: Event }) {
       <h3>Who came</h3>
       {luma && (
         <p className="ev-stats">
-          {luma.registered} registered{luma.checked_in > 0 ? ` · ${luma.checked_in} checked in` : ''}{attendees.length > 0 ? ` · ${attendees.length} on Makers Klub` : ''}
+          {luma.registered} registered{luma.checked_in > 0 ? ` · ${luma.checked_in} checked in` : ''}{attendees.length > 0 ? ` · ${attendees.length} on The Solopreneurs Club` : ''}
         </p>
       )}
       {attendees.length === 0 ? (
-        <p className="ev-muted">{luma?.registered ? "None of them have joined Makers Klub yet. They'll show up here once they do." : 'No other attendees found.'}</p>
+        <p className="ev-muted">{luma?.registered ? "None of them have joined The Solopreneurs Club yet. They'll show up here once they do." : 'No other attendees found.'}</p>
       ) : (
         <ul className="ev-people ev-people--connect">
           {attendees.map((a, j) => {

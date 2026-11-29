@@ -1,7 +1,7 @@
 {
-  "name": "Makers Klub",
-  "short_name": "Makers Klub",
-  "description": "The Makers Klub members platform",
+  "name": "The Solopreneurs Club",
+  "short_name": "Solopreneurs",
+  "description": "The Solopreneurs Club members platform",
   "start_url": "/home",
   "display": "standalone",
   "background_color": "#0f1e3d",
@@ -9,9 +9,9 @@
   "orientation": "portrait",
   "icons": [
     {
-      "src": "/logo.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
+      "src": "/logo.png",
+      "sizes": "640x640",
+      "type": "image/png",
       "purpose": "any maskable"
     }
   ]

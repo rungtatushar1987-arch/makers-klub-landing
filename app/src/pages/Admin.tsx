@@ -456,7 +456,7 @@ export default function Admin() {
           <h1>Dashboard</h1>
         </div>
         <div className="actions">
-          <span className="adm-badge">Makers Klub · Admin</span>
+          <span className="adm-badge">The Solopreneurs Club · Admin</span>
         </div>
       </div>
 
@@ -503,7 +503,7 @@ export default function Admin() {
                 <div style={{ fontFamily: 'var(--font-display)', fontWeight: 700, fontSize: 13, color: 'var(--ink-1)' }}>Show Luma guest names to members</div>
                 <div style={{ fontSize: 12, color: 'var(--ink-3)', fontFamily: 'var(--font-body)', marginTop: 2 }}>
                   {showLumaNames
-                    ? 'On: members see past attendees who are not on Makers Klub yet, by name.'
+                    ? 'On: members see past attendees who are not on The Solopreneurs Club yet, by name.'
                     : 'Off: members see attendee counts and app members only. Turn on once guests have consented.'}
                 </div>
               </div>
