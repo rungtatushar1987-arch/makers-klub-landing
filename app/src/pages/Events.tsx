@@ -281,7 +281,7 @@ function PastAttendees({ event }: { event: Event }) {
       const { data: lumaData } = await db.rpc('luma_event_attendance', { p_event_id: event.id })
       const { data: rsvpData } = await db.from('event_rsvps').select('clerk_user_id').eq('event_id', event.id).eq('status', 'going')
       const ids = ((rsvpData as { clerk_user_id: string }[]) || []).map(r => r.clerk_user_id).filter(id => id !== user?.id)
-      const { data: profiles } = ids.length ? await db.from('profiles').select('*').in('clerk_user_id', ids) : { data: [] }
+      const { data: profiles } = ids.length ? await db.from('profile_directory').select('*').in('clerk_user_id', ids) : { data: [] }
       if (cancelled) return
       const byId = new Map((profiles || []).map((p: Profile) => [p.clerk_user_id, p]))
       const mineIds = new Set(connections.map(c => c.direction === 'incoming' ? c.clerk_user_id : c.connected_clerk_user_id))

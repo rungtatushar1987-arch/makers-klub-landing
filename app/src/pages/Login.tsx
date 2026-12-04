@@ -33,7 +33,7 @@ export default function Login() {
     (async () => {
       const [{ data: eventRows }, { data: profileRows }] = await Promise.all([
         supabase.from('events').select('*').order('date'),
-        supabase.from('profiles').select('*').order('created_at', { ascending: false }),
+        supabase.from('profile_directory').select('*').order('created_at', { ascending: false }),
       ])
       const now = new Date()
       setEvents((eventRows ?? []).filter(e => new Date(e.date) >= now).slice(0, 5))

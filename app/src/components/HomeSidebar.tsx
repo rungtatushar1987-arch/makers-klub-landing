@@ -57,7 +57,7 @@ export function useHomeActivity() {
       const msgRows = (msg.data || []) as Message[]
       const postRows = (room.data || []) as RoomPost[]
       const ids = [...new Set([...msgRows.map(m => m.sender_clerk_user_id), ...postRows.map(p => p.clerk_user_id)])]
-      const { data: profiles } = ids.length ? await db.from('profiles').select('*').in('clerk_user_id', ids) : { data: [] }
+      const { data: profiles } = ids.length ? await db.from('profile_directory').select('*').in('clerk_user_id', ids) : { data: [] }
       if (stale) return
       setPeople(new Map(((profiles || []) as Profile[]).map(p => [p.clerk_user_id, p])))
       setMessageError(!!msg.error)

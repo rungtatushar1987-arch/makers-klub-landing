@@ -36,7 +36,7 @@ async function fetchProfiles(db: ReturnType<typeof getSupabaseClient>, ids: stri
   const unique = [...new Set(ids)]
   const batches = []
   for (let i = 0; i < unique.length; i += ID_BATCH) {
-    batches.push(db.from('profiles').select(PUBLIC_PROFILE_COLUMNS).in('clerk_user_id', unique.slice(i, i + ID_BATCH)))
+    batches.push(db.from('profile_directory').select(PUBLIC_PROFILE_COLUMNS).in('clerk_user_id', unique.slice(i, i + ID_BATCH)))
   }
   const results = await Promise.all(batches)
   return results.flatMap(r => (r.data || []) as unknown as Profile[])
@@ -131,7 +131,7 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
     const uniqueIds = [...new Set(otherIds)]
     let profileMap = new Map<string, Profile>()
     if (uniqueIds.length > 0) {
-      const { data: profilesData } = await db.from('profiles').select('*').in('clerk_user_id', uniqueIds)
+      const { data: profilesData } = await db.from('profile_directory').select('*').in('clerk_user_id', uniqueIds)
       profileMap = new Map((profilesData || []).map((p: Profile) => [p.clerk_user_id, p]))
     }
 
@@ -182,7 +182,7 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
     ))]
     let profileMap = new Map<string, Profile>()
     if (uniqueIds.length > 0) {
-      const { data: profilesData } = await db.from('profiles').select('*').in('clerk_user_id', uniqueIds)
+      const { data: profilesData } = await db.from('profile_directory').select('*').in('clerk_user_id', uniqueIds)
       profileMap = new Map((profilesData || []).map((p: Profile) => [p.clerk_user_id, p]))
     }
     const outgoingRows: Connection[] = (outgoingData || []).map((c: any) => ({
