@@ -14,6 +14,7 @@
     { "src": "/resources(.*)", "dest": "/app/index.html" },
     { "src": "/admin(.*)", "dest": "/app/index.html" },
     { "src": "/onboarding(.*)", "dest": "/app/index.html" },
+    { "src": "/welcome(.*)", "dest": "/app/index.html" },
     { "handle": "filesystem" },
     { "src": "/(.*)", "dest": "/index.html" }
   ]
