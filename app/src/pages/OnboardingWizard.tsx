@@ -3,8 +3,6 @@ import { useUser, useSession } from '@clerk/clerk-react'
 import { useNavigate } from 'react-router-dom'
 import { upsertProfile, type Profile } from '../supabase'
 import { useKlub } from '../KlubContext'
-import { INTERESTS, LOOKING_FOR_OPTIONS } from '../profileOptions'
-import MultiSelectDropdown from '../components/MultiSelectDropdown'
 import './OnboardingWizard.css'
 
 type OnboardingWizardProps = {
@@ -25,18 +23,10 @@ export default function OnboardingWizard({ onClose }: OnboardingWizardProps = {}
 
   const [roleCategory, setRoleCategory] = useState(profile?.role_category || '')
   const [bio, setBio] = useState(profile?.bio || '')
-  const [interests, setInterests] = useState<string[]>(profile?.industries || [])
-  const [lookingTo, setLookingTo] = useState(profile?.looking_to || '')
 
   const valid =
     roleCategory.trim().length > 0 &&
-    bio.trim().length > 0 &&
-    interests.length > 0 &&
-    lookingTo !== ''
-
-  function toggleInterest(interest: string) {
-    setInterests(prev => prev.includes(interest) ? prev.filter(i => i !== interest) : [...prev, interest])
-  }
+    bio.trim().length > 0
 
   async function handleFinish() {
     if (!user || !valid || saving) return
@@ -48,8 +38,6 @@ export default function OnboardingWizard({ onClose }: OnboardingWizardProps = {}
     const savedProfile = await upsertProfile(user.id, {
       role_category: roleCategory.trim(),
       bio: bio.trim(),
-      industries: interests,
-      looking_to: lookingTo,
       full_name: profile?.full_name || user.fullName || '',
       email: profile?.email || user.primaryEmailAddress?.emailAddress || null,
       onboarding_complete: true,
@@ -110,32 +98,6 @@ export default function OnboardingWizard({ onClose }: OnboardingWizardProps = {}
                 onChange={e => setBio(e.target.value)}
                 placeholder="What you do + what you're working on right now"
               />
-            </div>
-
-            <div className="mkw-form-group">
-              <label className="mkw-form-label">Interests <span className="ow-req">*</span></label>
-              <MultiSelectDropdown
-                options={INTERESTS}
-                selected={interests}
-                onToggle={toggleInterest}
-                placeholder="Select your interests…"
-              />
-            </div>
-
-            <div className="mkw-form-group">
-              <label className="mkw-form-label">What are you looking for? <span className="ow-req">*</span></label>
-              <div className="ow-option-list">
-                {LOOKING_FOR_OPTIONS.map(opt => (
-                  <button
-                    key={opt.value}
-                    type="button"
-                    className={`ow-option-card ${lookingTo === opt.value ? 'ow-option-card-selected' : ''}`}
-                    onClick={() => setLookingTo(opt.value)}
-                  >
-                    {opt.label}
-                  </button>
-                ))}
-              </div>
             </div>
           </div>
 

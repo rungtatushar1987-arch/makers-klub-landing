@@ -1,12 +1,10 @@
 // The pieces of Home's main column: your next event and who to meet there, other events, people,
-// following up, and the interest picker for members who haven't chosen any yet.
+// and following up.
 
 import { useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
-import { useUser, useSession } from '@clerk/clerk-react'
 import { useKlub, type Rsvp, type RsvpStatus } from '../KlubContext'
-import { getSupabaseClient, getInitials, type Connection, type Event, type Profile } from '../supabase'
-import { INTERESTS } from '../profileOptions'
+import { getInitials, type Connection, type Event, type Profile } from '../supabase'
 import { endOf, type Suggestion } from '../suggestions'
 import { countdown } from './EventTicket'
 
@@ -137,7 +135,7 @@ export function NextEvent({ event, status, going, people, userId }: NextProps) {
               <Link to={everyone}>See all {others.length} going</Link>
             </div>
             <ul className="hm-people">{people.map(s => <PersonRow key={s.id} s={s} />)}</ul>
-            <p className="hm-basis">Suggestions use your interests and past events. <Link to="/profile">Change your interests</Link></p>
+            <p className="hm-basis">Suggestions use interests saved earlier and events you’ve been to.</p>
           </>
         ) : others.length > 0 ? (
           <>
@@ -271,48 +269,5 @@ export function KeepInTouch({ people }: { people: Connection[] }) {
         </li>
       ))}
     </ul>
-  )
-}
-
-const FIRST_INTERESTS = 4
-
-export function InterestPicker({ onDone }: { onDone: () => void }) {
-  const { user } = useUser()
-  const { session } = useSession()
-  const { refresh } = useKlub()
-  const [picked, setPicked] = useState<string[]>([])
-  const [all, setAll] = useState(false)
-  const [busy, setBusy] = useState(false)
-  const [error, setError] = useState(false)
-
-  async function save() {
-    if (!user) return
-    setBusy(true); setError(false)
-    const db = getSupabaseClient(await session?.getToken())
-    // Reading the row back catches a save the database quietly refused.
-    const { data, error: failure } = await db.from('profiles').update({ industries: picked }).eq('clerk_user_id', user.id).select('clerk_user_id')
-    if (failure || !data?.length) { setBusy(false); setError(true); return }
-    await refresh()
-  }
-
-  return (
-    <section className="hm-picker" aria-labelledby="hm-picker-h">
-      <div>
-        <h2 id="hm-picker-h">Who would you like to meet?</h2>
-        <p>Pick a few areas. We’ll save them as interests on your profile and use them for suggestions.</p>
-      </div>
-      <div className="hm-chips" role="group" aria-label="Interests">
-        {(all ? INTERESTS : INTERESTS.slice(0, FIRST_INTERESTS)).map(i => (
-          <button key={i} type="button" className="hm-chip" aria-pressed={picked.includes(i)}
-            onClick={() => setPicked(p => p.includes(i) ? p.filter(x => x !== i) : [...p, i])}>{i}</button>
-        ))}
-        {!all && <button type="button" className="hm-chip hm-chip--plain" onClick={() => setAll(true)}>Show all</button>}
-      </div>
-      <div className="hm-picker-foot">
-        <button type="button" className="hm-btn hm-btn--white" disabled={busy || picked.length === 0} onClick={save}>{busy ? 'Saving…' : 'Show my suggestions'}</button>
-        <button type="button" className="hm-chip hm-chip--plain" onClick={onDone}>Skip for now</button>
-      </div>
-      {error && <p className="hm-hero-error" role="alert">Your interests weren’t saved. Please try again.</p>}
-    </section>
   )
 }

@@ -64,8 +64,6 @@ export function calcProfileProgress(p: Partial<Profile> | null | undefined): { p
     !!p?.full_name?.trim(),
     !!p?.role_category?.trim(),
     !!p?.bio?.trim(),
-    !!p?.looking_to,
-    !!(p?.industries && p.industries.length > 0),
     !!(p?.website_url?.trim() || p?.linkedin_url?.trim() || p?.instagram_url?.trim()),
   ]
   const filled = has.filter(Boolean).length

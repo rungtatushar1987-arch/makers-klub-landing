@@ -37,7 +37,6 @@
 .hm-btn--line { background: var(--surface); color: var(--mk-navy); border-color: var(--mk-navy); }
 .hm-btn--line:hover:not(:disabled) { background: rgba(10,19,64,0.06); }
 .hm-btn--quiet { background: var(--surface); color: var(--ink-1); border-color: var(--hairline-strong); }
-.hm-btn--white { background: #fff; color: var(--mk-navy); font-weight: 700; }
 .hm-state {
   display: inline-flex; align-items: center; min-height: 32px; padding: 0 14px; border-radius: var(--r-pill);
   background: #eef0f6; color: var(--ink-2); font-family: var(--font-display); font-size: 12px; font-weight: 600; white-space: nowrap;
@@ -117,16 +116,6 @@
 .hm-follow-top p:last-child { font-size: 14px; color: #cbd1ea; }
 .hm-follow .hm-pair { flex-wrap: wrap; justify-content: flex-end; }
 
-/* ── Interest picker ── */
-.hm-picker { background: var(--mk-navy); color: #fff; border-radius: var(--r-sm); padding: 20px; display: flex; flex-direction: column; gap: 14px; }
-.hm-picker h2 { font-family: var(--font-display); font-size: 20px; }
-.hm-picker p { font-size: 14px; color: #cbd1ea; }
-.hm-chips, .hm-picker-foot { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-.hm-chip { min-height: 44px; padding: 0 14px; border-radius: var(--r-pill); border: 1px solid #7a83b3; background: transparent; color: #fff; font: 500 14px var(--font-body); cursor: pointer; }
-.hm-chip[aria-pressed="true"] { background: var(--mk-yellow); border-color: var(--mk-yellow); color: var(--mk-navy); font-weight: 600; }
-.hm-chip--plain { border-color: transparent; color: #e3c486; font-weight: 600; }
-.hm-picker .hm-hero-error { color: #ffc9c7; }
-
 /* ── Sidebar cards ── */
 .hm-card { background: var(--surface); border: 1px solid var(--hairline); border-radius: var(--r-sm); box-shadow: var(--glass-shadow); padding: 16px 18px; }
 .hm-card .hm-head { margin-bottom: 8px; }
@@ -157,7 +146,7 @@
 
 /* Keyboard focus for everything on this page; white on the navy panels */
 .hm a:focus-visible, .hm button:focus-visible { outline: 2px solid var(--mk-violet); outline-offset: 2px; }
-.hm .hm-hero a:focus-visible, .hm .hm-picker button:focus-visible { outline-color: #fff; }
+.hm .hm-hero a:focus-visible { outline-color: #fff; }
 
 /* Event rows tighten when the column is narrow */
 @container (max-width: 520px) {
@@ -184,7 +173,7 @@
     background: #fbf5e8; border: 1px solid #e6d3a6; font-size: 13px; color: var(--ink-1);
   }
   .hm-strip-go { color: var(--mk-violet); font-weight: 600; }
-  .hm-picker, .hm-follow { order: 1; }
+  .hm-follow { order: 1; }
   .hm-next, .hm-blank { order: 2; }
   .hm-more-events { order: 3; }
   .hm-waiting { order: 4; }

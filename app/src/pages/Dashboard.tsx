@@ -1,12 +1,12 @@
-import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useUser } from '@clerk/clerk-react'
 import { useKlub } from '../KlubContext'
 import type { Event } from '../supabase'
 import EventTicket from '../components/EventTicket'
 import { MessagesCard, NotificationsCard, WaitingCard, useHomeActivity } from '../components/HomeSidebar'
-import { EventRow, FollowUp, InterestPicker, KeepInTouch, MorePeople, NextEvent, otherId } from '../components/HomeParts'
+import { EventRow, FollowUp, KeepInTouch, MorePeople, NextEvent, otherId } from '../components/HomeParts'
 import { endOf, eventReason, justAttended, morePeople, notYetConnected, peopleForEvent, type Data } from '../suggestions'
+import AboutYouPrompt from '../components/AboutYouPrompt'
 import './Dashboard.css'
 
 // An event is marked "New" for two weeks, or until you register for it.
@@ -15,17 +15,11 @@ const EVENTS_LIMIT = 4
 const PAST_LIMIT = 3
 const KEEP_LIMIT = 2
 const FOLLOW_UP_LIMIT = 3
-const SKIP_KEY = 'mk_home_skip_interests'
-
-function skippedBefore() {
-  try { return sessionStorage.getItem(SKIP_KEY) === '1' } catch { return false }
-}
 
 export default function Dashboard() {
   const { user } = useUser()
   const { events, myRsvps, allRsvps, connections, profile, loading } = useKlub()
   const activity = useHomeActivity()
-  const [skipped, setSkipped] = useState(skippedBefore)
 
   if (loading) return <div className="mkw-loading">Loading…</div>
 
@@ -58,19 +52,13 @@ export default function Dashboard() {
     .sort((a, b) => Number(!!b.notes?.trim()) - Number(!!a.notes?.trim()) || b.created_at.localeCompare(a.created_at))
     .slice(0, KEEP_LIMIT)
 
-  const showPicker = !!profile && !profile.industries?.length && !skipped
-  function skip() {
-    try { sessionStorage.setItem(SKIP_KEY, '1') } catch { /* skipping still works for this visit */ }
-    setSkipped(true)
-  }
-
   return (
     <div className="mkw-main-body hm">
       <h1 className="sr-only">Home</h1>
       <WaitingStrip unread={activity.unread.length} />
 
       <div className="hm-feed">
-        {showPicker && <InterestPicker onDone={skip} />}
+        <AboutYouPrompt />
         {recent && <FollowUp event={recent} connected={metThere} others={alsoThere} />}
 
         {next ? (

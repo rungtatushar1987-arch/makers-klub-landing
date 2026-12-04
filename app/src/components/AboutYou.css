@@ -1,0 +1,37 @@
+.ay { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.ay-card { margin: 0; min-width: 0; padding: 18px; border: 1px solid var(--glass-border); border-radius: var(--r-sm); background: var(--surface); display: flex; flex-direction: column; gap: 12px; }
+.ay-card legend { float: left; width: 100%; padding: 0; font: 700 16px/1.35 var(--font-display); color: var(--ink-1); }
+.ay-card legend + * { clear: both; }
+.ay-note { margin: 0; font: 400 13px/1.5 var(--font-body); color: var(--ink-2); }
+.ay-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.ay-chip { min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); border: 1.5px solid var(--hairline-strong); background: var(--surface); color: var(--ink-1); font: 600 13px var(--font-body); cursor: pointer; }
+.ay-chip[aria-pressed="true"] { background: var(--mk-navy); border-color: var(--mk-navy); color: #fff; }
+.ay-chip:disabled { opacity: 0.45; cursor: default; }
+.ay-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 500 14px/1.4 var(--font-body); color: var(--ink-1); cursor: pointer; }
+.ay-check input { width: 20px; height: 20px; flex: none; accent-color: var(--mk-navy); }
+.ay-check small { display: block; font-weight: 400; font-size: 13px; color: var(--ink-2); }
+.ay-listed { padding: 0 4px; }
+.ay-field { display: flex; flex-direction: column; gap: 6px; }
+.ay-field label { font: 600 13px var(--font-body); color: var(--ink-1); }
+.ay-field input { min-height: 44px; font-size: 16px; }
+.ay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.ay-save { min-height: 46px; }
+.ay-skip { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--ink-2); font: 600 14px var(--font-body); cursor: pointer; }
+.ay-ok { margin: 0; color: #1e7a3f; font: 600 13px var(--font-body); }
+.ay-error { margin: 0; color: #b02a27; font: 600 13px var(--font-body); }
+.ay :focus-visible { outline: 2px solid var(--mk-violet); outline-offset: 2px; }
+
+/* First visit after signing up */
+.ay-page { min-height: 100vh; background: var(--surface); display: flex; justify-content: center; padding: 32px 16px 64px; }
+.ay-page-inner { width: 100%; max-width: 620px; display: flex; flex-direction: column; gap: 16px; }
+.ay-page h1, .ay-heading h2 { margin: 0; font-family: var(--font-display); font-weight: 700; color: var(--ink-1); }
+.ay-page h1 { font-size: 24px; }
+.ay-heading { display: flex; flex-direction: column; gap: 4px; margin-top: 12px; scroll-margin-top: 80px; }
+.ay-heading h2 { font-size: 19px; }
+
+/* Reminder on Home */
+.ay-prompt { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 16px 18px; border: 1px solid rgba(197,160,89,0.6); border-radius: var(--r-sm); background: #fbf5e8; }
+.ay-prompt h2 { margin: 0; font: 700 16px var(--font-display); color: var(--ink-1); }
+.ay-prompt p { margin: 2px 0 0; font: 400 13px/1.5 var(--font-body); color: var(--ink-2); }
+.ay-prompt > div:first-child { flex: 1 1 240px; }
+.ay-prompt .mk-btn { min-height: 44px; }

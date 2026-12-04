@@ -12,6 +12,7 @@ import Signup from './pages/Signup'
 import Admin from './pages/Admin'
 import EventRoom from './pages/EventRoom'
 import OnboardingWizard from './pages/OnboardingWizard'
+import Welcome from './pages/Welcome'
 
 function AppShell() {
   return (
@@ -45,6 +46,7 @@ export default function App() {
         <Route element={<ProtectedLayout />}>
           {/* Profile-completion wizard — reached on demand from the Profile page, not gated */}
           <Route path="/onboarding" element={<OnboardingWizard />} />
+          <Route path="/welcome" element={<Welcome />} />
 
           <Route element={<AppShell />}>
             <Route path="/home"    element={<Dashboard />} />

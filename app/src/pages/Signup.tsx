@@ -72,7 +72,7 @@ export default function Signup() {
         })
         if (result.status === 'complete') {
           await setActive({ session: result.createdSessionId })
-          navigate('/home')
+          navigate('/welcome')
         } else {
           // Clerk still requires email verification in some cases
           await signUp.prepareEmailAddressVerification({ strategy: 'email_code' })
@@ -98,7 +98,7 @@ export default function Signup() {
 
       if (result.status === 'complete') {
         await setActive({ session: result.createdSessionId })
-        navigate('/home')
+        navigate('/welcome')
       } else {
         setError('Verification incomplete. Please try again.')
       }

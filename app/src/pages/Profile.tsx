@@ -2,8 +2,7 @@ import { useEffect, useState, useMemo } from 'react'
 import { useUser, useSession } from '@clerk/clerk-react'
 import { getSupabaseClient, calcProfileProgress, getInitials, type Profile } from '../supabase'
 import { useKlub } from '../KlubContext'
-import { INTERESTS, LOOKING_FOR_OPTIONS } from '../profileOptions'
-import MultiSelectDropdown from '../components/MultiSelectDropdown'
+import AboutYouForm from '../components/AboutYouForm'
 import './Profile.css'
 
 export default function Profile() {
@@ -36,16 +35,6 @@ export default function Profile() {
   function update(field: keyof Profile, value: string) {
     setProfile(prev => ({ ...prev, [field]: value }))
     if (['linkedin_url', 'instagram_url', 'website_url'].includes(field)) setSocialError(false)
-  }
-
-  function toggleInterest(interest: string) {
-    setProfile(prev => {
-      const cur = prev.industries || []
-      return {
-        ...prev,
-        industries: cur.includes(interest) ? cur.filter(i => i !== interest) : [...cur, interest],
-      }
-    })
   }
 
   const { pct, fieldsLeft, isComplete } = calcProfileProgress(savedProfile)
@@ -83,6 +72,11 @@ export default function Profile() {
     setSaved(true)
     setTimeout(() => setSaved(false), 2500)
   }
+
+  // Arriving from the Home reminder: bring the section into view once the page has loaded.
+  useEffect(() => {
+    if (!loading && window.location.hash === '#about') document.getElementById('about')?.scrollIntoView()
+  }, [loading])
 
   if (loading) return <div className="mkw-loading">Loading…</div>
 
@@ -138,37 +132,13 @@ export default function Profile() {
                   maxLength={60}
                 />
               </div>
-              <div className="mkw-form-group">
-                <label className="mkw-form-label">Interests *</label>
-                <MultiSelectDropdown
-                  options={INTERESTS}
-                  selected={profile.industries || []}
-                  onToggle={toggleInterest}
-                  placeholder="Select your interests…"
-                />
-              </div>
-              <div className="mkw-form-group">
-                <label className="mkw-form-label">What are you looking for? *</label>
-                <div className="ow-option-list">
-                  {LOOKING_FOR_OPTIONS.map(opt => (
-                    <button
-                      key={opt.value}
-                      type="button"
-                      className={`ow-option-card ${profile.looking_to === opt.value ? 'ow-option-card-selected' : ''}`}
-                      onClick={() => update('looking_to', opt.value)}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
             </div>
 
             <div className="prof-section">
               <div className="prof-section-label">Social links</div>
               {!isProfileUnlocked && (
                 <div className={socialError ? 'prof-social-error' : 'prof-social-req'}>
-                  {socialError ? 'Add at least one link to unlock your QR code.' : 'Add at least one link to unlock your QR code.'}
+                  Add at least one link to save your profile.
                 </div>
               )}
               <div className="mkw-form-group">
@@ -190,8 +160,14 @@ export default function Profile() {
               onClick={save}
               disabled={saving || !canSave || (isComplete && !isDirty)}
             >
-              {saving ? 'Saving…' : isProfileUnlocked ? 'Save profile' : 'Save & unlock →'}
+              {saving ? 'Saving…' : 'Save profile'}
             </button>
+
+            <div className="ay-heading" id="about">
+              <h2>Tell us about yourself</h2>
+              <p className="ay-note">We’ll use this to recommend people and events. It saves separately from the details above.</p>
+            </div>
+            <AboutYouForm />
           </div>
 
           <div className="prof-right">
@@ -205,12 +181,6 @@ export default function Profile() {
                 </div>
               </div>
               <p className={profile.bio?.trim() ? '' : 'prof-preview-empty'}>{profile.bio?.trim() || 'Your one-line bio shows here.'}</p>
-              {(profile.industries?.length ?? 0) > 0 && (
-                <div className="prof-preview-tags">
-                  {profile.industries!.slice(0, 4).map(i => <span key={i}>{i}</span>)}
-                  {profile.industries!.length > 4 && <span>+{profile.industries!.length - 4}</span>}
-                </div>
-              )}
               {hasSocial && (
                 <div className="prof-preview-links">
                   {profile.linkedin_url?.trim() && <span>LinkedIn</span>}
