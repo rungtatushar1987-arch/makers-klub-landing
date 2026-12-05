@@ -1,84 +1,34 @@
-import { useEffect, useState, useMemo } from 'react'
-import { useUser, useSession } from '@clerk/clerk-react'
-import { getSupabaseClient, calcProfileProgress, getInitials, type Profile } from '../supabase'
+import { useState } from 'react'
+import { calcProfileProgress, getInitials, type Profile as ProfileRow } from '../supabase'
 import { useKlub } from '../KlubContext'
 import AboutYouForm from '../components/AboutYouForm'
+import { LINKS, type Answers } from '../about'
 import './Profile.css'
 
+function progressOf(a: Answers) {
+  return calcProfileProgress({
+    full_name: a.fullName, bio: a.whatYouDo, linkedin_url: a.linkedin, instagram_url: a.instagram, website_url: a.website,
+  } as Partial<ProfileRow>)
+}
+
 export default function Profile() {
-  const { user } = useUser()
-  const { session } = useSession()
-  const { events, refresh } = useKlub()
-  const [profile, setProfile] = useState<Partial<Profile>>({})
-  const [savedProfile, setSavedProfile] = useState<Partial<Profile>>({})
-  const [loading, setLoading] = useState(true)
-  const [saving, setSaving] = useState(false)
-  const [saved, setSaved] = useState(false)
-  const [socialError, setSocialError] = useState(false)
+  const { refresh } = useKlub()
+  const [typed, setTyped] = useState<Answers | null>(null)
+  const [stored, setStored] = useState<Answers | null>(null)
+  const [toast, setToast] = useState(false)
 
-  const upcomingCount = useMemo(() => {
-    const now = new Date()
-    return events.filter(e => new Date(e.date) >= now).length
-  }, [events])
-
-  useEffect(() => {
-    async function load() {
-      const token = await session?.getToken()
-      const db = getSupabaseClient(token)
-      const { data } = await db.from('profiles').select('*').eq('clerk_user_id', user?.id).single()
-      if (data) { setProfile(data); setSavedProfile(data) }
-      setLoading(false)
-    }
-    if (user && session) load()
-  }, [user, session])
-
-  function update(field: keyof Profile, value: string) {
-    setProfile(prev => ({ ...prev, [field]: value }))
-    if (['linkedin_url', 'instagram_url', 'website_url'].includes(field)) setSocialError(false)
-  }
-
-  const { pct, fieldsLeft, isComplete } = calcProfileProgress(savedProfile)
-  const isDirty = JSON.stringify(profile) !== JSON.stringify(savedProfile)
-
-  const savedHasSocial =
-    !!savedProfile.linkedin_url?.trim() ||
-    !!savedProfile.instagram_url?.trim() ||
-    !!savedProfile.website_url?.trim()
-  const isProfileUnlocked =
-    !!savedProfile.full_name?.trim() &&
-    !!savedProfile.bio?.trim() &&
-    savedHasSocial
-
-  const hasSocial =
-    !!profile.linkedin_url?.trim() ||
-    !!profile.instagram_url?.trim() ||
-    !!profile.website_url?.trim()
-
-  const canSave = !!profile.full_name?.trim() && !!profile.bio?.trim() && hasSocial
-
-  async function save() {
-    if (!canSave) { if (!hasSocial) setSocialError(true); return }
-    setSaving(true)
-    const slug = profile.slug || (profile.full_name
-      ? profile.full_name.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') + '-' + user?.id.slice(-6)
-      : undefined)
-    const token = await session?.getToken()
-    const db = getSupabaseClient(token)
-    await db.from('profiles').upsert({ ...profile, clerk_user_id: user?.id, slug })
-    const updated = { ...profile, slug }
-    setSavedProfile(updated)
+  async function onSaved(answers: Answers) {
+    setStored(answers)
+    setToast(true)
+    setTimeout(() => setToast(false), 2500)
     await refresh()
-    setSaving(false)
-    setSaved(true)
-    setTimeout(() => setSaved(false), 2500)
   }
 
-  // Arriving from the Home reminder: bring the section into view once the page has loaded.
-  useEffect(() => {
-    if (!loading && window.location.hash === '#about') document.getElementById('about')?.scrollIntoView()
-  }, [loading])
-
-  if (loading) return <div className="mkw-loading">Loading…</div>
+  // "What are you looking for?" is stored separately, so it is counted here as well as the profile fields.
+  const progress = stored && progressOf(stored)
+  const fieldsLeft = progress ? progress.fieldsLeft + (stored!.lookingFor.trim() ? 0 : 1) : 0
+  const pct = Math.round(((4 - fieldsLeft) / 4) * 100)
+  const links = typed ? LINKS.filter(l => typed[l.key].trim()) : []
 
   return (
     <>
@@ -90,15 +40,15 @@ export default function Profile() {
       </div>
 
       <div className="mkw-main-body">
-        {saved && <div className="prof-saved-toast" role="status">Profile saved</div>}
+        {toast && <div className="prof-saved-toast" role="status">Profile saved</div>}
 
         <div className="prof-layout">
           <div className="prof-left">
-            {!isComplete && (
+            {stored && fieldsLeft > 0 && (
               <div className="prof-progress-card">
                 <div className="prof-progress-label">Your profile</div>
                 <div className="prof-progress-row">
-                  <span className="prof-progress-sub">{pct}% complete{fieldsLeft > 0 ? ` · ${fieldsLeft} field${fieldsLeft !== 1 ? 's' : ''} left` : ' · all done!'}</span>
+                  <span className="prof-progress-sub">{fieldsLeft} {fieldsLeft === 1 ? 'answer' : 'answers'} left</span>
                   <span className="prof-progress-pct">{pct}%</span>
                 </div>
                 <div className="prof-progress-bar-bg">
@@ -107,112 +57,33 @@ export default function Profile() {
               </div>
             )}
 
-            <div className="prof-section">
-              <div className="prof-section-label">Personal</div>
-              <div className="mkw-form-group">
-                <label className="mkw-form-label" htmlFor="pf-name">Full name *</label>
-                <input id="pf-name" className="mkw-form-input" value={profile.full_name || ''} onChange={e => update('full_name', e.target.value)} placeholder="Your name" />
-              </div>
-              <div className="mkw-form-group">
-                <label className="mkw-form-label" htmlFor="pf-bio">One-line bio *</label>
-                <textarea id="pf-bio" className="mkw-form-textarea" value={profile.bio || ''} onChange={e => update('bio', e.target.value)} placeholder="What you do + what you're working on right now" />
-              </div>
-            </div>
-
-            <div className="prof-section">
-              <div className="prof-section-label">About you</div>
-              <div className="mkw-form-group">
-                <label className="mkw-form-label" htmlFor="pf-role">Role *</label>
-                <input
-                  id="pf-role"
-                  className="mkw-form-input"
-                  value={profile.role_category || ''}
-                  onChange={e => update('role_category', e.target.value)}
-                  placeholder="e.g. Brand strategist, UX designer, Motion designer…"
-                  maxLength={60}
-                />
-              </div>
-            </div>
-
-            <div className="prof-section">
-              <div className="prof-section-label">Social links</div>
-              {!isProfileUnlocked && (
-                <div className={socialError ? 'prof-social-error' : 'prof-social-req'}>
-                  Add at least one link to save your profile.
-                </div>
-              )}
-              <div className="mkw-form-group">
-                <label className="mkw-form-label" htmlFor="pf-li">LinkedIn</label>
-                <input id="pf-li" className="mkw-form-input" value={profile.linkedin_url || ''} onChange={e => update('linkedin_url', e.target.value)} placeholder="https://linkedin.com/in/yourname" />
-              </div>
-              <div className="mkw-form-group">
-                <label className="mkw-form-label" htmlFor="pf-ig">Instagram</label>
-                <input id="pf-ig" className="mkw-form-input" value={profile.instagram_url || ''} onChange={e => update('instagram_url', e.target.value)} placeholder="https://instagram.com/yourhandle" />
-              </div>
-              <div className="mkw-form-group">
-                <label className="mkw-form-label" htmlFor="pf-web">Website</label>
-                <input id="pf-web" className="mkw-form-input" value={profile.website_url || ''} onChange={e => update('website_url', e.target.value)} placeholder="https://yourwebsite.com" />
-              </div>
-            </div>
-
-            <button
-              className={`mk-btn ${isProfileUnlocked || canSave ? 'mk-btn-primary' : 'mk-btn-ghost'} prof-save-btn`}
-              onClick={save}
-              disabled={saving || !canSave || (isComplete && !isDirty)}
-            >
-              {saving ? 'Saving…' : 'Save profile'}
-            </button>
-
-            <div className="ay-heading" id="about">
-              <h2>Tell us about yourself</h2>
-              <p className="ay-note">We’ll use this to recommend people and events. It saves separately from the details above.</p>
-            </div>
-            <AboutYouForm />
+            <AboutYouForm full onChange={setTyped} onLoaded={setStored} onSaved={onSaved} />
           </div>
 
           <div className="prof-right">
             <div className="prof-preview" aria-label="How other members see you">
               <div className="prof-preview-label">How members see you</div>
               <div className="prof-preview-head">
-                <span className="prof-preview-av">{getInitials(profile.full_name) || '?'}</span>
+                <span className="prof-preview-av">{getInitials(typed?.fullName) || '?'}</span>
                 <div>
-                  <b>{profile.full_name?.trim() || 'Your name'}</b>
-                  <span>{profile.role_category?.trim() || 'Your role'}</span>
+                  <b>{typed?.fullName.trim() || 'Your name'}</b>
+                  <span>{typed?.role.trim() || 'Member'}</span>
                 </div>
               </div>
-              <p className={profile.bio?.trim() ? '' : 'prof-preview-empty'}>{profile.bio?.trim() || 'Your one-line bio shows here.'}</p>
-              {hasSocial && (
+              <p className={typed?.whatYouDo.trim() ? '' : 'prof-preview-empty'}>{typed?.whatYouDo.trim() || 'What you do shows here.'}</p>
+              {links.length > 0 && (
                 <div className="prof-preview-links">
-                  {profile.linkedin_url?.trim() && <span>LinkedIn</span>}
-                  {profile.instagram_url?.trim() && <span>Instagram</span>}
-                  {profile.website_url?.trim() && <span>Website</span>}
+                  {links.map(l => <span key={l.key}>{l.label}</span>)}
                 </div>
               )}
             </div>
 
-            {isComplete ? (
+            {stored && fieldsLeft === 0 && (
               <div className="prof-complete-banner">
-                <div className="prof-complete-banner-pct">{pct}%</div>
+                <div className="prof-complete-banner-pct">100%</div>
                 <div className="prof-complete-banner-text">Profile complete</div>
               </div>
-            ) : (() => {
-              const FIELD_LABEL: Record<string, string> = {
-                linkedin_url: 'a LinkedIn', instagram_url: 'an Instagram', website_url: 'a website',
-              }
-              const socialFields = ['linkedin_url', 'instagram_url', 'website_url'] as const
-              const nudges = socialFields
-                .filter(f => !savedProfile[f]?.trim())
-                .map(f => `Members with ${FIELD_LABEL[f]} get more collabs at our events`)
-              if (nudges.length === 0) return null
-              return (
-                <div className="prof-tip-card">
-                  <div className="prof-tip-label">Complete your profile</div>
-                  {nudges.map((msg, i) => (
-                    <div key={i} className="prof-tip-nudge">{msg}</div>
-                  ))}
-                </div>
-              )
-            })()}
+            )}
           </div>
         </div>
       </div>

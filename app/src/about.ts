@@ -1,86 +1,87 @@
-// "Tell us about yourself": the choices, and reading and saving a member's own answers.
+// "Tell us about yourself": three text answers, plus name and role on the profile page.
 import { getSupabaseClient } from './supabase'
 
-export const LOOKING_FOR = [
-  ['leads', 'Leads for my services'],
-  ['hire', 'Someone to hire'],
-  ['speaker', 'A speaker'],
-  ['promotion', 'Brand promotion'],
-  ['collaborators', 'Collaborators'],
-  ['advice', 'Advice'],
-  ['network', 'A bigger network'],
-] as const
+export const MAX_TEXT = 300
+export const MAX_LOOKING = 500
 
-export const OFFERS = [
-  ['services', 'My services'],
-  ['speaking', 'Speaking'],
-  ['collaborating', 'Collaborating'],
-  ['promoting', 'Promoting brands'],
-  ['affiliate', 'Affiliate partnerships'],
-  ['mentoring', 'Mentoring or advice'],
-] as const
-
-export const TOPICS = [
-  'Brand strategy', 'Design', 'Marketing', 'Content and social media', 'Sales',
-  'Pricing', 'AI tools', 'Web and apps', 'Finance', 'Operations',
-]
-export const MAX_TOPICS = 3
-
-export type Speaker = { topics: string; city: string; online: boolean; languages: string; link: string }
-export type About = {
-  offers: string[]
-  topics: string[]
-  listed: boolean
-  lookingFor: string[]
-  showLookingFor: boolean
-  speaker: Speaker
+export type Answers = {
+  fullName: string
+  role: string
+  whatYouDo: string
+  lookingFor: string
+  linkedin: string
+  instagram: string
+  website: string
 }
 
-const NO_SPEAKER: Speaker = { topics: '', city: '', online: false, languages: '', link: '' }
-export const EMPTY_ABOUT: About = { offers: [], topics: [], listed: true, lookingFor: [], showLookingFor: false, speaker: NO_SPEAKER }
+export const EMPTY_ANSWERS: Answers = { fullName: '', role: '', whatYouDo: '', lookingFor: '', linkedin: '', instagram: '', website: '' }
 
-/** The signed-in member's own answers. `answered` is false when nothing has been saved yet. Throws if it can't be read. */
-export async function loadAbout(userId: string, token?: string | null): Promise<{ about: About; answered: boolean }> {
+export const LINKS = [
+  { key: 'linkedin', label: 'LinkedIn', placeholder: 'linkedin.com/in/yourname', handleBase: 'https://www.linkedin.com/in/' },
+  { key: 'website', label: 'Website', placeholder: 'yourwebsite.com', handleBase: '' },
+  { key: 'instagram', label: 'Instagram', placeholder: 'instagram.com/yourhandle', handleBase: 'https://www.instagram.com/' },
+] as const
+
+/** Turns what someone typed into a web address. Returns '' for empty, or null when it isn't one. */
+export function tidyLink(typed: string, handleBase = ''): string | null {
+  let value = typed.trim()
+  if (!value) return ''
+  if (value.startsWith('@') && handleBase) value = handleBase + value.slice(1)
+  else if (!/^https?:\/\//i.test(value)) value = `https://${value}`
+  return /^https?:\/\/[^\s/]+\.[^\s/]{2,}(\/\S*)?$/i.test(value) ? value : null
+}
+
+/** What still needs doing before the answers can be saved, by field. */
+export function problems(a: Answers): Partial<Record<keyof Answers | 'links', string>> {
+  const found: Partial<Record<keyof Answers | 'links', string>> = {}
+  if (!a.fullName.trim()) found.fullName = 'Add your name.'
+  if (!a.whatYouDo.trim()) found.whatYouDo = 'Tell us what you do.'
+  if (!a.lookingFor.trim()) found.lookingFor = 'Tell us what you’re looking for.'
+  for (const l of LINKS) if (tidyLink(a[l.key], l.handleBase) === null) found[l.key] = 'That doesn’t look like a web address.'
+  if (LINKS.every(l => !a[l.key].trim())) found.links = 'Add at least one link.'
+  return found
+}
+
+/** The signed-in member's own answers. Throws if they can't be read. */
+export async function loadAnswers(userId: string, token?: string | null): Promise<Answers> {
   const db = getSupabaseClient(token)
-  const [offers, needs, speaker] = await Promise.all([
-    db.from('member_offers').select('offers, topics, listed').eq('clerk_user_id', userId).maybeSingle(),
-    db.from('member_needs').select('looking_for, show_to_members').eq('clerk_user_id', userId).maybeSingle(),
-    db.from('speaker_details').select('topics, city, online, languages, link').eq('clerk_user_id', userId).maybeSingle(),
+  const [profile, needs] = await Promise.all([
+    db.from('profiles').select('full_name, role_category, bio, linkedin_url, instagram_url, website_url').eq('clerk_user_id', userId).maybeSingle(),
+    db.from('member_needs').select('looking_for_note').eq('clerk_user_id', userId).maybeSingle(),
   ])
-  const failed = offers.error || needs.error || speaker.error
+  const failed = profile.error || needs.error
   if (failed) throw failed
   return {
-    answered: !!(offers.data || needs.data),
-    about: {
-      offers: offers.data?.offers ?? [],
-      topics: offers.data?.topics ?? [],
-      listed: offers.data?.listed ?? true,
-      lookingFor: needs.data?.looking_for ?? [],
-      showLookingFor: needs.data?.show_to_members ?? false,
-      speaker: speaker.data ?? NO_SPEAKER,
-    },
+    fullName: profile.data?.full_name ?? '',
+    role: profile.data?.role_category ?? '',
+    whatYouDo: profile.data?.bio ?? '',
+    lookingFor: needs.data?.looking_for_note ?? '',
+    linkedin: profile.data?.linkedin_url ?? '',
+    instagram: profile.data?.instagram_url ?? '',
+    website: profile.data?.website_url ?? '',
   }
 }
 
-/** A link typed without "https://" still counts as a link. */
-export function tidyLink(link: string): string {
-  const value = link.trim()
-  if (!value || /^https?:\/\//i.test(value)) return value
-  return `https://${value}`
+export function isAnswered(a: Answers): boolean {
+  return !!(a.whatYouDo.trim() && a.lookingFor.trim() && LINKS.some(l => a[l.key].trim()))
 }
 
-export async function saveAbout(about: About, token?: string | null): Promise<boolean> {
-  const speaker = about.offers.includes('speaking')
-    ? { ...about.speaker, link: tidyLink(about.speaker.link) }
-    : null
-  const { error } = await getSupabaseClient(token).rpc('save_about_you', {
-    p_offers: about.offers,
-    p_topics: about.topics,
-    p_listed: about.listed,
-    p_looking_for: about.lookingFor,
-    p_show_looking: about.showLookingFor,
-    p_speaker: speaker,
+/** Saves everything in one go. Returns the answers as stored, or null if it didn't save. Check `problems` first. */
+export async function saveAnswers(a: Answers, token?: string | null): Promise<Answers | null> {
+  const next: Answers = {
+    fullName: a.fullName.trim(), role: a.role.trim(), whatYouDo: a.whatYouDo.trim(), lookingFor: a.lookingFor.trim(),
+    linkedin: a.linkedin, instagram: a.instagram, website: a.website,
+  }
+  for (const l of LINKS) next[l.key] = tidyLink(a[l.key], l.handleBase) ?? ''
+  const { error } = await getSupabaseClient(token).rpc('save_three_questions', {
+    p_full_name: next.fullName,
+    p_role: next.role,
+    p_bio: next.whatYouDo,
+    p_looking_for: next.lookingFor,
+    p_linkedin: next.linkedin,
+    p_instagram: next.instagram,
+    p_website: next.website,
   })
-  if (error) console.error('saveAbout error:', error)
-  return !error
+  if (error) { console.error('saveAnswers error:', error); return null }
+  return next
 }

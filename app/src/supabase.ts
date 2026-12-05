@@ -62,7 +62,6 @@ export type Profile = {
 export function calcProfileProgress(p: Partial<Profile> | null | undefined): { pct: number; fieldsLeft: number; isComplete: boolean } {
   const has = [
     !!p?.full_name?.trim(),
-    !!p?.role_category?.trim(),
     !!p?.bio?.trim(),
     !!(p?.website_url?.trim() || p?.linkedin_url?.trim() || p?.instagram_url?.trim()),
   ]

@@ -3,17 +3,12 @@
 .ay-card legend { float: left; width: 100%; padding: 0; font: 700 16px/1.35 var(--font-display); color: var(--ink-1); }
 .ay-card legend + * { clear: both; }
 .ay-note { margin: 0; font: 400 13px/1.5 var(--font-body); color: var(--ink-2); }
-.ay-chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.ay-chip { min-height: 44px; padding: 0 16px; border-radius: var(--r-pill); border: 1.5px solid var(--hairline-strong); background: var(--surface); color: var(--ink-1); font: 600 13px var(--font-body); cursor: pointer; }
-.ay-chip[aria-pressed="true"] { background: var(--mk-navy); border-color: var(--mk-navy); color: #fff; }
-.ay-chip:disabled { opacity: 0.45; cursor: default; }
-.ay-check { display: flex; align-items: center; gap: 10px; min-height: 44px; font: 500 14px/1.4 var(--font-body); color: var(--ink-1); cursor: pointer; }
-.ay-check input { width: 20px; height: 20px; flex: none; accent-color: var(--mk-navy); }
-.ay-check small { display: block; font-weight: 400; font-size: 13px; color: var(--ink-2); }
-.ay-listed { padding: 0 4px; }
 .ay-field { display: flex; flex-direction: column; gap: 6px; }
 .ay-field label { font: 600 13px var(--font-body); color: var(--ink-1); }
-.ay-field input { min-height: 44px; font-size: 16px; }
+.ay-field input, .ay-field textarea { min-height: 44px; font-size: 16px; }
+.ay-field--question label { font: 700 16px/1.35 var(--font-display); }
+.ay-field--question textarea { min-height: 92px; }
+.ay-field [aria-invalid="true"] { border-color: #b02a27; }
 .ay-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
 .ay-save { min-height: 46px; }
 .ay-skip { min-height: 44px; padding: 0 12px; border: 0; background: none; color: var(--ink-2); font: 600 14px var(--font-body); cursor: pointer; }
