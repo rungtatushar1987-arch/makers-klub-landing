@@ -8,7 +8,7 @@ import { getInitials, type Connection, type Event, type Profile } from '../supab
 import { endOf, type Suggestion } from '../suggestions'
 import { countdown } from './EventTicket'
 
-export const APP_URL = 'https://app.thesoloprenuers.club'
+export const APP_URL = 'https://app.thesolopreneurs.club'
 
 const time = (d: string) => new Date(d).toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hour12: false })
 const month = (d: Date) => d.toLocaleString('en', { month: 'short' })

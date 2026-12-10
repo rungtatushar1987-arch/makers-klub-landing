@@ -376,7 +376,7 @@ sizing this (web dashboard `app/src/`, PWA `mk-event-app/src/`).
 
 ### Core decision
 
-Repurpose the existing web dashboard (`app.makersklub.com`) as the Organiser Dashboard rather than building a separate tool. Route: `/admin`. Same Aurora Glass look and feel as all other pages. Organiser-only — all data and analytics on this page are gated behind `org_role IN ('owner', 'admin')`.
+Repurpose the existing web dashboard (`app.thesolopreneurs.club`) as the Organiser Dashboard rather than building a separate tool. Route: `/admin`. Same Aurora Glass look and feel as all other pages. Organiser-only — all data and analytics on this page are gated behind `org_role IN ('owner', 'admin')`.
 
 ### Architecture decisions
 

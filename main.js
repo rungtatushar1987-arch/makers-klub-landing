@@ -1,6 +1,6 @@
 // Mobile redirect to PWA
 if (/Mobi|Android|iPhone|iPad/i.test(navigator.userAgent)) {
-  window.location.replace('https://app.makersklub.com');
+  window.location.replace('https://app.thesolopreneurs.club');
 }
 
 // Nav scroll

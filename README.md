@@ -57,7 +57,7 @@ All credentials are already set in your `.env` file.
 
 After Vercel deployment:
 1. Go to Vercel → Project Settings → Domains
-2. Add `makersklub.com`
+2. Add `thesolopreneurs.club`
 3. Copy DNS records
 4. Add to GoDaddy DNS settings
 5. Wait 10-30 mins for propagation

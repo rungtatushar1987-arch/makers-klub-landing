@@ -2,7 +2,7 @@ import { Resend } from "resend";
 
 const resend = new Resend(process.env.RESEND_API_KEY);
 
-const LOGO_URL = "https://www.thesoloprenuers.club/logo.png";
+const LOGO_URL = "https://www.thesolopreneurs.club/logo.png";
 
 export default async function handler(req, res) {
   if (req.method !== "POST") {
@@ -31,11 +31,11 @@ export default async function handler(req, res) {
     console.log(`Sending confirmation to ${email} (${role})`);
 
     const data = await resend.emails.send({
-      from: "The Solopreneurs Club <hello@makersklub.com>",
+      from: "The Solopreneurs Club <hello@thesolopreneurs.club>",
       to: email,
       subject: "Welcome to The Solopreneurs Club",
       headers: {
-        "List-Unsubscribe": "<mailto:hello@makersklub.com?subject=unsubscribe>",
+        "List-Unsubscribe": "<mailto:hello@thesolopreneurs.club?subject=unsubscribe>",
         "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
       },
       text: `Welcome to The Solopreneurs Club.
@@ -52,7 +52,7 @@ Follow us on Instagram: https://www.instagram.com/themakersklub/
 See you in the room.
 — Tushar
 Founder, The Solopreneurs Club · Berlin
-makersklub.com`,
+thesolopreneurs.club`,
       html: `
 <!DOCTYPE html>
 <html lang="en">
@@ -147,7 +147,7 @@ makersklub.com`,
             <td style="padding:24px 0 0;">
               <p style="margin:0;font-size:12px;color:#8a93a8;line-height:1.6;">
                 The Solopreneurs Club · Berlin ·
-                <a href="https://www.makersklub.com" style="color:#8a93a8;">makersklub.com</a><br/>
+                <a href="https://www.thesolopreneurs.club" style="color:#8a93a8;">thesolopreneurs.club</a><br/>
                 You're receiving this because you signed up to The Solopreneurs Club.
               </p>
             </td>

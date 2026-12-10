@@ -17,7 +17,7 @@ export default async function handler(req, res) {
     console.log("Attempting to send email to:", email);
 
     const data = await resend.emails.send({
-      from: "hello@makersklub.com",
+      from: "hello@thesolopreneurs.club",
       to: email,
       subject: "You're on the Solopreneurs Club waitlist! 🎉",
       html: `

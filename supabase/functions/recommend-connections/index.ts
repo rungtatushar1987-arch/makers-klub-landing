@@ -16,7 +16,7 @@ type Match = { clerkUserId: string; reason: string };
 // Sign-in tokens come from Clerk, not Supabase, so this function is deployed with
 // verify_jwt off and checks each token itself against Clerk's public keys.
 // This is the live Clerk instance used by both the phone app and the website.
-const CLERK_ISSUER = 'https://clerk.thesoloprenuers.club';
+const CLERK_ISSUER = 'https://clerk.thesolopreneurs.club';
 const CLERK_KEYS = createRemoteJWKSet(new URL(`${CLERK_ISSUER}/.well-known/jwks.json`));
 
 // The signed-in user's id, or null if the token is missing, forged or expired.
