@@ -132,7 +132,6 @@ function EventCard({ event, status, fit }: { event: Event; status?: RsvpStatus; 
   return (
     <li className="hp-event">
       <button type="button" className="hp-event-open" onClick={() => open(event.id)} aria-label={`${event.title}, show details`}>
-        {event.image_url && <img className="hp-event-banner" src={event.image_url} alt="" loading="lazy" />}
         <span className="hp-event-body">
           <span className="hp-event-title">
             <span className="hp-event-name">{event.title}</span>
@@ -149,6 +148,7 @@ function EventCard({ event, status, fit }: { event: Event; status?: RsvpStatus; 
             </>
           )}
         </span>
+        {event.image_url && <img className="hp-event-banner" src={event.image_url} alt="" loading="lazy" />}
       </button>
     </li>
   )
