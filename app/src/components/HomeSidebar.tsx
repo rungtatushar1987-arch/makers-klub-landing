@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom'
 import { useUser, useSession } from '@clerk/clerk-react'
 import { useKlub } from '../KlubContext'
 import { getSupabaseClient, getInitials, calcProfileProgress, type Profile } from '../supabase'
+import { sampleOn } from '../sampleFlag'
 import { countdown } from './EventTicket'
 import { APP_URL } from './HomeParts'
 
@@ -44,6 +45,16 @@ export function useHomeActivity() {
   useEffect(() => {
     if (!user || !session) return
     let stale = false
+    // Local development only: made-up messages and room posts.
+    if (import.meta.env.DEV && sampleOn()) {
+      import('../sampleData').then(({ sampleData }) => {
+        if (stale) return
+        const d = sampleData({ id: user.id, name: '' })
+        setPeople(new Map(d.people.map(p => [p.clerk_user_id, p])))
+        setMessages(d.messages); setPosts(d.posts); setMessageError(false)
+      })
+      return () => { stale = true }
+    }
     async function load() {
       const db = getSupabaseClient(await session!.getToken())
       const [msg, room] = await Promise.all([

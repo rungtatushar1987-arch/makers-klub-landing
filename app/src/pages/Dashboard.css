@@ -2,11 +2,7 @@
    with a sidebar for what's waiting, messages and notifications.
    Past-event tickets are styled in components/EventTicket.css. */
 
-.hm { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 28px; align-items: start; align-content: start; }
-.hm-feed { display: flex; flex-direction: column; gap: 32px; min-width: 0; }
 .hm-section { display: flex; flex-direction: column; gap: 10px; }
-.hm-side { display: flex; flex-direction: column; gap: 16px; min-width: 0; }
-.hm-strip { display: none; }
 
 .hm-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 12px; }
 .hm-head h2, .hm-head h3 { font-family: var(--font-display); font-size: 16px; font-weight: 700; color: var(--ink-1); display: flex; align-items: center; gap: 8px; }
@@ -162,28 +158,6 @@
   .hm-event-act { flex-basis: 100%; justify-content: flex-end; border-top: 1px solid var(--hairline); padding: 8px 12px; }
 }
 
-/* Narrow: one column. What's waiting moves below the events, with a strip at the top pointing to it. */
-@media (max-width: 960px) {
-  .hm { display: flex; flex-direction: column; align-items: stretch; gap: 24px; padding: 14px 16px 48px; }
-  .hm > *, .hm-feed > * { flex-shrink: 0; }
-  .hm-feed, .hm-side { display: contents; }
-  .hm-strip {
-    display: flex; order: 0; justify-content: space-between; align-items: center; gap: 10px; flex-shrink: 0;
-    min-height: 48px; padding: 8px 14px; margin-bottom: -12px; border-radius: var(--r-xs);
-    background: #fbf5e8; border: 1px solid #e6d3a6; font-size: 13px; color: var(--ink-1);
-  }
-  .hm-strip-go { color: var(--mk-violet); font-weight: 600; }
-  .hm-follow { order: 1; }
-  .hm-next, .hm-blank { order: 2; }
-  .hm-more-events { order: 3; }
-  .hm-waiting { order: 4; }
-  .hm-messages { order: 5; }
-  .hm-people-more { order: 6; }
-  .hm-keep-section { order: 7; }
-  .hm-past-section { order: 8; }
-  .hm-rooms { order: 9; }
-}
-
 @media (max-width: 480px) {
   .hm-tear { padding: 12px 14px; }
   .hm-face { display: none; }
@@ -194,3 +168,4 @@
   .hm-follow .hm-pair .hm-btn { flex: 1; }
   .hm-connect { max-width: 130px; }
 }
+

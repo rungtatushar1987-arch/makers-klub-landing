@@ -112,3 +112,16 @@ export function justAttended(d: Data): Event | null {
       && goingTo(d, e.id).some(r => r.clerk_user_id === d.userId))
     .sort((a, b) => b.date.localeCompare(a.date))[0] || null
 }
+
+/** Everyone worth meeting, best first. Upcoming events count first so "also attending" is accurate. */
+export function allPeople(d: Data): Suggestion[] {
+  const best = new Map<string, Suggestion>()
+  const upcoming = d.events.filter(e => endOf(e) >= d.now).sort((a, b) => a.date.localeCompare(b.date))
+  const past = d.events.filter(e => endOf(e) < d.now).sort((a, b) => b.date.localeCompare(a.date))
+  for (const event of [...upcoming, ...past]) {
+    for (const s of peopleForEvent(d, event, Infinity)) {
+      if (!best.has(s.id)) best.set(s.id, s)
+    }
+  }
+  return [...best.values()].sort((a, b) => b.score - a.score || a.profile.full_name.localeCompare(b.profile.full_name))
+}

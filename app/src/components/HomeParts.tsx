@@ -65,7 +65,7 @@ function PersonRow({ s }: { s: Suggestion }) {
 }
 
 // Registers in the app and drops you into the room, or sends you to Luma for events that use it.
-function RegisterButton({ event, className, onError }: { event: Event; className: string; onError: (message: string) => void }) {
+export function RegisterButton({ event, className, onError }: { event: Event; className: string; onError: (message: string) => void }) {
   const { allRsvps, registerForEvent } = useKlub()
   const navigate = useNavigate()
   const [busy, setBusy] = useState(false)

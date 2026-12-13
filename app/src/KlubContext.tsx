@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useState, useCallback } from 'react'
 import { useUser, useSession } from '@clerk/clerk-react'
+import { sampleOn } from './sampleFlag'
 import { getSupabaseClient, acceptConnection, declineConnection, type Event, type Profile, type Connection, AVATAR_COLORS, MK_ADMIN_USER_IDS } from './supabase'
 
 type KlubContextType = {
@@ -58,6 +59,16 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
 
   const load = useCallback(async () => {
     if (!user || !session) { setLoading(false); return }
+
+    // Local development only: made-up data, nothing read from or written to the database.
+    if (import.meta.env.DEV && sampleOn()) {
+      const { sampleData } = await import('./sampleData')
+      const d = sampleData({ id: user.id, name: [user.firstName, user.lastName].filter(Boolean).join(' ') })
+      setProfile(d.profile); setEvents(d.events); setAllRsvps(d.allRsvps); setAllProfiles(d.allProfiles)
+      setConnections(d.connections); setIncomingRequests(d.incoming); setOutgoingRequests([])
+      setLoading(false)
+      return
+    }
 
     const token = await session.getToken()
     const db = getSupabaseClient(token)
@@ -169,7 +180,7 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
 
   // Lightweight connections-only refresh — used for polling and visibility events
   const refreshConnections = useCallback(async () => {
-    if (!user || !session) return
+    if (!user || !session || (import.meta.env.DEV && sampleOn())) return
     const token = await session.getToken()
     const db = getSupabaseClient(token)
     const [{ data: outgoingData }, { data: incomingData }] = await Promise.all([
@@ -229,6 +240,11 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
   // Capacity and waitlist are decided by a database trigger, so the status is read back from the insert.
   async function registerForEvent(event: Event): Promise<RsvpStatus | null> {
     if (!user) return null
+    if (import.meta.env.DEV && sampleOn()) {
+      const row: Rsvp = { clerk_user_id: user.id, event_id: event.id, status: 'going', created_at: new Date().toISOString(), profile: profile ?? undefined }
+      setAllRsvps(prev => [...prev.filter(r => !(r.clerk_user_id === user.id && r.event_id === event.id)), row])
+      return 'going'
+    }
     const token = await session?.getToken()
     const db = getSupabaseClient(token)
     const { data, error } = await db
@@ -296,6 +312,11 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
   // The database allows one row per sender and recipient, so a request that was declined can't be sent again.
   async function sendRequest(toUserId: string, event: Event): Promise<boolean> {
     if (!user) return false
+    if (import.meta.env.DEV && sampleOn()) {
+      const other = allProfiles.find(p => p.clerk_user_id === toUserId)
+      addConnection({ id: `sample-out-${toUserId}`, clerk_user_id: user.id, connected_clerk_user_id: toUserId, event_name: event.title, notes: '', action_tags: [], remind_followup: false, status: 'pending', created_at: new Date().toISOString(), direction: 'outgoing', profile: other })
+      return true
+    }
     const token = await session?.getToken()
     const db = getSupabaseClient(token)
     const { data, error } = await db.from('connections').insert({
@@ -309,7 +330,7 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
 
   async function acceptRequest(conn: Connection) {
     const token = await session?.getToken()
-    const ok = await acceptConnection(conn.id, token)
+    const ok = (import.meta.env.DEV && sampleOn()) || await acceptConnection(conn.id, token)
     if (!ok) return
     // Move from incomingRequests → connections
     setIncomingRequests(prev => prev.filter(c => c.id !== conn.id))
@@ -318,7 +339,7 @@ export function KlubProvider({ children }: { children: React.ReactNode }) {
 
   async function declineRequest(conn: Connection) {
     const token = await session?.getToken()
-    const ok = await declineConnection(conn.id, token)
+    const ok = (import.meta.env.DEV && sampleOn()) || await declineConnection(conn.id, token)
     if (!ok) return
     setIncomingRequests(prev => prev.filter(c => c.id !== conn.id))
   }
