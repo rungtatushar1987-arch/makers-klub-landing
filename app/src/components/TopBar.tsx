@@ -12,7 +12,7 @@ const ICONS = {
   home:      <Svg><path d="M3 11l9-8 9 8" /><path d="M5 10v10h14V10" /><path d="M10 20v-6h4v6" /></Svg>,
   events:    <Svg><rect x="3" y="5" width="18" height="16" rx="2" /><path d="M3 10h18M8 3v4M16 3v4" /></Svg>,
   network:   <Svg><circle cx="9" cy="8" r="3.5" /><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6" /><path d="M16 4.6a3.5 3.5 0 010 6.8M18 14.4c2.2.7 3.5 2.6 3.5 5.6" /></Svg>,
-  resources: <Svg><path d="M4 5a2 2 0 012-2h13v16H6a2 2 0 00-2 2V5z" /><path d="M4 19a2 2 0 012-2h13" /></Svg>,
+  hosts:     <Svg><path d="M12 20.5s-7.5-4.6-7.5-10A4.3 4.3 0 0112 7.6a4.3 4.3 0 017.5 2.9c0 5.4-7.5 10-7.5 10z" /></Svg>,
   profile:   <Svg><circle cx="12" cy="8" r="4" /><path d="M4 21c0-4.4 3.6-7 8-7s8 2.6 8 7" /></Svg>,
   community: <Svg><path d="M4 20V10M10 20V4M16 20v-7M22 20H2" /></Svg>,
   signOut:   <Svg><path d="M9 4H5v16h4" /><path d="M16 8l4 4-4 4M20 12H10" /></Svg>,
@@ -76,14 +76,11 @@ export default function TopBar() {
         <NavLink to="/home" className={navClass}>
           <span className="tab-ic">{ICONS.home}</span> Home
         </NavLink>
-        <NavLink to="/events" className={navClass}>
-          <span className="tab-ic">{ICONS.events}</span> Events
-        </NavLink>
         <NavLink to="/network" className={navClass}>
           <span className="tab-ic">{ICONS.network}</span> Network
         </NavLink>
-        <NavLink to="/resources" className={navClass}>
-          <span className="tab-ic">{ICONS.resources}</span> Resources
+        <NavLink to="/hosts" className={navClass}>
+          <span className="tab-ic">{ICONS.hosts}</span> Followed Hosts
         </NavLink>
       </nav>
 

@@ -4,6 +4,9 @@ import { ClerkProvider } from '@clerk/clerk-react'
 import App from './App'
 import './tokens.css'
 import './global.css'
+import { captureSampleFlag } from './sampleFlag'
+
+captureSampleFlag()
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY
 

@@ -179,7 +179,7 @@ export default function EventRoom() {
       <div className="mkw-pagehead">
         <div>
           <div className="eyebrow">
-            <Link to={`/events?event=${event.id}`}>← {event.title}</Link>
+            <Link to={`/home?event=${event.id}`}>← {event.title}</Link>
           </div>
           <h1>Event room</h1>
           <p className="sub">{start.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}{event.location ? ` · ${event.location}` : ''}</p>
@@ -192,7 +192,7 @@ export default function EventRoom() {
           <div className="room-gate">
             <b>The room is for people registered for this event</b>
             <p>Register to ask questions, introduce yourself and share links with the others who are going.</p>
-            <Link to={`/events?event=${event.id}`} className="mk-btn mk-btn-primary mk-btn-sm">See details and register</Link>
+            <Link to={`/home?event=${event.id}`} className="mk-btn mk-btn-primary mk-btn-sm">See details and register</Link>
           </div>
         ) : (
           <div className="room-layout">
@@ -318,7 +318,7 @@ export default function EventRoom() {
               <b>{event.title}</b>
               <p>{start.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long' })}, {start.toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hour12: false })}{event.location ? ` · ${event.location}` : ''}</p>
               <p>{goingN} going{waitN > 0 ? ` · ${waitN} on the waitlist` : ''}</p>
-              <Link to={`/events?event=${event.id}`} className="room-more">Event details →</Link>
+              <Link to={`/home?event=${event.id}`} className="room-more">Event details →</Link>
             </section>
             <section className="room-card">
               <h2>How this room works</h2>

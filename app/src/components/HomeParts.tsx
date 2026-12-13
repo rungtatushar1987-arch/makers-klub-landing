@@ -73,7 +73,7 @@ export function RegisterButton({ event, className, onError }: { event: Event; cl
   if (event.registration_mode === 'external') {
     return event.luma_url
       ? <a className={className} href={event.luma_url} target="_blank" rel="noreferrer">Register on Luma<span className="sr-only"> for {event.title} (opens in a new tab)</span></a>
-      : <Link className={className} to={`/events?event=${event.id}`}>See details</Link>
+      : <Link className={className} to={`/home?event=${event.id}`}>See details</Link>
   }
 
   const full = !!event.capacity && allRsvps.filter(r => r.event_id === event.id && r.status === 'going').length >= event.capacity
@@ -99,7 +99,7 @@ export function NextEvent({ event, status, going, people, userId }: NextProps) {
   const registered = status === 'going' || status === 'waitlist'
   const external = event.registration_mode === 'external'
   const others = going.filter(r => r.clerk_user_id !== userId)
-  const everyone = registered ? `/events/${event.id}/room` : `/events?event=${event.id}`
+  const everyone = registered ? `/events/${event.id}/room` : `/home?event=${event.id}`
   const kicker = status === 'going' ? `${countdown(event.date)}, you’re going`
     : status === 'waitlist' ? `${countdown(event.date)}, you’re on the waitlist`
     : external ? 'Next club event' : 'You have nothing booked'
@@ -115,7 +115,7 @@ export function NextEvent({ event, status, going, people, userId }: NextProps) {
         </div>
         <div className="hm-hero-main">
           <p className="hm-kicker">{kicker}</p>
-          <h2 id="hm-next-h"><Link to={`/events?event=${event.id}`}>{event.title}</Link></h2>
+          <h2 id="hm-next-h"><Link to={`/home?event=${event.id}`}>{event.title}</Link></h2>
           <p className="hm-hero-meta"><span className="sr-only">{longDate(start)}, </span>{hours}{event.location ? `, ${event.location}` : ''}</p>
           <div className="hm-hero-act">
             {registered
@@ -166,7 +166,7 @@ export function EventRow({ event, status, reason, isNew }: RowProps) {
     <article className="hm-event">
       <div className="hm-event-stub" aria-hidden="true"><b>{start.getDate()}</b><span>{month(start)}</span></div>
       <div className="hm-event-main">
-        <h3><Link to={`/events?event=${event.id}`}>{event.title}</Link>{isNew && <span className="hm-new">New</span>}</h3>
+        <h3><Link to={`/home?event=${event.id}`}>{event.title}</Link>{isNew && <span className="hm-new">New</span>}</h3>
         <p className="hm-event-meta"><span className="sr-only">{longDate(start)}, </span>{start.toLocaleString('en', { weekday: 'short' })} {time(event.date)}{event.location ? `, ${event.location}` : ''}</p>
         {reason && <p className={reason.strong ? 'hm-why' : 'hm-event-meta'}>{reason.text}</p>}
         {error && <p className="hm-error" role="alert">{error}</p>}

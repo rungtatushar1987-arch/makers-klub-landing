@@ -89,7 +89,7 @@ export function useHomeActivity() {
   }
   for (const e of events) {
     const soon = new Date(e.end_date || e.date).getTime() >= Date.now() && new Date(e.date).getTime() - Date.now() < 2 * DAY
-    if (soon && myRsvps[e.id] === 'going') alerts.push({ id: `soon-${e.id}`, to: `/events?event=${e.id}`, title: `${countdown(e.date)}: ${e.title}`, detail: e.location || "You're going" })
+    if (soon && myRsvps[e.id] === 'going') alerts.push({ id: `soon-${e.id}`, to: `/home?event=${e.id}`, title: `${countdown(e.date)}: ${e.title}`, detail: e.location || "You're going" })
   }
   const followUps = connections.filter(c => c.remind_followup)
   for (const c of followUps.slice(0, 3)) {

@@ -1,11 +1,11 @@
-import { BrowserRouter, Routes, Route, Navigate, Outlet } from 'react-router-dom'
+import { BrowserRouter, Routes, Route, Navigate, Outlet, useLocation } from 'react-router-dom'
 import { useAuth } from '@clerk/clerk-react'
 import { KlubProvider } from './KlubContext'
 import TopBar from './components/TopBar'
 import Dashboard from './pages/Dashboard'
-import Events from './pages/Events'
 import Members from './pages/Members'
-import Resources from './pages/Resources'
+import Hosts from './pages/Hosts'
+import { EventModal } from './components/EventDetails'
 import Profile from './pages/Profile'
 import Login from './pages/Login'
 import Signup from './pages/Signup'
@@ -14,6 +14,12 @@ import EventRoom from './pages/EventRoom'
 import OnboardingWizard from './pages/OnboardingWizard'
 import Welcome from './pages/Welcome'
 
+// The Events page is gone: old links land on Home, with the event's details open if the link named one.
+function OldEventsLink() {
+  const { search } = useLocation()
+  return <Navigate to={`/home${search}`} replace />
+}
+
 function AppShell() {
   return (
     <div className="mkw">
@@ -21,6 +27,7 @@ function AppShell() {
       <main className="mkw-main">
         <Outlet />
       </main>
+      <EventModal />
     </div>
   )
 }
@@ -50,10 +57,10 @@ export default function App() {
 
           <Route element={<AppShell />}>
             <Route path="/home"    element={<Dashboard />} />
-            <Route path="/events"  element={<Events />} />
+            <Route path="/events"  element={<OldEventsLink />} />
             <Route path="/events/:eventId/room" element={<EventRoom />} />
             <Route path="/network" element={<Members />} />
-            <Route path="/resources" element={<Resources />} />
+            <Route path="/hosts" element={<Hosts />} />
             <Route path="/profile" element={<Profile />} />
             <Route path="/admin"   element={<Admin />} />
           </Route>

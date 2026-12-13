@@ -45,7 +45,7 @@ export default function EventTicket({ event, kind, status, going, userId }: Prop
             <span className="sr-only">{d.toLocaleDateString('en', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' })}, </span>
             {time}{!isPast && !live ? ` · ${countdown(event.date)}` : ''}
           </p>
-          <h3><Link to={`/events?event=${event.id}`}>{event.title}</Link></h3>
+          <h3><Link to={`/home?event=${event.id}`}>{event.title}</Link></h3>
           {event.location && <p className="tk-place">{event.location}</p>}
 
           <div className="tk-foot">

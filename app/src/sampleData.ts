@@ -21,6 +21,12 @@ function person(i: number, full_name: string, role_category: string, industries:
   }
 }
 
+// A plain banner of any shape, so cropping problems show up (real banners are 16:9, square, wide...).
+function banner(w: number, h: number, a: string, b: string, label: string) {
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="100%" height="100%" fill="url(#g)"/><rect x="8" y="8" width="${w - 16}" height="${h - 16}" fill="none" stroke="#fff" stroke-width="6" stroke-dasharray="24 12"/><text x="50%" y="50%" fill="#fff" font-family="sans-serif" font-size="${Math.round(h / 8)}" font-weight="700" text-anchor="middle" dominant-baseline="middle">${label} · ${w}×${h}</text></svg>`
+  return `data:image/svg+xml;utf8,${encodeURIComponent(svg)}`
+}
+
 function event(id: string, title: string, days: number, location: string, over: Partial<Event> = {}): Event {
   return {
     id, title, date: iso(days), end_date: iso(days, 21), location, address: '', type: 'In person', description: '', luma_url: '',
@@ -47,12 +53,12 @@ export function sampleData(me: { id: string; name: string }) {
   const [sarah, david, amara, lena, marco, priya, tom, julia, felix] = people
 
   const events: Event[] = [
-    event('sample-e1', 'SaaS Growth Summit', 5, 'Berlin'),
-    event('sample-e2', 'B2B Sales Leaders Meetup', 9, 'Amsterdam'),
-    event('sample-e3', 'Founders Breakfast', 20, 'Hamburg', { registration_mode: 'external', luma_url: 'https://lu.ma/' }),
-    event('sample-e4', 'Pricing Workshop for Creatives', 33, 'Munich'),
-    event('sample-e5', 'Freelancer Finance Night', -30, 'Berlin'),
-    event('sample-e6', 'Brand Strategy Roundtable', -60, 'Hamburg'),
+    event('sample-e1', 'SaaS Growth Summit', 5, 'Berlin', { host: 'The Solopreneurs Club', image_url: banner(1280, 720, '#0a1340', '#3b6dd9', '16:9'), description: 'A day of talks and tables for people building software businesses on their own.\n\nBring a question; leave with three people to follow up with.', address: 'Torstraße 1, 10119 Berlin', capacity: 40 }),
+    event('sample-e2', 'B2B Sales Leaders Meetup', 9, 'Amsterdam', { host: 'The Solopreneurs Club & Denizen Eiswerk', image_url: banner(800, 800, '#c5a059', '#8a6d2f', 'Square'), type: 'Workshop', description: 'Hands-on session on outbound sales for small teams.' }),
+    event('sample-e3', 'Founders Breakfast', 20, 'Hamburg', { host: 'The Solopreneurs Club', image_url: banner(1500, 500, '#5dcaa5', '#0a1340', 'Wide 3:1'), registration_mode: 'external', luma_url: 'https://lu.ma/', description: 'Coffee, pastries and honest talk about the month behind you.' }),
+    event('sample-e4', 'Pricing Workshop for Creatives', 33, 'Munich', { host: 'The Solopreneurs Club & Hande Güneykaya Akpinar', image_url: banner(1200, 900, '#b8a2eb', '#0a1340', '4:3'), type: 'Workshop', is_free: false, ticket_price: 25 }),
+    event('sample-e5', 'Freelancer Finance Night', -30, 'Berlin', { host: 'The Solopreneurs Club' }),
+    event('sample-e6', 'Brand Strategy Roundtable', -60, 'Hamburg', { host: 'The Solopreneurs Club & Magda SokoLOVEič' }),
   ]
 
   const rsvp = (user: string, event_id: string, who?: Profile): Rsvp =>

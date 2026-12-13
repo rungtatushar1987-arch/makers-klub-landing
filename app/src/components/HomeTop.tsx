@@ -7,7 +7,8 @@ import type { ReactNode } from 'react'
 import { useKlub, type RsvpStatus } from '../KlubContext'
 import type { Event } from '../supabase'
 import { endOf, type Suggestion } from '../suggestions'
-import { Avatar, ConnectButton, RegisterButton } from './HomeParts'
+import { Avatar, ConnectButton } from './HomeParts'
+import { useOpenEvent } from './EventDetails'
 import { APP_URL } from './HomeParts'
 import { type useHomeActivity } from './HomeSidebar'
 import './HomeTop.css'
@@ -110,7 +111,7 @@ export function EventDiscovery({ recommended, registered, past, statusOf, fitOf,
 
   return (
     <section className="hp-section" aria-labelledby="hp-discover-h">
-      <div className="hp-head"><h3 id="hp-discover-h">Event discovery</h3><Link to="/events">See all events <span aria-hidden="true">→</span></Link></div>
+      <div className="hp-head"><h3 id="hp-discover-h">Event discovery</h3><a href="https://luma.com/calendar/cal-GBRc6zCvxA5bqnz" target="_blank" rel="noreferrer">Full calendar <span aria-hidden="true">→</span></a></div>
       <div className="hp-tabs" role="group" aria-label="Event lists">
         {tabs.map(t => (
           <button key={t.id} type="button" className={`hp-tab${t.id === tab ? ' is-on' : ''}`} aria-pressed={t.id === tab} onClick={() => setTab(t.id)}>{t.label}</button>
@@ -126,32 +127,29 @@ export function EventDiscovery({ recommended, registered, past, statusOf, fitOf,
 }
 
 function EventCard({ event, status, fit }: { event: Event; status?: RsvpStatus; fit: Fit }) {
-  const [error, setError] = useState('')
-  const registered = status === 'going' || status === 'waitlist'
+  const open = useOpenEvent()
   const pct = fit.total > 0 ? Math.round((fit.match / fit.total) * 100) : 0
   return (
     <li className="hp-event">
-      <div className="hp-event-main">
-        <div className="hp-event-title">
-          <Link to={`/events?event=${event.id}`}>{event.title}</Link>
-          {event.type && <span className="hp-badge hp-badge--line">{event.type}</span>}
-        </div>
-        <p className="hp-muted hp-mt">{when(event)}{event.location ? ` · ${event.location}` : ''}</p>
-        {fit.total > 0 && (
-          <>
-            <p className="hp-accent hp-mt">{fit.match} of {fit.total} {fit.total === 1 ? 'attendee shares' : 'attendees share'} your interests</p>
-            <div className="hp-bar" role="img" aria-label={`${pct}% of attendees share your interests`}><span style={{ width: `${pct}%` }} /></div>
-            <p className="hp-tiny">{pct}% interest fit</p>
-          </>
-        )}
-        {error && <p className="hp-error" role="alert">{error}</p>}
-      </div>
-      <div className="hp-event-act">
+      <button type="button" className="hp-event-open" onClick={() => open(event.id)} aria-label={`${event.title}, show details`}>
         {event.image_url && <img className="hp-event-banner" src={event.image_url} alt="" loading="lazy" />}
-        {registered
-          ? <Link className="hp-btn hp-btn--line" to={`/events/${event.id}/room`}>Event room</Link>
-          : <RegisterButton event={event} className="hp-btn hp-btn--line" onError={setError} />}
-      </div>
+        <span className="hp-event-body">
+          <span className="hp-event-title">
+            <span className="hp-event-name">{event.title}</span>
+            {event.type && <span className="hp-badge hp-badge--line">{event.type}</span>}
+            {status === 'going' && <span className="hp-badge hp-badge--ok">Going</span>}
+            {status === 'waitlist' && <span className="hp-badge hp-badge--line">Waitlist</span>}
+          </span>
+          <span className="hp-muted hp-mt">{when(event)}{event.location ? ` · ${event.location}` : ''}</span>
+          {fit.total > 0 && (
+            <>
+              <span className="hp-accent hp-mt">{fit.match} of {fit.total} {fit.total === 1 ? 'attendee shares' : 'attendees share'} your interests</span>
+              <span className="hp-bar" role="img" aria-label={`${pct}% of attendees share your interests`}><span style={{ width: `${pct}%` }} /></span>
+              <span className="hp-tiny">{pct}% interest fit</span>
+            </>
+          )}
+        </span>
+      </button>
     </li>
   )
 }
@@ -209,13 +207,14 @@ export function InboxCard({ activity }: { activity: Activity }) {
 }
 
 export function UpcomingCard({ upcoming }: { upcoming: Event[] }) {
+  const open = useOpenEvent()
   return (
     <section className="hp-card" aria-labelledby="hp-upcoming-h">
       <h3 id="hp-upcoming-h">Upcoming events</h3>
       {upcoming.length === 0 ? <p className="hp-line">You aren’t registered for anything yet.</p> : (
         <ul className="hp-lines">
           {upcoming.slice(0, 3).map(e => (
-            <li key={e.id} className="hp-row"><Link to={`/events/${e.id}/room`}>{when(e)} · {e.title}</Link></li>
+            <li key={e.id} className="hp-row"><button type="button" className="hp-link" onClick={() => open(e.id)}>{when(e)} · {e.title}</button></li>
           ))}
         </ul>
       )}

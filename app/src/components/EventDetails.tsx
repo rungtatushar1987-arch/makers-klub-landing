@@ -1,9 +1,11 @@
-import { useEffect, useMemo, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate, useSearchParams } from 'react-router-dom'
 import { useUser, useSession } from '@clerk/clerk-react'
 import { useKlub, type RsvpStatus } from '../KlubContext'
 import { getSupabaseClient, type Event, type Profile, ACTION_TAGS, MK_ADMIN_USER_IDS, getInitials } from '../supabase'
-import './Events.css'
+import { sampleOn } from '../sampleFlag'
+import { hostsOf, useFollowedHosts } from '../hosts'
+import './EventDetails.css'
 
 const AV_COLORS = [
   { bg: '#c5a059', fg: '#0a1340' },
@@ -16,143 +18,53 @@ const cap = (s?: string | null) => (s ? s.charAt(0).toUpperCase() + s.slice(1) :
 const fmtTime = (d: Date) => d.toLocaleTimeString('en', { hour: '2-digit', minute: '2-digit', hour12: false })
 const endOf = (e: Event) => new Date(e.end_date || e.date)
 
-type Tab = 'upcoming' | 'mine' | 'past'
 type Attendee = { clerk_user_id: string; profile?: Profile; connected: boolean }
 type LumaGuest = { name: string; role?: string | null; link?: string | null }
 type LumaAttendance = { total: number; registered: number; checked_in: number; names: LumaGuest[] | null; names_visible: boolean }
 type PendingConn = { action_tags: string[]; notes: string; remind_followup: boolean }
 
-export default function Events() {
-  const { events, myRsvps, allRsvps, loading } = useKlub()
-  const [searchParams, setSearchParams] = useSearchParams()
+/** Opens an event's details on top of whatever page you're on (the URL carries ?event=…, so links and Back work). */
+export function useOpenEvent() {
+  const [params, setParams] = useSearchParams()
+  return (id: string) => { const next = new URLSearchParams(params); next.set('event', id); setParams(next) }
+}
 
-  const now = new Date()
-  const upcoming = events.filter(e => endOf(e) >= now)
-  const past = events.filter(e => endOf(e) < now).sort((a, b) => b.date.localeCompare(a.date))
-  const mine = upcoming.filter(e => myRsvps[e.id] === 'going' || myRsvps[e.id] === 'waitlist')
+/** The details pop-up. Lives in the app shell and shows whenever the URL has ?event=… */
+export function EventModal() {
+  const [params, setParams] = useSearchParams()
+  const { events, loading } = useKlub()
+  const id = params.get('event')
+  const event = id ? events.find(e => e.id === id) : undefined
+  const closeRef = useRef<HTMLButtonElement>(null)
 
-  const fromUrl = searchParams.get('event')
-  const [tab, setTab] = useState<Tab>(() => {
-    const e = events.find(x => x.id === fromUrl)
-    return e && endOf(e) < new Date() ? 'past' : 'upcoming'
-  })
-  const [selectedId, setSelectedId] = useState<string | null>(fromUrl)
-  const [sheetOpen, setSheetOpen] = useState(!!fromUrl)
+  const close = () => { const next = new URLSearchParams(params); next.delete('event'); setParams(next, { replace: true }) }
 
-  const lists: Record<Tab, Event[]> = { upcoming, mine, past }
-  const shown = lists[tab]
-  // Show the first row's details until the user picks another one.
-  const selected = shown.find(e => e.id === selectedId) ?? events.find(e => e.id === selectedId && fromUrl === selectedId) ?? shown[0] ?? null
-
-  // Deep links (?event=…) can arrive after events load.
   useEffect(() => {
-    if (!fromUrl || loading) return
-    const e = events.find(x => x.id === fromUrl)
-    if (e) { setTab(endOf(e) < new Date() ? 'past' : 'upcoming'); setSelectedId(fromUrl); setSheetOpen(true) }
+    if (!event) return
+    const previous = document.activeElement as HTMLElement | null
+    closeRef.current?.focus()
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') close() }
+    document.addEventListener('keydown', onKey)
+    const overflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => { document.removeEventListener('keydown', onKey); document.body.style.overflow = overflow; previous?.focus?.() }
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [loading, fromUrl])
+  }, [event?.id])
 
-  const goingCount = (id: string) => allRsvps.filter(r => r.event_id === id && r.status === 'going').length
-
-  function pick(e: Event) {
-    setSelectedId(e.id)
-    setSheetOpen(true)
-  }
-  function closeSheet() {
-    setSheetOpen(false)
-    if (searchParams.has('event')) setSearchParams({}, { replace: true })
-  }
-
-  if (loading) return <div className="mkw-loading">Loading…</div>
-
-  const TABS: { key: Tab; label: string; n: number }[] = [
-    { key: 'upcoming', label: 'Upcoming', n: upcoming.length },
-    { key: 'mine', label: 'My events', n: mine.length },
-    { key: 'past', label: 'Past', n: past.length },
-  ]
-  const emptyText: Record<Tab, string> = {
-    upcoming: 'No upcoming events right now. New events are announced here first.',
-    mine: "You haven't registered for anything yet. Pick an event under Upcoming.",
-    past: 'No past events yet.',
-  }
-
+  if (!id || loading) return null
   return (
-    <>
-      <div className="mkw-pagehead">
-        <div>
-          <div className="eyebrow">Berlin · The Solopreneurs Club</div>
-          <h1>Events</h1>
-          <p className="sub">Show up, meet people, grow your network.</p>
-        </div>
-        <div className="actions">
-          <a href="https://luma.com/calendar/cal-GBRc6zCvxA5bqnz" target="_blank" rel="noreferrer" className="mk-btn mk-btn-primary mk-btn-sm">
-            Full calendar →
-          </a>
-        </div>
+    <div className="ev-overlay" onMouseDown={e => { if (e.target === e.currentTarget) close() }}>
+      <div className="ev-modal" role="dialog" aria-modal="true" aria-label={event ? `${event.title}, details` : 'Event details'}>
+        <button ref={closeRef} type="button" className="ev-close" onClick={close} aria-label="Close details">×</button>
+        {event
+          ? <EventDetail key={event.id} event={event} />
+          : <div className="ev-body"><h2 className="ev-detail-title">We couldn’t find that event</h2><p className="ev-muted">It may have been removed.</p></div>}
       </div>
-
-      <div className="mkw-main-body">
-        <div className="ev-grid">
-          {/* ── List ── */}
-          <div className="ev-col-left">
-            <div className="ev-tabs" role="group" aria-label="Event lists">
-              {TABS.map(t => (
-                <button key={t.key} type="button" aria-pressed={tab === t.key} className={`ev-tab${tab === t.key ? ' active' : ''}`} onClick={() => setTab(t.key)}>
-                  {t.label} <span>{t.n}</span>
-                </button>
-              ))}
-            </div>
-
-            {shown.length === 0 && <div className="mkw-empty">{emptyText[tab]}</div>}
-
-            <ul className="ev-rows">
-              {shown.map(event => {
-                const status = myRsvps[event.id] as RsvpStatus | undefined
-                const d = new Date(event.date)
-                const isPastRow = tab === 'past'
-                const taken = goingCount(event.id)
-                const spotsLeft = event.capacity ? Math.max(event.capacity - taken, 0) : null
-                const isSel = selected?.id === event.id
-                return (
-                  <li key={event.id}>
-                    <button type="button" className={`ev-row${isSel ? ' selected' : ''}${isPastRow ? ' is-past' : ''}`} aria-current={isSel ? 'true' : undefined} onClick={() => pick(event)}>
-                      <span className="ev-date-block">
-                        <span className="ev-day">{d.getDate()}</span>
-                        <span className="ev-mon">{d.toLocaleString('en', { month: 'short' }).toUpperCase()}</span>
-                      </span>
-                      <span className="ev-row-info">
-                        <span className="ev-row-title">{event.title}</span>
-                        <span className="ev-row-meta">
-                          {isPastRow ? d.toLocaleDateString('en', { day: 'numeric', month: 'short', year: 'numeric' }) : `${d.toLocaleDateString('en', { weekday: 'short' })} · ${fmtTime(d)}`}
-                          {event.location ? ` · ${event.location}` : ''}
-                          {!isPastRow && spotsLeft !== null && spotsLeft > 0 && <> · <b className={spotsLeft <= 5 ? 'ev-low' : ''}>{spotsLeft} left</b></>}
-                        </span>
-                      </span>
-                      {status === 'going' && <span className="mkw-chip-tag green">Going</span>}
-                      {status === 'waitlist' && <span className="mkw-chip-tag">Waitlist</span>}
-                      {!isPastRow && !status && spotsLeft === 0 && <span className="mkw-chip-tag">Full</span>}
-                    </button>
-                  </li>
-                )
-              })}
-            </ul>
-          </div>
-
-          {/* ── Details of the selected row ── */}
-          <div className="ev-col-right">
-            {selected ? (
-              <EventDetail key={selected.id} event={selected} open={sheetOpen} onClose={closeSheet} />
-            ) : (
-              <div className="ev-detail-empty">Select an event to see its details.</div>
-            )}
-          </div>
-        </div>
-      </div>
-    </>
+    </div>
   )
 }
 
-function EventDetail({ event, open, onClose }: { event: Event; open: boolean; onClose: () => void }) {
+function EventDetail({ event }: { event: Event }) {
   const { user } = useUser()
   const { myRsvps, allRsvps, allProfiles, registerForEvent, cancelRegistration } = useKlub()
   const navigate = useNavigate()
@@ -191,9 +103,9 @@ function EventDetail({ event, open, onClose }: { event: Event; open: boolean; on
   }
 
   return (
-    <aside className={`ev-detail${open ? ' open' : ''}`} aria-label="Event details">
-      <button type="button" className="ev-detail-close" onClick={onClose} aria-label="Close details">×</button>
-
+    <article>
+      {event.image_url && <img className="ev-banner" src={event.image_url} alt="" />}
+      <div className="ev-body">
       <div className="ev-detail-chips">
         {event.type && <span className="ev-type-badge">{event.type}</span>}
         {isPast && <span className="ev-type-badge ev-type-badge--grey">Ended</span>}
@@ -202,6 +114,7 @@ function EventDetail({ event, open, onClose }: { event: Event; open: boolean; on
         {event.is_free === false && event.ticket_price != null && <span className="ev-type-badge">€{Number(event.ticket_price).toFixed(2)}</span>}
       </div>
       <h2 className="ev-detail-title">{event.title}</h2>
+      <HostLine host={event.host} />
 
       <dl className="ev-facts">
         <div><dt>When</dt><dd>{dateStr}<span>{fmtTime(start)}{endTime ? ` – ${endTime}` : ''}</span></dd></div>
@@ -260,7 +173,8 @@ function EventDetail({ event, open, onClose }: { event: Event; open: boolean; on
 
       {/* Who came (past) */}
       {isPast && <PastAttendees event={event} />}
-    </aside>
+      </div>
+    </article>
   )
 }
 
@@ -276,6 +190,7 @@ function PastAttendees({ event }: { event: Event }) {
 
   useEffect(() => {
     let cancelled = false
+    if (import.meta.env.DEV && sampleOn()) { setAttendees([]); return }
     ;(async () => {
       const db = getSupabaseClient(await session?.getToken())
       const { data: lumaData } = await db.rpc('luma_event_attendance', { p_event_id: event.id })
@@ -380,5 +295,25 @@ function PastAttendees({ event }: { event: Event }) {
         </>
       )}
     </section>
+  )
+}
+
+
+function HostLine({ host }: { host?: string | null }) {
+  const { isFollowing, toggle } = useFollowedHosts()
+  const hosts = hostsOf(host)
+  if (hosts.length === 0) return null
+  return (
+    <div className="ev-hosts">
+      <span>Hosted by</span>
+      {hosts.map(h => (
+        <span key={h} className="ev-host">
+          <b>{h}</b>
+          <button type="button" className={`ev-follow${isFollowing(h) ? ' on' : ''}`} aria-pressed={isFollowing(h)} onClick={() => toggle(h)}>
+            {isFollowing(h) ? 'Following' : 'Follow'}
+          </button>
+        </span>
+      ))}
+    </div>
   )
 }

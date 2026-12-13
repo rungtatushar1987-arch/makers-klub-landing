@@ -86,6 +86,7 @@ export type Event = {
   capacity: number | null
   registration_mode: 'in_app' | 'external'
   image_url?: string | null
+  host?: string | null
   created_at?: string
 }
 
