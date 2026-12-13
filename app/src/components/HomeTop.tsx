@@ -102,11 +102,11 @@ export function EventDiscovery({ recommended, registered, past, statusOf, fitOf,
   const tabs: { id: Tab; label: string; list: Event[] }[] = [
     { id: 'recommended', label: 'Recommended for you', list: recommended },
     { id: 'registered', label: `Registered (${registered.length})`, list: registered },
-    { id: 'past', label: `Past events (${past.length})`, list: past },
+    { id: 'past', label: `Attended (${past.length})`, list: past },
   ]
   const current = tabs.find(t => t.id === tab)!
   const empty = tab === 'recommended' ? 'No new events right now. New dates appear here as soon as they’re announced.'
-    : tab === 'registered' ? 'You aren’t registered for anything yet.' : 'Events you attend will be listed here.'
+    : tab === 'registered' ? 'You aren’t registered for anything yet.' : 'Events you’ve attended will be listed here.'
 
   return (
     <section className="hp-section" aria-labelledby="hp-discover-h">
@@ -147,6 +147,7 @@ function EventCard({ event, status, fit }: { event: Event; status?: RsvpStatus; 
         {error && <p className="hp-error" role="alert">{error}</p>}
       </div>
       <div className="hp-event-act">
+        {event.image_url && <img className="hp-event-banner" src={event.image_url} alt="" loading="lazy" />}
         {registered
           ? <Link className="hp-btn hp-btn--line" to={`/events/${event.id}/room`}>Event room</Link>
           : <RegisterButton event={event} className="hp-btn hp-btn--line" onError={setError} />}

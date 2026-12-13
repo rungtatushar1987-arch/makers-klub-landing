@@ -79,7 +79,8 @@
 .hp-events { list-style: none; display: flex; flex-direction: column; gap: 8px; }
 .hp-event { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; background: var(--surface); border: 1px solid var(--hairline-strong); border-radius: 12px; padding: 16px; }
 .hp-event-main { min-width: 0; flex: 1; }
-.hp-event-act { flex-shrink: 0; }
+.hp-event-act { flex-shrink: 0; display: flex; flex-direction: column; align-items: stretch; gap: 10px; width: 180px; }
+.hp-event-banner { display: block; width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; background: rgba(12,19,48,0.06); }
 .hp-event-title { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
 .hp-event-title a { font-size: 16px; font-weight: 600; color: var(--ink-1); }
 .hp-event-title a:hover { text-decoration: underline; }
@@ -107,4 +108,5 @@
   .hp-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hp-people { grid-template-columns: 1fr; }
   .hp-event { flex-direction: column; }
+  .hp-event-act { width: 100%; }
 }
