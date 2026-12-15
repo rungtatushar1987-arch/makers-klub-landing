@@ -160,6 +160,7 @@ export const NAV_LINKS = [
   { id: 'about', label: 'About' },
   { id: 'events', label: 'Events' },
   { id: 'membership', label: 'Membership' },
+  { href: '/business.html', label: 'For Businesses' },
   { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
 ]

@@ -33,6 +33,7 @@ export default defineConfig({
       input: {
         main: './index.html',
         app: './app/index.html',
+        business: './business.html',
         impressum: './impressum.html',
         datenschutz: './datenschutz.html'
       }

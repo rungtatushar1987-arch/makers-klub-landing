@@ -12,6 +12,7 @@ export default function Nav() {
       const line = window.innerHeight * 0.33
       let current = ''
       NAV_LINKS.forEach((l) => {
+        if (!l.id) return
         const el = document.getElementById(l.id)
         if (el && el.getBoundingClientRect().top <= line) current = l.id
       })
@@ -39,8 +40,8 @@ export default function Nav() {
       <div className="sc-nav-links" id="sc-nav-menu">
         {NAV_LINKS.map((l) => (
           <a
-            key={l.id}
-            href={`#${l.id}`}
+            key={l.id || l.href}
+            href={l.href || '#' + l.id}
             className="sc-nav-link"
             data-active={active === l.id}
             onClick={() => setOpen(false)}

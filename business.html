@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>For Businesses · The Solopreneurs Club</title>
+  <meta name="description" content="Three ways to work with The Solopreneurs Club: sponsored events for lead discovery or product feedback, hiring services for vetted freelancers, and matching with a LinkedIn creator."/>
+  <link rel="icon" href="/logo.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/src/home/tokens.css" />
+  <link rel="stylesheet" href="/src/home/global.css" />
+  <link rel="stylesheet" href="/src/home/components/Nav.css" />
+  <link rel="stylesheet" href="/src/home/components/Marquee.css" />
+  <link rel="stylesheet" href="/src/home/components/Stats.css" />
+  <link rel="stylesheet" href="/src/home/components/Footer.css" />
+  <style>
+    /* ── Page layout helpers ── */
+    .biz-section { padding: 96px 64px; }
+    .biz-inner { max-width: 1120px; margin: 0 auto; }
+    .biz-head { max-width: 720px; margin-bottom: var(--space-6); }
+    .biz-head .body-copy { margin-top: var(--space-3); }
+
+    /* ── Hero ── */
+    .biz-hero {
+      background: var(--brand-navy);
+      padding: 76px 64px 0;
+    }
+    .biz-hero-inner {
+      max-width: 820px;
+      margin: 0 auto;
+      padding: 120px 0 112px;
+      text-align: center;
+    }
+    .biz-hero .eyebrow { color: var(--gold); }
+    .biz-hero h1 {
+      font: var(--text-headline-lg);
+      font-size: clamp(36px, 5.4vw, 64px);
+      letter-spacing: -0.02em;
+      color: #fff;
+      margin-bottom: var(--space-4);
+    }
+    .biz-hero h1 em { color: var(--gold); }
+    .biz-hero-sub {
+      font: var(--text-body);
+      color: rgba(255, 255, 255, 0.82);
+      max-width: 600px;
+      margin: 0 auto var(--space-5);
+    }
+    .biz-hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: var(--space-4);
+      flex-wrap: wrap;
+    }
+    .biz-hero .link-underline { color: #fff; border-color: rgba(255, 255, 255, 0.6); }
+    .biz-hero .link-underline:hover { color: var(--gold); border-color: var(--gold); }
+
+    /* ── Three offers ── */
+    .biz-offers-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-4);
+    }
+    .biz-offer {
+      display: flex;
+      flex-direction: column;
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5) var(--space-4);
+      background: var(--surface-page);
+      transition: box-shadow 0.2s, transform 0.2s;
+    }
+    .biz-offer:hover { box-shadow: var(--shadow-card); transform: translateY(-2px); }
+    .biz-offer-num { font: var(--text-eyebrow); letter-spacing: 0.18em; color: var(--accent-blue); margin-bottom: var(--space-3); }
+    .biz-offer h3 { font: var(--text-headline-sm); color: var(--ink); margin-bottom: var(--space-3); }
+    .biz-offer-problem { font: var(--text-body); color: var(--ink-body); margin-bottom: var(--space-4); }
+    .biz-offer-get {
+      margin-top: auto;
+      padding-top: var(--space-3);
+      border-top: 1px solid var(--border-hairline);
+      font: var(--text-body-small);
+      color: var(--ink-body);
+    }
+    .biz-offer-get strong { display: block; color: var(--gold-text); font: var(--text-eyebrow); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: var(--space-2); }
+    .biz-offer .link-underline { margin-top: var(--space-4); align-self: flex-start; }
+
+    /* ── Stats as bordered cards (reuses .sc-stats / .sc-stat-value / .sc-stat-label) ── */
+    .sc-stats.biz-stats { background: var(--surface-raised); padding: 96px 64px; }
+    .biz-stats .sc-stats-inner { grid-template-columns: repeat(4, 1fr); }
+    .biz-stats .sc-stat {
+      background: var(--surface-page);
+      border: 1px solid var(--border-hairline);
+      border-radius: var(--radius-lg);
+      padding: var(--space-5) var(--space-3);
+    }
+    .biz-stats-note { max-width: 1120px; margin: var(--space-4) auto 0; font: var(--text-body-small); color: var(--ink-muted); text-align: center; }
+
+    /* ── Hiring / creator split ── */
+    .biz-split { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-6); }
+    .biz-split-col { padding-top: var(--space-4); border-top: 2px solid var(--gold); }
+    .biz-split-col h3 { font: var(--text-headline-sm); color: var(--ink); margin-bottom: var(--space-3); }
+    .biz-split-col p { font: var(--text-body); color: var(--ink-body); margin-bottom: var(--space-4); }
+    .biz-split-col ul { list-style: none; margin-bottom: var(--space-5); }
+    .biz-split-col li { font: var(--text-body); color: var(--ink-body); padding: var(--space-2) 0 var(--space-2) 24px; position: relative; }
+    .biz-split-col li::before { content: ''; position: absolute; left: 0; top: 18px; width: 10px; height: 2px; background: var(--gold-text); }
+
+    /* ── FAQ (native details/summary, no JS) ── */
+    .biz-faq-inner { max-width: 820px; margin: 0 auto; }
+    .biz-faq-item { border-top: 1px solid var(--border-hairline); }
+    .biz-faq-item:last-child { border-bottom: 1px solid var(--border-hairline); }
+    .biz-faq-item summary {
+      list-style: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding: var(--space-4) 0;
+      font: var(--text-headline-sm);
+      font-size: 20px;
+      color: var(--ink);
+    }
+    .biz-faq-item summary::-webkit-details-marker { display: none; }
+    .biz-faq-item summary:focus-visible { outline: 2px solid var(--accent-blue); outline-offset: 2px; }
+    .biz-faq-icon { position: relative; flex: none; width: 16px; height: 16px; }
+    .biz-faq-icon::before, .biz-faq-icon::after { content: ''; position: absolute; background: var(--gold-text); top: 50%; left: 0; width: 100%; height: 2px; margin-top: -1px; transition: transform 0.2s; }
+    .biz-faq-icon::after { transform: rotate(90deg); }
+    .biz-faq-item[open] .biz-faq-icon::after { transform: rotate(0); }
+    .biz-faq-item p { font: var(--text-body); color: var(--ink-body); max-width: 680px; padding-bottom: var(--space-4); }
+
+    /* ── Final CTA band ── */
+    .biz-final { background: var(--brand-navy); padding: 120px 64px; text-align: center; }
+    .biz-final-inner { max-width: 720px; margin: 0 auto; }
+    .biz-final h2 { font: var(--text-headline-lg); font-size: clamp(32px, 4.4vw, 56px); letter-spacing: -0.02em; color: #fff; margin-bottom: var(--space-3); }
+    .biz-final h2 em { color: var(--gold); }
+    .biz-final p { font: var(--text-body); color: rgba(255, 255, 255, 0.82); margin-bottom: var(--space-5); }
+
+    @media (max-width: 900px) {
+      .biz-section, .sc-stats.biz-stats { padding: 64px 24px; }
+      .biz-hero { padding: 76px 24px 0; }
+      .biz-hero-inner { padding: 72px 0 72px; }
+      .biz-final { padding: 80px 24px; }
+      .biz-offers-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; }
+      .biz-stats .sc-stats-inner { grid-template-columns: repeat(2, 1fr); gap: var(--space-3); }
+      .biz-stats .sc-stat:last-child:nth-child(odd) { grid-column: auto; }
+      .biz-split { grid-template-columns: 1fr; gap: var(--space-6); }
+    }
+    @media (max-width: 560px) {
+      .biz-section, .sc-stats.biz-stats { padding-left: 16px; padding-right: 16px; }
+      .biz-hero, .biz-final { padding-left: 16px; padding-right: 16px; }
+      .biz-faq-item summary { font-size: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="sc-nav">
+    <a href="/" class="sc-nav-logo">
+      <img src="/logo.png" alt="The Solopreneurs Club" />
+      <span class="sc-nav-logo-text">Solopreneurs Club</span>
+    </a>
+
+    <div class="sc-nav-links" id="sc-nav-menu">
+      <a href="/#about" class="sc-nav-link" data-active="false">About</a>
+      <a href="/#events" class="sc-nav-link" data-active="false">Events</a>
+      <a href="/#membership" class="sc-nav-link" data-active="false">Membership</a>
+      <a href="/business.html" class="sc-nav-link" data-active="true" aria-current="page">For Businesses</a>
+      <a href="/#faq" class="sc-nav-link" data-active="false">FAQ</a>
+      <a href="/#contact" class="sc-nav-link" data-active="false">Contact</a>
+      <a href="https://tally.so/r/Pde8pd" target="_blank" rel="noopener noreferrer" class="sc-nav-cta sc-nav-cta-menu">Apply to Join</a>
+    </div>
+
+    <div class="sc-nav-right">
+      <a href="https://tally.so/r/Pde8pd" target="_blank" rel="noopener noreferrer" class="sc-nav-cta">Apply to Join</a>
+      <button type="button" class="sc-nav-burger" id="sc-nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sc-nav-menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+  <script>
+    (function () {
+      var nav = document.querySelector('.sc-nav');
+      var btn = document.getElementById('sc-nav-burger');
+      function set(open) {
+        nav.setAttribute('data-open', open);
+        btn.setAttribute('aria-expanded', open);
+        btn.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+      }
+      btn.addEventListener('click', function () { set(nav.getAttribute('data-open') !== 'true'); });
+      document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    })();
+  </script>
+
+  <main>
+    <!-- HERO -->
+    <section class="biz-hero">
+      <div class="biz-hero-inner">
+        <div class="eyebrow">For Businesses</div>
+        <h1>Reach the people <em>you want to reach.</em></h1>
+        <p class="biz-hero-sub">Three ways to work with The Solopreneurs Club: a sponsored event, a vetted freelancer, or a creator who vouches for you.</p>
+        <div class="biz-hero-actions">
+          <a class="btn-solid" href="mailto:contact@tusharrungta.com?subject=Working%20with%20The%20Solopreneurs%20Club">Talk to us →</a>
+          <a class="link-underline" href="#offers">See the three ways</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- MARQUEE -->
+    <div class="sc-marquee" aria-hidden="true">
+      <div class="sc-marquee-track">
+        <span>SPONSORED EVENTS</span><span class="sc-marquee-dot">·</span><span>HIRING SERVICES</span><span class="sc-marquee-dot">·</span><span>CREATOR NETWORK</span><span class="sc-marquee-dot">·</span>
+        <span>SPONSORED EVENTS</span><span class="sc-marquee-dot">·</span><span>HIRING SERVICES</span><span class="sc-marquee-dot">·</span><span>CREATOR NETWORK</span><span class="sc-marquee-dot">·</span>
+        <span>SPONSORED EVENTS</span><span class="sc-marquee-dot">·</span><span>HIRING SERVICES</span><span class="sc-marquee-dot">·</span><span>CREATOR NETWORK</span><span class="sc-marquee-dot">·</span>
+        <span>SPONSORED EVENTS</span><span class="sc-marquee-dot">·</span><span>HIRING SERVICES</span><span class="sc-marquee-dot">·</span><span>CREATOR NETWORK</span><span class="sc-marquee-dot">·</span>
+        <span>SPONSORED EVENTS</span><span class="sc-marquee-dot">·</span><span>HIRING SERVICES</span><span class="sc-marquee-dot">·</span><span>CREATOR NETWORK</span><span class="sc-marquee-dot">·</span>
+        <span>SPONSORED EVENTS</span><span class="sc-marquee-dot">·</span><span>HIRING SERVICES</span><span class="sc-marquee-dot">·</span><span>CREATOR NETWORK</span><span class="sc-marquee-dot">·</span>
+        <span>SPONSORED EVENTS</span><span class="sc-marquee-dot">·</span><span>HIRING SERVICES</span><span class="sc-marquee-dot">·</span><span>CREATOR NETWORK</span><span class="sc-marquee-dot">·</span>
+        <span>SPONSORED EVENTS</span><span class="sc-marquee-dot">·</span><span>HIRING SERVICES</span><span class="sc-marquee-dot">·</span><span>CREATOR NETWORK</span><span class="sc-marquee-dot">·</span>
+      </div>
+    </div>
+
+    <!-- THREE OFFERS -->
+    <section class="biz-section" id="offers" aria-labelledby="offers-title">
+      <div class="biz-inner">
+        <div class="biz-head">
+          <div class="eyebrow">Three ways to work with us</div>
+          <h2 class="h-xl" id="offers-title">Pick the one that fits your <em>problem.</em></h2>
+        </div>
+        <div class="biz-offers-grid">
+          <article class="biz-offer">
+            <div class="biz-offer-num">01</div>
+            <h3>Sponsored Events</h3>
+            <p class="biz-offer-problem">You need to find leads or get honest feedback on your product, but cold outreach isn't landing.</p>
+            <div class="biz-offer-get"><strong>What you get —</strong>A targeted event built around your ideal customer, for lead discovery or product feedback.</div>
+            <a class="link-underline" href="mailto:contact@tusharrungta.com?subject=Sponsored%20event%20enquiry">Sponsor an event →</a>
+          </article>
+          <article class="biz-offer">
+            <div class="biz-offer-num">02</div>
+            <h3>Hiring Services</h3>
+            <p class="biz-offer-problem">You need a skilled freelancer, but sifting through profiles and portfolios takes too long.</p>
+            <div class="biz-offer-get"><strong>What you get —</strong>A vetted freelancer from our community, matched to your brief by us.</div>
+            <a class="link-underline" href="mailto:contact@tusharrungta.com?subject=Hiring%20a%20vetted%20freelancer">Hire a freelancer →</a>
+          </article>
+          <article class="biz-offer">
+            <div class="biz-offer-num">03</div>
+            <h3>Work With a Creator</h3>
+            <p class="biz-offer-problem">You want to be seen on LinkedIn, but you don't know which creator is right for you.</p>
+            <div class="biz-offer-get"><strong>What you get —</strong>A match with a recommended creator from our database of 30+ LinkedIn creators.</div>
+            <a class="link-underline" href="mailto:contact@tusharrungta.com?subject=Working%20with%20a%20LinkedIn%20creator">Find a creator →</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- STATS CARDS -->
+    <section class="sc-stats biz-stats" aria-label="The club in numbers">
+      <div class="sc-stats-inner">
+        <div class="sc-stat">
+          <div class="sc-stat-value">500+</div>
+          <div class="sc-stat-label">Freelancers, solopreneurs and tech founders*</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-value">30+</div>
+          <div class="sc-stat-label">LinkedIn creators at 5K avg following</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-value">40+</div>
+          <div class="sc-stat-label">Events</div>
+        </div>
+        <div class="sc-stat">
+          <div class="sc-stat-value">15+</div>
+          <div class="sc-stat-label">Partners</div>
+        </div>
+      </div>
+      <p class="biz-stats-note">*Cumulative</p>
+    </section>
+
+    <!-- HIRING / CREATOR SPLIT -->
+    <section class="biz-section" aria-label="Hiring and creator services">
+      <div class="biz-inner biz-split">
+        <div class="biz-split-col">
+          <div class="eyebrow">Hiring services</div>
+          <h3>Hire a Vetted Freelancer</h3>
+          <p>Tell us the problem. We match you with a freelancer from our community, so you skip the search.</p>
+          <ul>
+            <li>Matched by us, not by an algorithm</li>
+            <li>A specific problem or a bigger brief</li>
+            <li>Priced per request</li>
+          </ul>
+          <a class="btn-solid" href="mailto:contact@tusharrungta.com?subject=Hiring%20a%20vetted%20freelancer">Request a freelancer →</a>
+        </div>
+        <div class="biz-split-col">
+          <div class="eyebrow">Creator network</div>
+          <h3>Work With a Creator</h3>
+          <p>Tell us who you want to reach. We recommend a creator from our database of 30+ LinkedIn creators.</p>
+          <ul>
+            <li>Creators at 5K average following</li>
+            <li>Recommended to fit your audience</li>
+            <li>Priced per request</li>
+          </ul>
+          <a class="btn-solid" href="mailto:contact@tusharrungta.com?subject=Working%20with%20a%20LinkedIn%20creator">Get matched →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="biz-section" id="faq" aria-labelledby="faq-title" style="padding-top:0">
+      <div class="biz-faq-inner">
+        <div class="biz-head">
+          <div class="eyebrow">FAQ</div>
+          <h2 class="h-xl" id="faq-title">Questions <em>businesses</em> ask.</h2>
+        </div>
+        <details class="biz-faq-item">
+          <summary>How much does it cost to sponsor an event?<span class="biz-faq-icon" aria-hidden="true"></span></summary>
+          <p>€750 for a standard sponsored event. €1,799 if you add LinkedIn Amplification, where a creator with 5,000+ followers vouches for you. Hiring services and creator matching are priced per request.</p>
+        </details>
+        <details class="biz-faq-item">
+          <summary>Who decides who's invited?<span class="biz-faq-icon" aria-hidden="true"></span></summary>
+          <p>We build the guest list and event design around the ICP you give us. You confirm the brief before invitations go out.</p>
+        </details>
+        <details class="biz-faq-item">
+          <summary>Do I get the attendee data?<span class="biz-faq-icon" aria-hidden="true"></span></summary>
+          <p>Yes. Attendees opt in when they register, knowing the event is sponsored. You get the full list and feedback after.</p>
+        </details>
+        <details class="biz-faq-item">
+          <summary>How does freelancer or creator matching work?<span class="biz-faq-icon" aria-hidden="true"></span></summary>
+          <p>Tell us what you need — a specific problem, a bigger brief, or the kind of creator you're after — and we match you directly from our vetted community.</p>
+        </details>
+        <details class="biz-faq-item">
+          <summary>One-time or ongoing?<span class="biz-faq-icon" aria-hidden="true"></span></summary>
+          <p>Either. Most sponsors start with one event; some come back every quarter.</p>
+        </details>
+      </div>
+    </section>
+
+    <!-- FINAL CTA -->
+    <section class="biz-final" aria-labelledby="final-title">
+      <div class="biz-final-inner">
+        <h2 id="final-title">Let's work <em>together.</em></h2>
+        <p>Tell us what you need and we'll come back with a plan.</p>
+        <a class="btn-solid" href="mailto:contact@tusharrungta.com?subject=Working%20with%20The%20Solopreneurs%20Club">Talk to us →</a>
+        <p class="sc-email-fallback" style="color:rgba(255,255,255,0.8);margin-top:var(--space-3);margin-bottom:0">Or write to <a href="mailto:contact@tusharrungta.com?subject=Working%20with%20The%20Solopreneurs%20Club" style="color:#fff">contact@tusharrungta.com</a></p>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="sc-footer">
+    <a href="/" class="sc-footer-logo">
+      <img src="/logo.png" alt="The Solopreneurs Club" />
+      <span class="sc-footer-logo-text">Solopreneurs Club</span>
+    </a>
+    <p class="sc-footer-tagline">
+      A members-only club for freelancers in Germany past their first year. Based in Berlin.
+    </p>
+    <p class="sc-footer-text">© 2026 The Solopreneurs Club. Berlin, Germany.</p>
+    <div class="sc-footer-links">
+      <a href="/impressum.html">Impressum</a>
+      <a href="/datenschutz.html">Datenschutz</a>
+      <a href="https://www.instagram.com/themakersklub" target="_blank" rel="noopener noreferrer">Instagram</a>
+      <a href="https://www.linkedin.com/company/themakersklub" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+    </div>
+  </footer>
+
+</body>
+</html>
