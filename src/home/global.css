@@ -15,8 +15,7 @@ html {
   scroll-behavior: smooth;
 }
 
-#events,
-#membership {
+#events {
   scroll-margin-top: 96px;
 }
 

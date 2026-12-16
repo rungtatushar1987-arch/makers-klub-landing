@@ -24,7 +24,7 @@ export default function Hero() {
           <a href="#about" className="link-underline sc-hero-link">Learn more →</a>
         </div>
 
-        <p className="sc-hero-note">Free to join. Paid tiers from €19.99/month.</p>
+        <p className="sc-hero-note">Free to join.</p>
       </div>
 
       <div className="sc-hero-scroll">

@@ -13,7 +13,6 @@ export default function About() {
           {ABOUT.paragraphs.map((p) => (
             <p className="body-copy sc-about-p" key={p.slice(0, 24)}>{p}</p>
           ))}
-          <a href="#membership" className="link-underline">See membership →</a>
         </div>
         <img className="sc-about-photo" src={ABOUT.image} alt={ABOUT.imageAlt} loading="lazy" />
       </div>

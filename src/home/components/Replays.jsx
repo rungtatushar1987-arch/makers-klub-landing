@@ -73,7 +73,6 @@ export default function Replays() {
             <p className="sc-gate-body">{gate.body}</p>
             <div className="sc-gate-actions">
               <a href={CTA_URL} target="_blank" rel="noopener noreferrer" className="btn-solid">{gate.cta} →</a>
-              <a href="#membership" className="link-underline" onClick={() => setActive(null)}>{gate.secondary}</a>
             </div>
           </div>
         </div>

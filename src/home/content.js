@@ -9,73 +9,6 @@ export const FOUNDING_SPOTS_LEFT = '[X]'
 export const FOUNDING_SPOTS_TOTAL = '[Y]'
 export const FOUNDING_DEADLINE = '[DATE]'
 
-export const TIERS = [
-  {
-    key: 'free',
-    name: 'Free',
-    tagline: 'See what it’s like',
-    monthly: '€0',
-    yearly: '€0',
-    unit: '',
-    highlight: false,
-    included: [
-      'Access to general Slack channels',
-      'Free events, by approval and availability',
-    ],
-  },
-  {
-    key: 'lite',
-    name: 'Lite',
-    tagline: 'For getting involved',
-    monthly: '€19.99',
-    yearly: '€229',
-    unit: '',
-    highlight: false,
-    included: [
-      'Full Slack community access',
-      'Priority access to free events',
-      '15% off paid events & workshops',
-      'Host 1 free webinar per quarter with full support*',
-    ],
-  },
-  {
-    key: 'premium',
-    name: 'Premium',
-    tagline: 'Full membership',
-    monthly: '€49.99',
-    yearly: '€499.99',
-    unit: '',
-    highlight: true,
-    included: [
-      'Full access to the Slack community and channels',
-      'Priority access to ALL events',
-      '30% off all paid events & workshops',
-      'Weekly Job board and listings',
-      'Chance to host one quarterly webinar with end-to-end promotional support to grow your business.*',
-      '1 x 30-mins consultation with Tushar Rungta for event hosting and community-building (worth €125)',
-      '10% off on “Community Building for Business” coaching with Tushar Rungta',
-    ],
-  },
-]
-export const BUSINESS_TIER = {
-  eyebrow: 'WORK WITH US',
-  name: 'Work with us',
-  tagline: 'Host with us, or learn to build your own community',
-  included: [
-    'Host an event with The Solopreneurs Club to promote your product or service',
-    'Reach our community of freelancers, founders and consultants',
-    'Event planning, promotion and hosting support',
-    '“Community Building for Business” coaching with Tushar Rungta',
-  ],
-  cta: 'Talk to us',
-  email: 'contact@tusharrungta.com',
-  ctaUrl: 'mailto:contact@tusharrungta.com?subject=Hosting%20or%20coaching%20for%20my%20business',
-  note: 'Custom pricing, based on what you need.',
-  image: '/founder.jpg',
-  imageAlt: 'Tushar Rungta, founder of The Solopreneurs Club',
-}
-export const TIERS_FINE_PRINT = '*Subject to demand, slot availability, and members’ community engagement.'
-
 export const HOW_IT_WORKS = {
   eyebrow: 'HOW IT WORKS',
   cards: [
@@ -159,7 +92,6 @@ export const FIT_CHECK = {
 export const NAV_LINKS = [
   { id: 'about', label: 'About' },
   { id: 'events', label: 'Events' },
-  { id: 'membership', label: 'Membership' },
   { href: '/business.html', label: 'For Businesses' },
   { id: 'faq', label: 'FAQ' },
   { id: 'contact', label: 'Contact' },
@@ -210,7 +142,6 @@ export const REPLAYS = {
     title: 'Recordings are for members',
     body: 'Apply for membership to watch this session and the rest of the library. Applications are reviewed by hand.',
     cta: 'Apply for membership',
-    secondary: 'See membership options',
   },
   items: [
     { kind: 'Webinar', title: 'LinkedIn Outreach That Feels Human: A Practical System for Freelancers', where: 'Online', date: '10 Nov 2026', duration: '60 min', image: 'https://images.lumacdn.com/uploads/9k/7b36447a-88b5-420e-b1be-003239c9bc4d.png' },
@@ -249,7 +180,7 @@ export const PARTNERS = { logos: [], href: 'mailto:contact@tusharrungta.com?subj
 export const FAQ = [
   {
     q: 'Is The Solopreneurs Club free to join?',
-    a: 'Yes, there is a free membership at €0. It gets you the general Slack channels and free events, by approval and availability. Lite is €19.99/month or €229/year. Premium is €49.99/month or €499.99/year.',
+    a: 'Yes, there is a free membership. It gets you the general Slack channels and free events, by approval and availability. There are also paid Lite and Premium memberships.',
   },
   {
     q: 'Who can join The Solopreneurs Club?',
@@ -279,7 +210,7 @@ export const FAQ = [
 
 export const FINAL_CTA = {
   title: 'Join The Solopreneurs Club',
-  note: 'Free to join. Paid tiers from €19.99/month.',
+  note: 'Free to join.',
   image: '/hero.jpg',
 }
 

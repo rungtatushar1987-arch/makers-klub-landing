@@ -5,7 +5,6 @@ import Marquee from './components/Marquee'
 import FitCheck from './components/FitCheck'
 import EventsEmbed from './components/EventsEmbed'
 import Replays from './components/Replays'
-import Membership from './components/Membership'
 import Footer from './components/Footer'
 import Stats from './components/Stats'
 import About from './components/About'
@@ -80,7 +79,6 @@ export default function App() {
       <Marquee />
       <EventsEmbed />
       <Replays />
-      <Membership />
       <FitCheck />
       <Newsletter />
       <Testimonials />
