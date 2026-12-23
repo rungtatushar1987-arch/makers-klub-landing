@@ -19,17 +19,7 @@ export default function Hero() {
       <div className="sc-hero-content">
         <h1>
           Helping{' '}
-          <em className="sc-hero-rotor">
-            {HERO_WORDS.map((w, n) => (
-              <span
-                key={w}
-                className={n === i ? 'is-active' : ''}
-                aria-hidden={n === i ? undefined : 'true'}
-              >
-                {w}
-              </span>
-            ))}
-          </em>{' '}
+          <em className="sc-hero-rotor" key={HERO_WORDS[i]}>{HERO_WORDS[i]}</em>{' '}
           to run and grow their business
         </h1>
 
