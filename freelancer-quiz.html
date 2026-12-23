@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Are You Ready to Freelance? Take the Quiz · The Solopreneurs Club</title>
+<meta name="description" content="A 2-minute quiz on pricing, ghosting, dry spells and working solo. See how ready you are to freelance in Germany."/>
+<link rel="icon" href="/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<style>
+  :root{
+    --ink:#1a1a1a;
+    --paper:#faf8f5;
+    --card:#ffffff;
+    --accent:#d9572c;
+    --accent-dim:#f1e4dc;
+    --muted:#6b6560;
+    --line:#e8e2da;
+  }
+  *{box-sizing:border-box;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Work Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{
+    max-width:640px;
+    margin:0 auto;
+    padding:48px 20px 80px;
+  }
+  .eyebrow{
+    text-transform:uppercase;
+    letter-spacing:.14em;
+    font-size:12px;
+    font-weight:700;
+    color:var(--accent);
+    margin-bottom:14px;
+  }
+  h1{
+    font-size:32px;
+    line-height:1.15;
+    margin:0 0 14px;
+    font-weight:800;
+    letter-spacing:-0.02em;
+  }
+  .sub{
+    font-size:16px;
+    line-height:1.55;
+    color:var(--muted);
+    margin-bottom:36px;
+  }
+  .progress-track{
+    height:4px;
+    background:var(--line);
+    border-radius:4px;
+    margin-bottom:36px;
+    overflow:hidden;
+  }
+  .progress-fill{
+    height:100%;
+    background:var(--accent);
+    width:0%;
+    transition:width .35s ease;
+  }
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:16px;
+    padding:28px 24px;
+    margin-bottom:18px;
+  }
+  .qnum{
+    font-size:12px;
+    font-weight:700;
+    color:var(--muted);
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    margin-bottom:10px;
+  }
+  .qtext{
+    font-size:19px;
+    font-weight:700;
+    line-height:1.4;
+    margin-bottom:20px;
+  }
+  .opt{
+    display:block;
+    width:100%;
+    text-align:left;
+    background:var(--paper);
+    border:1.5px solid var(--line);
+    border-radius:10px;
+    padding:14px 16px;
+    margin-bottom:10px;
+    font-size:15px;
+    line-height:1.45;
+    color:var(--ink);
+    cursor:pointer;
+    transition:border-color .15s ease, background .15s ease;
+    font-family:inherit;
+  }
+  .opt:hover{ border-color:var(--accent); }
+  .opt.selected{ border-color:var(--accent); background:var(--accent-dim); }
+  .nav-row{ display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
+  .btn{
+    appearance:none;
+    border:none;
+    background:var(--ink);
+    color:#fff;
+    font-weight:700;
+    font-size:15px;
+    padding:13px 24px;
+    border-radius:10px;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .btn:disabled{ background:#cfc9c2; cursor:not-allowed; }
+  .btn-ghost{
+    background:none;
+    color:var(--muted);
+    font-weight:600;
+    font-size:14px;
+    padding:13px 8px;
+    border:none;
+    cursor:pointer;
+    font-family:inherit;
+  }
+  .result-screen{ display:none; }
+  .result-tag{
+    display:inline-block;
+    font-size:12px;
+    font-weight:700;
+    letter-spacing:.08em;
+    text-transform:uppercase;
+    color:var(--accent);
+    background:var(--accent-dim);
+    padding:6px 12px;
+    border-radius:999px;
+    margin-bottom:18px;
+  }
+  .result-title{
+    font-size:28px;
+    font-weight:800;
+    line-height:1.2;
+    margin:0 0 16px;
+    letter-spacing:-0.02em;
+  }
+  .result-body{
+    font-size:16px;
+    line-height:1.65;
+    color:#333;
+    margin-bottom:28px;
+  }
+  .result-body p{ margin:0 0 16px; }
+  .cta-card{
+    background:var(--ink);
+    color:#fff;
+    border-radius:16px;
+    padding:26px 24px;
+    margin-top:12px;
+  }
+  .cta-card h3{ margin:0 0 8px; font-size:18px; font-weight:800; }
+  .cta-card p{ margin:0 0 18px; color:#cfc9c2; font-size:14.5px; line-height:1.55; }
+  .cta-card a{
+    display:inline-block;
+    background:var(--accent);
+    color:#fff;
+    text-decoration:none;
+    font-weight:700;
+    font-size:14.5px;
+    padding:12px 20px;
+    border-radius:9px;
+  }
+  .cta-proof{
+    list-style:none;
+    margin:0 0 18px;
+    padding:0;
+  }
+  .cta-proof li{
+    position:relative;
+    padding-left:16px;
+    margin-bottom:9px;
+    font-size:13.5px;
+    line-height:1.5;
+    color:#cfc9c2;
+  }
+  .cta-proof li::before{
+    content:"";
+    position:absolute;
+    left:0;
+    top:7px;
+    width:5px;
+    height:5px;
+    border-radius:50%;
+    background:var(--accent);
+  }
+  .restart{
+    text-align:center;
+    margin-top:22px;
+  }
+  .restart button{
+    background:none;border:none;color:var(--muted);font-size:13.5px;text-decoration:underline;cursor:pointer;font-family:inherit;
+  }
+  .start-screen{ }
+  .start-btn{ margin-top:8px; }
+  .microproof{
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:.03em;
+    color:var(--muted);
+    margin:-24px 0 32px;
+  }
+  .pillar-row{ margin-bottom:12px; }
+  .pillar-head{
+    display:flex;
+    justify-content:space-between;
+    font-size:13px;
+    font-weight:700;
+    color:var(--ink);
+    margin-bottom:5px;
+  }
+  .pillar-head span.count{ color:var(--muted); font-weight:600; }
+  .pillar-track{
+    height:6px;
+    background:var(--line);
+    border-radius:4px;
+    overflow:hidden;
+  }
+  .pillar-fill{ height:100%; background:var(--accent); }
+  .redflag-box{
+    background:var(--accent-dim);
+    border:1px solid var(--accent);
+    border-radius:12px;
+    padding:16px 18px;
+    margin-bottom:24px;
+  }
+  .redflag-title{
+    font-size:11.5px;
+    font-weight:700;
+    text-transform:uppercase;
+    letter-spacing:.06em;
+    color:var(--accent);
+    margin-bottom:8px;
+  }
+  .redflag-item{
+    font-size:14px;
+    line-height:1.5;
+    color:var(--ink);
+    margin-bottom:4px;
+  }
+  .redflag-item:last-child{ margin-bottom:0; }
+  .pillar-breakdown{ margin-bottom:28px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div id="start" class="start-screen">
+    <div class="eyebrow">The Solopreneurs Club</div>
+    <h1>Think You Know What Freelancing Really Feels Like?</h1>
+    <p class="sub">Forget the laptop-on-a-beach cliché. See how your instincts on pricing, ghosting, dry spells, and working solo compare to freelancing in real life &mdash; and whether you're ready to run your own business.</p>
+    <p class="microproof">9 questions &middot; ~2 minutes &middot; 3 readiness tiers</p>
+    <button class="btn start-btn" onclick="startQuiz()">Start &rarr;</button>
+  </div>
+
+  <div id="quiz" style="display:none;">
+    <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+    <div id="cardHost"></div>
+  </div>
+
+  <div id="result" class="result-screen"></div>
+
+</div>
+
+<script>
+const PILLARS = {
+  revenue: "Revenue & Ghosting",
+  solo: "Solo Grit & Boundaries",
+  isolation: "Isolation & Support"
+};
+
+const questions = [
+  {
+    pillar: "revenue",
+    prompt: "Picture your first 90 days freelancing. Which feels most true?",
+    options: [
+      { text: "I'll do great work, post about it, and leads will follow.", score: 1 },
+      { text: "I'm not sure yet &mdash; I'll figure it out once I'm in it.", score: 2 },
+      { text: "I'll need to pitch way more people than say yes.", score: 3 },
+      { text: "I already know how I'll land my first 3 clients, before I even quit.", score: 4 }
+    ]
+  },
+  {
+    pillar: "revenue",
+    prompt: "A client approves your quote, goes quiet, and ghosts you. What's your actual gut reaction?",
+    options: [
+      { text: "That's it &mdash; maybe I'm not cut out for this.", score: 1 },
+      { text: "I'd probably offer a lower price to save the deal.", score: 2 },
+      { text: "I'd chase it a couple times, then let it go.", score: 3 },
+      { text: "Annoying, but normal. Next one.", score: 4 }
+    ]
+  },
+  {
+    pillar: "revenue",
+    prompt: "How do you feel about telling someone what you charge, out loud, with a straight face?",
+    options: [
+      { text: "I'd rather undercharge than have that conversation.", score: 1 },
+      { text: "I'll figure out my pricing once someone actually asks.", score: 2 },
+      { text: "I can say the number, but my stomach drops a little.", score: 3 },
+      { text: "I say it like I'd state any other fact about my business.", score: 4 }
+    ]
+  },
+  {
+    pillar: "solo",
+    prompt: "No boss, no fixed schedule. What actually happens to your week?",
+    options: [
+      { text: "Honestly? I'd probably drift for the first month.", score: 1 },
+      { text: "I need external deadlines or things slip.", score: 2 },
+      { text: "I get a lot done, but my days bleed into my nights.", score: 3 },
+      { text: "I build my own rhythm and I'm strict with myself about it.", score: 4 }
+    ]
+  },
+  {
+    pillar: "solo",
+    prompt: "Why do you actually want this, underneath everything else?",
+    options: [
+      { text: "Mostly to escape a job I don't like.", score: 1 },
+      { text: "I heard it's easier money than a 9-to-5.", score: 2 },
+      { text: "More flexibility, even if it means less certainty.", score: 3 },
+      { text: "I want to build something that's actually mine, long-term.", score: 4 }
+    ]
+  },
+  {
+    pillar: "isolation",
+    prompt: "Three weeks with no new leads. What do you actually do?",
+    options: [
+      { text: "Start wondering if this whole thing was a mistake.", score: 1 },
+      { text: "Wait it out and hope next week turns around.", score: 2 },
+      { text: "Push harder on outreach, mostly on my own.", score: 3 },
+      { text: "Lean on other freelancers for leads and perspective.", score: 4 }
+    ]
+  },
+  {
+    pillar: "isolation",
+    prompt: "No team, no office, no one checking in on you. How do you think that actually feels, week to week?",
+    options: [
+      { text: "Pure freedom, no downside &mdash; no one to answer to.", score: 1 },
+      { text: "Honestly, I haven't thought about it.", score: 2 },
+      { text: "There'll be quiet, isolating stretches, but I'll manage.", score: 3 },
+      { text: "I already know I'll need to build my own people around me, or I'll burn out.", score: 4 }
+    ]
+  },
+  {
+    pillar: "revenue",
+    prompt: "How do you expect your monthly income to actually look in year one?",
+    options: [
+      { text: "Pretty much like a salary &mdash; roughly the same every month.", score: 1 },
+      { text: "It should grow steadily, month over month, as I get better.", score: 2 },
+      { text: "Mostly stable, with maybe one or two rough patches.", score: 3 },
+      { text: "All over the place &mdash; great months right next to months where nothing comes in.", score: 4 }
+    ]
+  },
+  {
+    pillar: "isolation",
+    prompt: "You just landed a great project, and there's literally no one around to tell. What do you do?",
+    options: [
+      { text: "Doesn't bother me &mdash; I don't really need to share it.", score: 1 },
+      { text: "Post about it online, just to get some kind of reaction.", score: 2 },
+      { text: "Tell friends or family, even though they don't really get it.", score: 3 },
+      { text: "Tell the other freelancers I already talk to regularly.", score: 4 }
+    ]
+  }
+];
+
+const RED_FLAGS = {
+  1: "You picked the most reactive answer on getting ghosted by a client.",
+  2: "You said you'd rather undercharge than have the pricing conversation.",
+  7: "You're expecting income to behave like a steady salary, not whatever this actually does."
+};
+
+const BOTTLENECKS = {
+  revenue: {
+    label: "money mechanics like pricing, ghosting, and income swings",
+    action: "warm follow-up on the leads you already have",
+    avoid: "a full outbound-prospecting overhaul or loneliness coaching"
+  },
+  solo: {
+    label: "structure and discipline without anyone setting your schedule",
+    action: "one non-negotiable weekly checkpoint",
+    avoid: "a full pricing overhaul or a new outreach system"
+  },
+  isolation: {
+    label: "isolation and the support network you haven't built yet",
+    action: "joining one freelancer community you check in with regularly",
+    avoid: "a full pricing rework or an outreach sprint"
+  }
+};
+
+let current = 0;
+let answers = [];
+let selectedThisQ = null;
+
+function startQuiz(){
+  document.getElementById('start').style.display = 'none';
+  document.getElementById('quiz').style.display = 'block';
+  renderQuestion();
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i = a.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function renderQuestion(){
+  selectedThisQ = (current < answers.length) ? answers[current] : null;
+  const q = questions[current];
+  const host = document.getElementById('cardHost');
+  document.getElementById('progressFill').style.width = ((current)/questions.length*100) + '%';
+
+  const shuffled = shuffle(q.options);
+  let optsHtml = shuffled.map((o) =>
+    `<button class="opt${o.score === selectedThisQ ? ' selected' : ''}" data-score="${o.score}" onclick="selectOpt(this, ${o.score})">${o.text}</button>`
+  ).join('');
+
+  host.innerHTML = `
+    <div class="card">
+      <div class="qnum">Question ${current+1} of ${questions.length}</div>
+      <div class="qtext">${q.prompt}</div>
+      ${optsHtml}
+      <div class="nav-row">
+        <button class="btn-ghost" onclick="prevQuestion()" style="${current === 0 ? 'visibility:hidden;' : ''}">&larr; Back</button>
+        <button class="btn" id="nextBtn" ${selectedThisQ === null ? 'disabled' : ''} onclick="nextQuestion()">${current === questions.length-1 ? 'See my result' : 'Next'} &rarr;</button>
+      </div>
+    </div>
+  `;
+}
+
+function selectOpt(el, score){
+  document.querySelectorAll('.opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  selectedThisQ = score;
+  document.getElementById('nextBtn').disabled = false;
+}
+
+function prevQuestion(){
+  if(current === 0) return;
+  current--;
+  renderQuestion();
+}
+
+function nextQuestion(){
+  answers[current] = selectedThisQ;
+  current++;
+  if(current < questions.length){
+    renderQuestion();
+  } else {
+    document.getElementById('progressFill').style.width = '100%';
+    showResult();
+  }
+}
+
+function showResult(){
+  document.getElementById('quiz').style.display = 'none';
+  const resultEl = document.getElementById('result');
+  resultEl.style.display = 'block';
+
+  const total = answers.reduce((a,b) => a + b, 0);
+
+  const pillarScores = {
+    revenue: answers[0] + answers[1] + answers[2] + answers[7],
+    solo: answers[3] + answers[4],
+    isolation: answers[5] + answers[6] + answers[8]
+  };
+  const pillarMax = { revenue: 16, solo: 8, isolation: 12 };
+  const breakdown = Object.keys(PILLARS).map(key => ({
+    key, label: PILLARS[key], score: pillarScores[key], max: pillarMax[key], ratio: pillarScores[key] / pillarMax[key]
+  }));
+  const weakest = breakdown.slice().sort((a,b) => a.ratio - b.ratio)[0];
+
+  const redFlags = Object.keys(RED_FLAGS).filter(i => answers[i] === 1).map(i => RED_FLAGS[i]);
+
+  let tag, title, body;
+
+  if(total <= 18){
+    tag = "The honest read";
+    title = "You like the idea more than the job itself.";
+    body = `
+      <p>You're romanticizing the freedom of freelancing while underestimating its operating costs &mdash; specifically the income gaps and the emotional and deal friction &mdash; and you're currently framing it as an escape hatch rather than a real business.</p>
+      <p>That doesn't disqualify you or mean you should abandon the idea. It just means you need to replace wishful thinking and "winging it" with deliberate preparation before you make the jump.</p>
+    `;
+  } else if(total <= 27){
+    tag = "The honest read";
+    title = "You now know what to expect. You just need the playbook.";
+    body = `
+      <p>You have realistic expectations about freelancing's ups and downs, so you don't need hype or basic awareness. However, you need practical playbooks and outside feedback on your specific bottleneck (here, ${BOTTLENECKS[weakest.key].label}), plus ${BOTTLENECKS[weakest.key].action}, rather than ${BOTTLENECKS[weakest.key].avoid}.</p>
+      <p>You don't need more motivation. You need to stop figuring that one part out alone.</p>
+    `;
+  } else {
+    tag = "The honest read";
+    title = "You are ready. You just need consistency and a support group.";
+    body = `
+      <p>You already answer like someone running a business: you expect the dry spells, you can say your price without blinking, you've got people around you instead of doing this solo, and you're not expecting income to behave like a salary. That's rare. Most freelancers don't fail for lack of skill &mdash; they fail at exactly the stuff you just got right.</p>
+      <p>What's left isn't convincing yourself once. It's staying this consistent once the first actual slow month hits.</p>
+    `;
+  }
+
+  const breakdownHtml = breakdown.map(r => `
+    <div class="pillar-row">
+      <div class="pillar-head"><span>${r.label}</span><span class="count">${r.score}/${r.max}</span></div>
+      <div class="pillar-track"><div class="pillar-fill" style="width:${Math.round(r.ratio*100)}%;"></div></div>
+    </div>
+  `).join('');
+
+  const redFlagHtml = redFlags.length ? `
+    <div class="redflag-box">
+      <div class="redflag-title">Worth a second look</div>
+      ${redFlags.map(f => `<div class="redflag-item">${f}</div>`).join('')}
+    </div>
+  ` : '';
+
+  resultEl.innerHTML = `
+    <div class="result-tag">${tag} &middot; ${total}/36</div>
+    <div class="result-title">${title}</div>
+    <div class="result-body">${body}</div>
+    <div class="pillar-breakdown">${breakdownHtml}</div>
+    ${redFlagHtml}
+    <div class="cta-card">
+      <h3>We put together a free Freelancer Launch Checklist for Germany</h3>
+      <p>Everything you need before you go freelance here &mdash; registration, taxes, health insurance, invoicing, the parts nobody explains clearly. Fill out the short form and we'll send it straight over.</p>
+      <a href="https://tally.so/r/Z9JlNy" target="_blank" rel="noopener">Get the free checklist &rarr;</a>
+    </div>
+    <div class="restart"><button onclick="restart()">Take it again</button></div>
+  `;
+}
+
+function restart(){
+  current = 0; answers = [];
+  document.getElementById('result').style.display = 'none';
+  document.getElementById('start').style.display = 'block';
+}
+</script>
+</body>
+</html>

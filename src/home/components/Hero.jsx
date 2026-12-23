@@ -21,6 +21,9 @@ export default function Hero() {
           <a href={CTA_URL} target="_blank" rel="noopener noreferrer" className="btn-solid">
             {CTA_LABEL} →
           </a>
+          <a href="/freelancer-quiz" className="btn-ghost">
+            Are you ready to freelance? Take the quiz →
+          </a>
           <a href="#about" className="link-underline sc-hero-link">Learn more →</a>
         </div>
 
