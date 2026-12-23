@@ -9,258 +9,103 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"/>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
 <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
-<style>
-  :root{
-    --ink:#1a1a1a;
-    --paper:#faf8f5;
-    --card:#ffffff;
-    --accent:#d9572c;
-    --accent-dim:#f1e4dc;
-    --muted:#6b6560;
-    --line:#e8e2da;
-  }
-  *{box-sizing:border-box;}
-  body{
-    margin:0;
-    background:var(--paper);
-    color:var(--ink);
-    font-family:"Work Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  .wrap{
-    max-width:640px;
-    margin:0 auto;
-    padding:48px 20px 80px;
-  }
-  .eyebrow{
-    text-transform:uppercase;
-    letter-spacing:.14em;
-    font-size:12px;
-    font-weight:700;
-    color:var(--accent);
-    margin-bottom:14px;
-  }
-  h1{
-    font-size:32px;
-    line-height:1.15;
-    margin:0 0 14px;
-    font-weight:800;
-    letter-spacing:-0.02em;
-  }
-  .sub{
-    font-size:16px;
-    line-height:1.55;
-    color:var(--muted);
-    margin-bottom:36px;
-  }
-  .progress-track{
-    height:4px;
-    background:var(--line);
-    border-radius:4px;
-    margin-bottom:36px;
-    overflow:hidden;
-  }
-  .progress-fill{
-    height:100%;
-    background:var(--accent);
-    width:0%;
-    transition:width .35s ease;
-  }
-  .card{
-    background:var(--card);
-    border:1px solid var(--line);
-    border-radius:16px;
-    padding:28px 24px;
-    margin-bottom:18px;
-  }
-  .qnum{
-    font-size:12px;
-    font-weight:700;
-    color:var(--muted);
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    margin-bottom:10px;
-  }
-  .qtext{
-    font-size:19px;
-    font-weight:700;
-    line-height:1.4;
-    margin-bottom:20px;
-  }
-  .opt{
-    display:block;
-    width:100%;
-    text-align:left;
-    background:var(--paper);
-    border:1.5px solid var(--line);
-    border-radius:10px;
-    padding:14px 16px;
-    margin-bottom:10px;
-    font-size:15px;
-    line-height:1.45;
-    color:var(--ink);
-    cursor:pointer;
-    transition:border-color .15s ease, background .15s ease;
-    font-family:inherit;
-  }
-  .opt:hover{ border-color:var(--accent); }
-  .opt.selected{ border-color:var(--accent); background:var(--accent-dim); }
-  .nav-row{ display:flex; justify-content:space-between; align-items:center; margin-top:8px; }
-  .btn{
-    appearance:none;
-    border:none;
-    background:var(--ink);
-    color:#fff;
-    font-weight:700;
-    font-size:15px;
-    padding:13px 24px;
-    border-radius:10px;
-    cursor:pointer;
-    font-family:inherit;
-  }
-  .btn:disabled{ background:#cfc9c2; cursor:not-allowed; }
-  .btn-ghost{
-    background:none;
-    color:var(--muted);
-    font-weight:600;
-    font-size:14px;
-    padding:13px 8px;
-    border:none;
-    cursor:pointer;
-    font-family:inherit;
-  }
-  .result-screen{ display:none; }
-  .result-tag{
-    display:inline-block;
-    font-size:12px;
-    font-weight:700;
-    letter-spacing:.08em;
-    text-transform:uppercase;
-    color:var(--accent);
-    background:var(--accent-dim);
-    padding:6px 12px;
-    border-radius:999px;
-    margin-bottom:18px;
-  }
-  .result-title{
-    font-size:28px;
-    font-weight:800;
-    line-height:1.2;
-    margin:0 0 16px;
-    letter-spacing:-0.02em;
-  }
-  .result-body{
-    font-size:16px;
-    line-height:1.65;
-    color:#333;
-    margin-bottom:28px;
-  }
-  .result-body p{ margin:0 0 16px; }
-  .cta-card{
-    background:var(--ink);
-    color:#fff;
-    border-radius:16px;
-    padding:26px 24px;
-    margin-top:12px;
-  }
-  .cta-card h3{ margin:0 0 8px; font-size:18px; font-weight:800; }
-  .cta-card p{ margin:0 0 18px; color:#cfc9c2; font-size:14.5px; line-height:1.55; }
-  .cta-card a{
-    display:inline-block;
-    background:var(--accent);
-    color:#fff;
-    text-decoration:none;
-    font-weight:700;
-    font-size:14.5px;
-    padding:12px 20px;
-    border-radius:9px;
-  }
-  .cta-proof{
-    list-style:none;
-    margin:0 0 18px;
-    padding:0;
-  }
-  .cta-proof li{
-    position:relative;
-    padding-left:16px;
-    margin-bottom:9px;
-    font-size:13.5px;
-    line-height:1.5;
-    color:#cfc9c2;
-  }
-  .cta-proof li::before{
-    content:"";
-    position:absolute;
-    left:0;
-    top:7px;
-    width:5px;
-    height:5px;
-    border-radius:50%;
-    background:var(--accent);
-  }
-  .restart{
-    text-align:center;
-    margin-top:22px;
-  }
-  .restart button{
-    background:none;border:none;color:var(--muted);font-size:13.5px;text-decoration:underline;cursor:pointer;font-family:inherit;
-  }
-  .start-screen{ }
-  .start-btn{ margin-top:8px; }
-  .microproof{
-    font-size:13px;
-    font-weight:700;
-    letter-spacing:.03em;
-    color:var(--muted);
-    margin:-24px 0 32px;
-  }
-  .pillar-row{ margin-bottom:12px; }
-  .pillar-head{
-    display:flex;
-    justify-content:space-between;
-    font-size:13px;
-    font-weight:700;
-    color:var(--ink);
-    margin-bottom:5px;
-  }
-  .pillar-head span.count{ color:var(--muted); font-weight:600; }
-  .pillar-track{
-    height:6px;
-    background:var(--line);
-    border-radius:4px;
-    overflow:hidden;
-  }
-  .pillar-fill{ height:100%; background:var(--accent); }
-  .redflag-box{
-    background:var(--accent-dim);
-    border:1px solid var(--accent);
-    border-radius:12px;
-    padding:16px 18px;
-    margin-bottom:24px;
-  }
-  .redflag-title{
-    font-size:11.5px;
-    font-weight:700;
-    text-transform:uppercase;
-    letter-spacing:.06em;
-    color:var(--accent);
-    margin-bottom:8px;
-  }
-  .redflag-item{
-    font-size:14px;
-    line-height:1.5;
-    color:var(--ink);
-    margin-bottom:4px;
-  }
-  .redflag-item:last-child{ margin-bottom:0; }
-  .pillar-breakdown{ margin-bottom:28px; }
-</style>
+<link rel="stylesheet" href="/src/home/tokens.css" />
+  <link rel="stylesheet" href="/src/home/global.css" />
+  <link rel="stylesheet" href="/src/home/components/Nav.css" />
+  <link rel="stylesheet" href="/src/home/components/Footer.css" />
+  <style>
+    /* Quiz, styled with the site's design tokens (see src/home/tokens.css) */
+    .wrap{ max-width:680px; margin:0 auto; padding:calc(76px + 56px) 24px 96px; }
+    .eyebrow{
+      display:inline-block; font:var(--text-eyebrow); letter-spacing:.14em; text-transform:uppercase;
+      color:var(--ink); background:var(--tag-orange-bg); padding:7px 14px; border-radius:var(--radius-full);
+      box-shadow:3px 3px 0 var(--gold); margin-bottom:var(--space-4);
+    }
+    h1{ font:var(--text-hero); font-size:clamp(34px,6vw,52px); line-height:1.08; letter-spacing:-0.02em; color:var(--ink); margin-bottom:var(--space-3); }
+    .sub{ font:var(--text-body); color:var(--ink-body); margin-bottom:var(--space-5); }
+    .microproof{ font:var(--text-tag); letter-spacing:.03em; color:var(--ink-muted); margin:calc(-1 * var(--space-4)) 0 var(--space-5); }
+    .progress-track{ height:6px; background:var(--border-hairline); border-radius:var(--radius-full); margin-bottom:var(--space-5); overflow:hidden; }
+    .progress-fill{ height:100%; background:var(--gold); width:0%; transition:width .35s ease; }
+    .card{ background:var(--surface-page); border:1.5px solid var(--ink); border-radius:var(--radius-lg); padding:var(--space-5) var(--space-4); margin-bottom:var(--space-3); box-shadow:var(--shadow-card); }
+    .qnum{ font:var(--text-eyebrow); letter-spacing:.1em; text-transform:uppercase; color:var(--gold-text); margin-bottom:var(--space-2); }
+    .qtext{ font:var(--text-headline-sm); font-size:24px; line-height:1.25; color:var(--ink); margin-bottom:var(--space-4); }
+    .opt{
+      display:block; width:100%; text-align:left; background:var(--surface-page);
+      border:1.5px solid var(--border-hairline); border-radius:16px; padding:14px 18px; margin-bottom:10px;
+      font:var(--text-body); font-size:16px; line-height:24px; color:var(--ink-body); cursor:pointer;
+      transition:border-color .15s ease, background .15s ease;
+    }
+    .opt:hover{ border-color:var(--gold); }
+    .opt.selected{ border-color:var(--gold); background:var(--tag-orange-bg); color:var(--ink); }
+    .nav-row{ display:flex; justify-content:space-between; align-items:center; margin-top:var(--space-3); }
+    .btn{
+      appearance:none; border:1px solid transparent; background:#cdb27e; color:var(--on-gold);
+      font:var(--text-button); padding:15px 28px; border-radius:var(--radius-full); cursor:pointer;
+      box-shadow:var(--shadow-cta); transition:transform .15s, filter .15s;
+    }
+    .btn:hover:not(:disabled){ filter:brightness(1.06); transform:translateY(-2px); }
+    .btn:disabled{ background:var(--border-hairline); color:var(--ink-muted); box-shadow:none; cursor:not-allowed; }
+    .quiz-back{ background:none; border:none; color:var(--ink-muted); font:var(--text-button); font-size:15px; padding:13px 8px; cursor:pointer; }
+    .quiz-back:hover{ color:var(--ink); }
+    .result-screen{ display:none; }
+    .result-tag{
+      display:inline-block; font:var(--text-eyebrow); letter-spacing:.1em; text-transform:uppercase;
+      color:var(--ink); background:var(--tag-orange-bg); padding:7px 14px; border-radius:var(--radius-full);
+      box-shadow:3px 3px 0 var(--gold); margin-bottom:var(--space-4);
+    }
+    .result-title{ font:var(--text-headline-lg); font-size:clamp(30px,5vw,40px); letter-spacing:-0.02em; color:var(--ink); margin:0 0 var(--space-3); }
+    .result-body{ font:var(--text-body); color:var(--ink-body); margin-bottom:var(--space-5); }
+    .result-body p{ margin:0 0 var(--space-3); }
+    .pillar-breakdown{ margin-bottom:var(--space-5); }
+    .pillar-row{ margin-bottom:14px; }
+    .pillar-head{ display:flex; justify-content:space-between; font:var(--text-tag); color:var(--ink); margin-bottom:6px; }
+    .pillar-head span.count{ color:var(--ink-muted); }
+    .pillar-track{ height:8px; background:var(--border-hairline); border-radius:var(--radius-full); overflow:hidden; }
+    .pillar-fill{ height:100%; background:var(--gold); }
+    .redflag-box{ background:var(--tag-orange-bg); border:1.5px solid var(--gold); border-radius:16px; padding:var(--space-3) 20px; margin-bottom:var(--space-5); }
+    .redflag-title{ font:var(--text-eyebrow); letter-spacing:.1em; text-transform:uppercase; color:var(--gold-text); margin-bottom:var(--space-2); }
+    .redflag-item{ font:var(--text-body-small); color:var(--ink); margin-bottom:4px; }
+    .redflag-item:last-child{ margin-bottom:0; }
+    .cta-card{ background:var(--brand-navy); color:#fff; border-radius:var(--radius-lg); padding:var(--space-5) var(--space-4); margin-top:var(--space-3); }
+    .cta-card h3{ font:var(--text-headline-sm); font-size:24px; margin:0 0 var(--space-2); }
+    .cta-card p{ font:var(--text-body-small); color:rgba(255,255,255,.8); margin:0 0 var(--space-4); }
+    .cta-card a{ display:inline-block; background:#cdb27e; color:var(--on-gold); text-decoration:none; font:var(--text-button); padding:15px 28px; border-radius:var(--radius-full); box-shadow:var(--shadow-cta); }
+    .restart{ text-align:center; margin-top:var(--space-4); }
+    .restart button{ background:none; border:none; color:var(--ink-muted); font:var(--text-body-small); text-decoration:underline; cursor:pointer; }
+    @media (max-width:560px){ .card{ padding:var(--space-4) 20px; } .qtext{ font-size:21px; } }
+  </style>
 </head>
 <body>
+
+<nav class="sc-nav">
+  <a href="/" class="sc-nav-logo"><img src="/logo.png" alt="The Solopreneurs Club" /><span class="sc-nav-logo-text">Solopreneurs Club</span></a>
+  <div class="sc-nav-links" id="sc-nav-menu">
+    <a class="sc-nav-link" href="/#about">About</a>
+    <a class="sc-nav-link" href="/#events">Events</a>
+    <a class="sc-nav-link" href="/business.html">For Businesses</a>
+    <a class="sc-nav-link" href="/#faq">FAQ</a>
+    <a class="sc-nav-link" href="/#contact">Contact</a>
+    <a class="sc-nav-cta sc-nav-cta-menu" href="https://tally.so/r/Pde8pd" target="_blank" rel="noopener noreferrer">Apply to Join</a>
+  </div>
+  <div class="sc-nav-right">
+    <a class="sc-nav-cta" href="https://tally.so/r/Pde8pd" target="_blank" rel="noopener noreferrer">Apply to Join</a>
+    <button type="button" class="sc-nav-burger" id="sc-nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sc-nav-menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<script>
+  (function () {
+    var nav = document.querySelector('.sc-nav'), btn = document.getElementById('sc-nav-burger');
+    function set(o) { nav.setAttribute('data-open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+    btn.addEventListener('click', function () { set(nav.getAttribute('data-open') !== 'true'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    nav.querySelectorAll('.sc-nav-link').forEach(function (l) { l.addEventListener('click', function () { set(false); }); });
+  })();
+</script>
+
 <div class="wrap">
 
   <div id="start" class="start-screen">
-    <div class="eyebrow">The Solopreneurs Club</div>
+    <span class="eyebrow">Freelancer readiness quiz</span>
     <h1>Think You Know What Freelancing Really Feels Like?</h1>
     <p class="sub">Forget the laptop-on-a-beach cliché. See how your instincts on pricing, ghosting, dry spells, and working solo compare to freelancing in real life &mdash; and whether you're ready to run your own business.</p>
     <p class="microproof">9 questions &middot; ~2 minutes &middot; 3 readiness tiers</p>
@@ -275,6 +120,18 @@
   <div id="result" class="result-screen"></div>
 
 </div>
+
+<footer class="sc-footer">
+  <a href="/" class="sc-footer-logo"><img src="/logo.png" alt="The Solopreneurs Club" /><span class="sc-footer-logo-text">Solopreneurs Club</span></a>
+  <p class="sc-footer-tagline">A members-only club for freelancers in Germany past their first year. Based in Berlin.</p>
+  <p class="sc-footer-text">© 2026 The Solopreneurs Club. Berlin, Germany.</p>
+  <div class="sc-footer-links">
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+    <a href="https://www.instagram.com/themakersklub" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.linkedin.com/company/themakersklub" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>
 
 <script>
 const PILLARS = {
@@ -436,7 +293,7 @@ function renderQuestion(){
       <div class="qtext">${q.prompt}</div>
       ${optsHtml}
       <div class="nav-row">
-        <button class="btn-ghost" onclick="prevQuestion()" style="${current === 0 ? 'visibility:hidden;' : ''}">&larr; Back</button>
+        <button class="quiz-back" onclick="prevQuestion()" style="${current === 0 ? 'visibility:hidden;' : ''}">&larr; Back</button>
         <button class="btn" id="nextBtn" ${selectedThisQ === null ? 'disabled' : ''} onclick="nextQuestion()">${current === questions.length-1 ? 'See my result' : 'Next'} &rarr;</button>
       </div>
     </div>
