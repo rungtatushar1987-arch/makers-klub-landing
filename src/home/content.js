@@ -98,7 +98,7 @@ export const NAV_LINKS = [
 ]
 
 export const HERO_SUBHEAD =
-  'A growth community for freelancers, solopreneurs and anybody building a business alone.'
+  'A community where freelancers, solopreneurs and solo founders swap experiences, honest playbooks, real numbers, and practical ways to run a business.'
 
 // Member count comes from the Luma calendar.
 export const STATS = [

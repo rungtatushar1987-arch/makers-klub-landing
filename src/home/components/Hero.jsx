@@ -1,18 +1,36 @@
+import { useEffect, useState } from 'react'
 import './Hero.css'
 import { CTA_URL, CTA_LABEL, HERO_SUBHEAD } from '../content'
 
+const HERO_WORDS = ['freelancers', 'solopreneurs', 'tech founders']
+
 export default function Hero() {
+  const [i, setI] = useState(0)
+
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setI(n => (n + 1) % HERO_WORDS.length), 2600)
+    return () => clearInterval(t)
+  }, [])
+
   return (
     <section className="sc-hero">
       <div className="sc-hero-bg" />
       <div className="sc-hero-content">
-        <div className="sc-hero-badge">
-          <span className="sc-hero-badge-dot"></span>
-          For freelancers in Germany, year one and up
-        </div>
-
         <h1>
-          Where freelancers in Germany learn to run the <em>business side</em>.
+          Helping{' '}
+          <em className="sc-hero-rotor">
+            {HERO_WORDS.map((w, n) => (
+              <span
+                key={w}
+                className={n === i ? 'is-active' : ''}
+                aria-hidden={n === i ? undefined : 'true'}
+              >
+                {w}
+              </span>
+            ))}
+          </em>{' '}
+          to run and grow their business
         </h1>
 
         <p className="sc-hero-desc">{HERO_SUBHEAD}</p>

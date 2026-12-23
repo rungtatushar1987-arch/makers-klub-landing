@@ -172,3 +172,17 @@
 .sc-hero-link { color: #fff; border-bottom-color: rgba(255,255,255,0.7); align-self: center; }
 .sc-hero-link:hover { color: #fff; border-color: var(--gold); }
 @media (max-width: 560px) { .sc-hero-actions .sc-hero-link { align-self: flex-start; } }
+
+/* Rotating keyword: all words stacked in one grid cell so the line width
+   is set by the longest word and the headline never reflows. */
+.sc-hero-rotor { display: inline-grid; font-style: normal; }
+.sc-hero-rotor > span {
+  grid-area: 1 / 1;
+  opacity: 0;
+  transform: translateY(0.25em);
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.sc-hero-rotor > span.is-active { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .sc-hero-rotor > span { transition: none; }
+}
