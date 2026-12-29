@@ -55,3 +55,28 @@ export async function getWaitlistCount() {
     return 0
   }
 }
+
+/**
+ * Save a freelancer-readiness quiz submission (email + score breakdown)
+ * gating access to the free checklist. Table: quiz_submissions.
+ */
+export async function submitQuizSubmission(email, totalScore, pillarScores) {
+  try {
+    const { error } = await supabase
+      .from('quiz_submissions')
+      .insert([
+        {
+          email: email.toLowerCase().trim(),
+          total_score: totalScore,
+          pillar_scores: pillarScores || null
+        }
+      ])
+
+    if (error) throw error
+
+    return { error: null }
+  } catch (error) {
+    console.error('Error saving quiz submission:', error)
+    return { error }
+  }
+}
