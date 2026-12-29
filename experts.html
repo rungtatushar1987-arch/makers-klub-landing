@@ -15,25 +15,50 @@
 <link rel="stylesheet" href="/src/home/components/Nav.css" />
 <link rel="stylesheet" href="/src/home/components/Footer.css" />
 <style>
-  /* Expert directory placeholder, styled with the site's design tokens (see src/home/tokens.css) */
-  .wrap{ max-width:720px; margin:0 auto; padding:calc(76px + 56px) 24px 96px; }
+  /* Expert directory, styled with the site's design tokens (see src/home/tokens.css) */
+  .wrap{ max-width:900px; margin:0 auto; padding:calc(76px + 56px) 24px 96px; }
+  .wrap-narrow{ max-width:720px; }
   .eyebrow{
     display:inline-block; font:var(--text-eyebrow); letter-spacing:.14em; text-transform:uppercase;
     color:var(--ink); background:var(--tag-orange-bg); padding:7px 14px; border-radius:var(--radius-full);
     box-shadow:3px 3px 0 var(--gold); margin-bottom:var(--space-4);
   }
   h1{ font:var(--text-hero); font-size:clamp(34px,6vw,52px); line-height:1.08; letter-spacing:-0.02em; color:var(--ink); margin-bottom:var(--space-3); }
-  .sub{ font:var(--text-body); color:var(--ink-body); margin-bottom:var(--space-5); }
+  .sub{ font:var(--text-body); color:var(--ink-body); margin-bottom:var(--space-5); max-width:640px; }
+
+  /* "Coming soon" teaser — shown when EXPERTS is empty */
   .categories{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:var(--space-6); }
   .cat-pill{
     font:var(--text-tag); letter-spacing:.02em; color:var(--ink); background:var(--surface-page);
     border:1.5px solid var(--border-hairline); border-radius:var(--radius-full); padding:9px 16px;
   }
-  .cta-card{ background:var(--brand-navy); color:#fff; border-radius:var(--radius-lg); padding:var(--space-5) var(--space-4); margin-top:var(--space-3); }
+
+  /* Expert card grid — shown once EXPERTS has entries */
+  .expert-grid{ display:grid; grid-template-columns:repeat(auto-fill, minmax(260px, 1fr)); gap:20px; margin-bottom:var(--space-6); }
+  .expert-card{
+    background:var(--surface-page); border:1.5px solid var(--ink); border-radius:var(--radius-lg);
+    padding:var(--space-4); box-shadow:var(--shadow-card); display:flex; flex-direction:column;
+  }
+  .expert-avatar{
+    width:52px; height:52px; border-radius:50%; background:var(--tag-orange-bg); color:var(--ink);
+    display:flex; align-items:center; justify-content:center; font:var(--text-headline-sm); font-size:18px;
+    font-weight:700; margin-bottom:var(--space-3); border:1.5px solid var(--ink);
+  }
+  .expert-name{ font:var(--text-headline-sm); font-size:19px; color:var(--ink); margin:0 0 6px; }
+  .expert-offer{ font:var(--text-body-small); color:var(--ink-body); margin:0 0 var(--space-3); flex-grow:1; }
+  .expert-links{ display:flex; gap:10px; align-items:center; }
+  .expert-book{
+    display:inline-block; background:#cdb27e; color:var(--on-gold); text-decoration:none;
+    font:var(--text-button); font-size:14px; padding:10px 18px; border-radius:var(--radius-full);
+  }
+  .expert-linkedin{ font:var(--text-body-small); color:var(--ink-muted); text-decoration:none; }
+  .expert-linkedin:hover{ color:var(--ink); }
+
+  .cta-card{ background:var(--brand-navy); color:#fff; border-radius:var(--radius-lg); padding:var(--space-5) var(--space-4); margin-top:var(--space-3); max-width:720px; }
   .cta-card h3{ font:var(--text-headline-sm); font-size:24px; margin:0 0 var(--space-2); }
   .cta-card p{ font:var(--text-body-small); color:rgba(255,255,255,.8); margin:0 0 var(--space-4); }
   .cta-card a{ display:inline-block; background:#cdb27e; color:var(--on-gold); text-decoration:none; font:var(--text-button); padding:15px 28px; border-radius:var(--radius-full); box-shadow:var(--shadow-cta); }
-  .note{ font:var(--text-body-small); color:var(--ink-muted); margin-top:var(--space-4); }
+  .note{ font:var(--text-body-small); color:var(--ink-muted); margin-top:var(--space-4); max-width:720px; }
 </style>
 </head>
 <body>
@@ -64,11 +89,11 @@
 </script>
 
 <div class="wrap">
-  <span class="eyebrow">Expert directory &middot; coming soon</span>
+  <span class="eyebrow" id="eyebrow">Expert directory</span>
   <h1>Book time with vetted experts, built by the club.</h1>
-  <p class="sub">We're building a directory of specialists our members can book directly &mdash; no more guessing who to ask or DM'ing around for a recommendation. Every expert here will be vetted and drawn from people who already know what running a solo business actually looks like.</p>
+  <p class="sub" id="introText">We're building a directory of specialists our members can book directly &mdash; no more guessing who to ask or DM'ing around for a recommendation. Every expert here is vetted and drawn from people who already know what running a solo business actually looks like.</p>
 
-  <div class="categories">
+  <div id="teaser" class="categories" style="display:none;">
     <span class="cat-pill">Marketing &amp; Positioning</span>
     <span class="cat-pill">Sales &amp; Pricing</span>
     <span class="cat-pill">Finance &amp; Taxes</span>
@@ -77,13 +102,15 @@
     <span class="cat-pill">Mindset &amp; Productivity</span>
   </div>
 
+  <div id="expertGrid" class="expert-grid" style="display:none;"></div>
+
   <div class="cta-card">
     <h3>Are you the expert we should list?</h3>
-    <p>If you help freelancers, solopreneurs, or solo founders with any of the above, apply to be featured here once the directory goes live.</p>
+    <p>If you help freelancers, solopreneurs, or solo founders with any of the above, apply to be featured here.</p>
     <a href="https://lnkd.in/p/dqMZuzyf" target="_blank" rel="noopener noreferrer">Apply to be listed &rarr;</a>
   </div>
 
-  <p class="note">This page isn't listed anywhere yet &mdash; it'll go live once the first experts are confirmed.</p>
+  <p class="note" id="footnote">This page isn't linked anywhere yet &mdash; it'll go live once the first experts are confirmed.</p>
 </div>
 
 <footer class="sc-footer">
@@ -97,6 +124,45 @@
     <a href="https://www.linkedin.com/company/themakersklub" target="_blank" rel="noopener noreferrer">LinkedIn</a>
   </div>
 </footer>
+
+<script type="module">
+  // EXPERTS can come from anywhere, as long as it resolves to an array of
+  // { name, offer, linkedin, bookingLink, payingClients } — see
+  // /src/data/experts.js for the static version and the Tally migration note.
+  import { EXPERTS } from '/src/data/experts.js';
+
+  function initials(name) {
+    return name.split(/\s+/).map(p => p[0]).join('').slice(0, 2).toUpperCase();
+  }
+
+  function cardHTML(expert) {
+    return `
+      <div class="expert-card">
+        <div class="expert-avatar">${initials(expert.name)}</div>
+        <h3 class="expert-name">${expert.name}</h3>
+        <p class="expert-offer">${expert.offer}</p>
+        <div class="expert-links">
+          <a class="expert-book" href="${expert.bookingLink}" target="_blank" rel="noopener noreferrer">Book a call</a>
+          ${expert.linkedin ? `<a class="expert-linkedin" href="${expert.linkedin}" target="_blank" rel="noopener noreferrer">LinkedIn</a>` : ''}
+        </div>
+      </div>
+    `;
+  }
+
+  function render(experts) {
+    if (experts && experts.length) {
+      document.getElementById('expertGrid').innerHTML = experts.map(cardHTML).join('');
+      document.getElementById('expertGrid').style.display = 'grid';
+      document.getElementById('eyebrow').textContent = 'Expert directory';
+      document.getElementById('footnote').textContent = "This page isn't linked anywhere yet — tell us when it's ready to go public.";
+    } else {
+      document.getElementById('teaser').style.display = 'flex';
+      document.getElementById('eyebrow').textContent = 'Expert directory · coming soon';
+    }
+  }
+
+  render(EXPERTS);
+</script>
 
 </body>
 </html>
