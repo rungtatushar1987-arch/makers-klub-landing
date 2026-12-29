@@ -6,6 +6,7 @@
     { "src": "/apply\\.html", "status": 308, "headers": { "Location": "/#membership" } },
     { "src": "/community/join", "status": 308, "headers": { "Location": "/#membership" } },
     { "src": "/freelancer-quiz/?", "dest": "/freelancer-quiz.html" },
+    { "src": "/experts/?", "dest": "/experts.html" },
     { "src": "/login(.*)", "dest": "/app/index.html" },
     { "src": "/signup(.*)", "dest": "/app/index.html" },
     { "src": "/home(.*)", "dest": "/app/index.html" },
