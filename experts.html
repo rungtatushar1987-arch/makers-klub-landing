@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Expert Directory (Coming Soon) · The Solopreneurs Club</title>
+<meta name="description" content="A directory of vetted experts Solopreneurs Club members can book directly — coming soon."/>
+<link rel="icon" href="/logo.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="/src/home/tokens.css" />
+<link rel="stylesheet" href="/src/home/global.css" />
+<link rel="stylesheet" href="/src/home/components/Nav.css" />
+<link rel="stylesheet" href="/src/home/components/Footer.css" />
+<style>
+  /* Expert directory placeholder, styled with the site's design tokens (see src/home/tokens.css) */
+  .wrap{ max-width:720px; margin:0 auto; padding:calc(76px + 56px) 24px 96px; }
+  .eyebrow{
+    display:inline-block; font:var(--text-eyebrow); letter-spacing:.14em; text-transform:uppercase;
+    color:var(--ink); background:var(--tag-orange-bg); padding:7px 14px; border-radius:var(--radius-full);
+    box-shadow:3px 3px 0 var(--gold); margin-bottom:var(--space-4);
+  }
+  h1{ font:var(--text-hero); font-size:clamp(34px,6vw,52px); line-height:1.08; letter-spacing:-0.02em; color:var(--ink); margin-bottom:var(--space-3); }
+  .sub{ font:var(--text-body); color:var(--ink-body); margin-bottom:var(--space-5); }
+  .categories{ display:flex; flex-wrap:wrap; gap:10px; margin-bottom:var(--space-6); }
+  .cat-pill{
+    font:var(--text-tag); letter-spacing:.02em; color:var(--ink); background:var(--surface-page);
+    border:1.5px solid var(--border-hairline); border-radius:var(--radius-full); padding:9px 16px;
+  }
+  .cta-card{ background:var(--brand-navy); color:#fff; border-radius:var(--radius-lg); padding:var(--space-5) var(--space-4); margin-top:var(--space-3); }
+  .cta-card h3{ font:var(--text-headline-sm); font-size:24px; margin:0 0 var(--space-2); }
+  .cta-card p{ font:var(--text-body-small); color:rgba(255,255,255,.8); margin:0 0 var(--space-4); }
+  .cta-card a{ display:inline-block; background:#cdb27e; color:var(--on-gold); text-decoration:none; font:var(--text-button); padding:15px 28px; border-radius:var(--radius-full); box-shadow:var(--shadow-cta); }
+  .note{ font:var(--text-body-small); color:var(--ink-muted); margin-top:var(--space-4); }
+</style>
+</head>
+<body>
+
+<nav class="sc-nav">
+  <a href="/" class="sc-nav-logo"><img src="/logo.png" alt="The Solopreneurs Club" /><span class="sc-nav-logo-text">Solopreneurs Club</span></a>
+  <div class="sc-nav-links" id="sc-nav-menu">
+    <a class="sc-nav-link" href="/#about">About</a>
+    <a class="sc-nav-link" href="/#events">Events</a>
+    <a class="sc-nav-link" href="/business.html">For Businesses</a>
+    <a class="sc-nav-link" href="/#faq">FAQ</a>
+    <a class="sc-nav-link" href="/#contact">Contact</a>
+    <a class="sc-nav-cta sc-nav-cta-menu" href="https://tally.so/r/Pde8pd" target="_blank" rel="noopener noreferrer">Apply to Join</a>
+  </div>
+  <div class="sc-nav-right">
+    <a class="sc-nav-cta" href="https://tally.so/r/Pde8pd" target="_blank" rel="noopener noreferrer">Apply to Join</a>
+    <button type="button" class="sc-nav-burger" id="sc-nav-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sc-nav-menu"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+<script>
+  (function () {
+    var nav = document.querySelector('.sc-nav'), btn = document.getElementById('sc-nav-burger');
+    function set(o) { nav.setAttribute('data-open', o); btn.setAttribute('aria-expanded', o); btn.setAttribute('aria-label', o ? 'Close menu' : 'Open menu'); }
+    btn.addEventListener('click', function () { set(nav.getAttribute('data-open') !== 'true'); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
+    nav.querySelectorAll('.sc-nav-link').forEach(function (l) { l.addEventListener('click', function () { set(false); }); });
+  })();
+</script>
+
+<div class="wrap">
+  <span class="eyebrow">Expert directory &middot; coming soon</span>
+  <h1>Book time with vetted experts, built by the club.</h1>
+  <p class="sub">We're building a directory of specialists our members can book directly &mdash; no more guessing who to ask or DM'ing around for a recommendation. Every expert here will be vetted and drawn from people who already know what running a solo business actually looks like.</p>
+
+  <div class="categories">
+    <span class="cat-pill">Marketing &amp; Positioning</span>
+    <span class="cat-pill">Sales &amp; Pricing</span>
+    <span class="cat-pill">Finance &amp; Taxes</span>
+    <span class="cat-pill">Legal &amp; Contracts</span>
+    <span class="cat-pill">Branding &amp; Design</span>
+    <span class="cat-pill">Mindset &amp; Productivity</span>
+  </div>
+
+  <div class="cta-card">
+    <h3>Are you the expert we should list?</h3>
+    <p>If you help freelancers, solopreneurs, or solo founders with any of the above, apply to be featured here once the directory goes live.</p>
+    <a href="https://lnkd.in/p/dqMZuzyf" target="_blank" rel="noopener noreferrer">Apply to be listed &rarr;</a>
+  </div>
+
+  <p class="note">This page isn't listed anywhere yet &mdash; it'll go live once the first experts are confirmed.</p>
+</div>
+
+<footer class="sc-footer">
+  <a href="/" class="sc-footer-logo"><img src="/logo.png" alt="The Solopreneurs Club" /><span class="sc-footer-logo-text">Solopreneurs Club</span></a>
+  <p class="sc-footer-tagline">A members-only club for freelancers in Germany past their first year. Based in Berlin.</p>
+  <p class="sc-footer-text">© 2026 The Solopreneurs Club. Berlin, Germany.</p>
+  <div class="sc-footer-links">
+    <a href="/impressum.html">Impressum</a>
+    <a href="/datenschutz.html">Datenschutz</a>
+    <a href="https://www.instagram.com/themakersklub" target="_blank" rel="noopener noreferrer">Instagram</a>
+    <a href="https://www.linkedin.com/company/themakersklub" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+  </div>
+</footer>
+
+</body>
+</html>
