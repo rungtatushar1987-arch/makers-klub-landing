@@ -13,6 +13,8 @@ function appFallback() {
           req.url = '/app/index.html'
         } else if (req.url?.split('?')[0] === '/freelancer-quiz') {
           req.url = '/freelancer-quiz.html'
+        } else if (req.url?.split('?')[0] === '/experts') {
+          req.url = '/experts.html'
         } else if (req.url?.startsWith('/community/join')) {
           req.url = '/index.html'
         } else if (req.url?.startsWith('/community')) {
@@ -37,6 +39,7 @@ export default defineConfig({
         app: './app/index.html',
         business: './business.html',
         freelancerQuiz: './freelancer-quiz.html',
+        experts: './experts.html',
         impressum: './impressum.html',
         datenschutz: './datenschutz.html'
       }
