@@ -54,10 +54,13 @@
   .expert-linkedin{ font:var(--text-body-small); color:var(--ink-muted); text-decoration:none; }
   .expert-linkedin:hover{ color:var(--ink); }
 
-  .cta-card{ background:var(--brand-navy); color:#fff; border-radius:var(--radius-lg); padding:var(--space-5) var(--space-4); margin-top:var(--space-3); max-width:720px; }
-  .cta-card h3{ font:var(--text-headline-sm); font-size:24px; margin:0 0 var(--space-2); }
-  .cta-card p{ font:var(--text-body-small); color:rgba(255,255,255,.8); margin:0 0 var(--space-4); }
-  .cta-card a{ display:inline-block; background:#cdb27e; color:var(--on-gold); text-decoration:none; font:var(--text-button); padding:15px 28px; border-radius:var(--radius-full); box-shadow:var(--shadow-cta); }
+  .become-expert{ margin-top:var(--space-3); }
+  .become-expert a{
+    display:inline-block; background:#cdb27e; color:var(--on-gold); text-decoration:none;
+    font:var(--text-button); padding:15px 28px; border-radius:var(--radius-full); box-shadow:var(--shadow-cta);
+    transition:transform .15s, filter .15s;
+  }
+  .become-expert a:hover{ filter:brightness(1.06); transform:translateY(-2px); }
   .note{ font:var(--text-body-small); color:var(--ink-muted); margin-top:var(--space-4); max-width:720px; }
 </style>
 </head>
@@ -104,10 +107,8 @@
 
   <div id="expertGrid" class="expert-grid" style="display:none;"></div>
 
-  <div class="cta-card">
-    <h3>Are you the expert we should list?</h3>
-    <p>If you help freelancers, solopreneurs, or solo founders with any of the above, apply to be featured here.</p>
-    <a href="https://lnkd.in/p/dqMZuzyf" target="_blank" rel="noopener noreferrer">Apply to be listed &rarr;</a>
+  <div class="become-expert">
+    <a href="https://lnkd.in/p/dqMZuzyf" target="_blank" rel="noopener noreferrer">Become an expert</a>
   </div>
 
   <p class="note" id="footnote">This page isn't linked anywhere yet &mdash; it'll go live once the first experts are confirmed.</p>
